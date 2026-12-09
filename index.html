@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>莊竣崴 Willy Chuang | Technical PM & Full-Stack System Architect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+    .mermaid svg { max-width: 100%; height: auto; margin: 0 auto; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-bold text-lg tracking-tight text-slate-900 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        Willy Chuang <span class="text-slate-400 font-normal text-sm hidden sm:inline">| Portfolio</span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-medium text-slate-600">
+        <a href="#case-study" class="hover:text-slate-900 transition">核心系統架構案例</a>
+        <a href="#decisions" class="hover:text-slate-900 transition">關鍵決策清單</a>
+        <a href="#projects" class="hover:text-slate-900 transition">實作與作品集</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero 個人定位區 -->
+  <section class="bg-slate-900 text-white py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
+        <span>Technical Project Manager</span>
+        <span>•</span>
+        <span>System Analyst</span>
+        <span>•</span>
+        <span>Full-Stack Engineer</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
+        莊竣崴 Willy Chuang
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
+        臺大碩士｜具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可落地、可追溯、高可用的軟體產品與資料流。
+      </p>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <a href="#case-study" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm">
+          檢視企業級架構案例 ↓
+        </a>
+        <a href="https://www.linkedin.com/in/willy-chuang-233284231" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          LinkedIn 檔案 ↗
+        </a>
+        <a href="mailto:weiweichuang123@gmail.com" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          weiweichuang123@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主打專案一：去識別化架構案例研究 -->
+  <section id="case-study" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Featured Enterprise Case Study</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+        企業級 B2B 智慧車隊與製造訂單中台
+      </h2>
+      <p class="text-sm text-slate-500 mt-2 bg-slate-100 border-l-4 border-slate-400 px-3 py-2 rounded-r">
+        <strong>保密聲明（NDA Compliance）</strong>：為嚴格遵守前東家資訊安全規範，本案例已全面去除企業名稱、商業機密與真實營運數據，僅呈現個人主導之系統架構設計、跨部門流程收斂與工程治理方法論。
+      </p>
+    </div>
+
+    <!-- 四大核心價值卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-amber-600 font-bold text-sm mb-1">01 / 跨部門流程收斂</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">12 關卡狀態機與 6 部門規則落地</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          將原本仰賴 SAP、Word、Excel 與雲端表單重複登打的作業，重構為「主表＋4 部門子表」狀態機，設定品檢與生管退回白名單防呆，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-amber-600 font-bold text-sm mb-1">02 / 帳務與資產一致性</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">帳本層＋快取層分離與聚合稽核</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          強制以維修保養工單作為設備零件與硬體閥門變更的唯一入口，寫入時自動檢核硬體剩餘容量；建立單據級聚合稽核日誌（AuditLog），完整記錄每次異動前後快照。
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-amber-600 font-bold text-sm mb-1">03 / 高頻 IoT 與高可用架構</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">FastAPI + PG + Redis 獨立遙測微服務</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          將每 3 秒高頻更新的車載感測器資料獨立拆分，支援毫秒級 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動降級讀取 MySQL 快照之雙庫熱備援機制。
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-amber-600 font-bold text-sm mb-1">04 / 資安防護與工程品質</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">兩階段防呆匯入與 CI 自動化守門</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          設計「先預覽 Diff 檢核、確認後原子寫入」批次匯入器達成零髒資料；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並建立後端 52 項＋前端 26 項自動化測試與 CI 檢核。
+        </p>
+      </div>
+    </div>
+
+    <!-- 圖表展示區（自動渲染向量圖） -->
+    <div class="space-y-8">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-lg text-slate-900 mb-1">系統架構圖：7 容器微服務與網路隔離拓樸</h3>
+        <p class="text-xs text-slate-500 mb-4">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 高頻遙測、獨立警報 Worker 與三層資料儲存</p>
+        <div class="overflow-x-auto py-2">
+          <pre class="mermaid">
+flowchart LR
+    subgraph Client["前端與外部串接"]
+        Browser["使用者瀏覽器<br/>(React 19 SPA)"]
+        IoT["車載 IoT 資料源<br/>(地端唯讀閘道)"]
+        ExtAPI["Graph API 寄信 &<br/>Google Sheets 同步"]
+    end
+
+    subgraph Gateway["入口與應用服務層 (Docker)"]
+        Nginx["Nginx 反向代理<br/>(:80/:443 + CSP 資安標頭)"]
+        Django["Django 核心後端<br/>(業務邏輯 / 稽核 / 匯入)"]
+        FastAPI["FastAPI 遙測微服務<br/>(每3秒同步 + WebSocket)"]
+        Worker["獨立警報 Worker<br/>(非同步異常與到期寄信)"]
+    end
+
+    subgraph Data["持久化與快取層"]
+        MySQL[("MySQL 8.0<br/>核心交易與資產主檔")]
+        PG[("PostgreSQL 16<br/>時序軌跡歷史庫")]
+        Redis[("Redis 7<br/>DB0 即時快照 / DB1 節流鎖")]
+    end
+
+    Browser -->|"HTTPS / WSS (RS256 JWT)"| Nginx
+    Nginx -->|"/api/* & /admin/*"| Django
+    Nginx -->|"/ws/telemetry/"| FastAPI
+    IoT -->|"增量唯讀拉取"| FastAPI
+
+    Django <--> MySQL
+    Django <--> Redis
+    Django --> ExtAPI
+    Worker --> MySQL
+    Worker --> ExtAPI
+
+    FastAPI --> PG
+    FastAPI --> Redis
+    FastAPI -.->|"每日快照災備"| MySQL
+          </pre>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg text-slate-900 mb-1">業務狀態機：12 關卡跨部門訂單流</h3>
+          <p class="text-xs text-slate-500 mb-4">含退回白名單防呆邊界與結案三向自動化連動</p>
+          <div class="overflow-x-auto py-2">
+            <pre class="mermaid">
+stateDiagram-v2
+    [*] --> Draft: 業務建單 / 客戶試算
+    Draft --> SalesSubmit: 送出訂單 (草稿完成)
+    SalesSubmit --> Drawing: 圖面排程
+    Drawing --> Material: 繪圖勾選 BOM
+    Material --> Production: 材控填到料日 (通知倉管)
+    Production --> QC: 生產完成送品檢
+    QC --> Production: 品檢 NG (限退生產)
+    Production --> SalesSubmit: 生管退回業務重審
+    QC --> Shipped: 實際出貨
+    Shipped --> Closed: 財務結算歸檔
+    Closed --> [*]: 車輛過戶 + 啟動訂閱 + 同步表單
+            </pre>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="font-bold text-lg text-slate-900 mb-1">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
+          <p class="text-xs text-slate-500 mb-4">WebSocket 即時推播 ⇄ 斷線自動降級 REST 輪詢與防 IDOR 隔離</p>
+          <div class="overflow-x-auto py-2">
+            <pre class="mermaid">
+flowchart TD
+    IoT["車載感測器 (每 3 秒)"] --> MS["FastAPI 遙測微服務"]
+    MS --> PG[("PostgreSQL 時序庫")]
+    MS --> Redis[("Redis DB 0 即時快照")]
+    MS -.->|"每日災備"| MySQL[("MySQL 災備表")]
+
+    Redis -->|"正常：WS 毫秒推播"| Guard{"多租戶權限閘道"}
+    MySQL -.->|"降級：REST 30s 輪詢"| Guard
+
+    Guard -->|"未登入訪客"| Demo["模擬展示數據"]
+    Guard -->|"企業客戶 (S/U)"| Tenant["僅限該公司/指定廠區車輛"]
+    Guard -->|"內部維運人員"| Admin["全車隊 + 電子圍籬告警"]
+            </pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 關鍵決策清單表格 -->
+    <div id="decisions" class="mt-12 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-200">
+        <h3 class="font-bold text-lg text-slate-900">關鍵業務與技術決策清單（Architecture & Business Decision Log）</h3>
+        <p class="text-xs text-slate-500 mt-1">呈現從需求訪談到系統上線過程中的核心架構取捨與風險控管</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="py-3 px-4 font-semibold w-36">決策領域</th>
+              <th class="py-3 px-4 font-semibold">遇到的痛點</th>
+              <th class="py-3 px-4 font-semibold">評估取捨與最終決策</th>
+              <th class="py-3 px-4 font-semibold">帶來的業務與工程價值</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-600">
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">1. 跨部門訂單流</td>
+              <td class="py-3.5 px-4">SAP、Word、Excel 與雲端表格重複登打，無修改軌跡。</td>
+              <td class="py-3.5 px-4">建立「主表＋4 部門子表」12 關卡狀態機與退回白名單。</td>
+              <td class="py-3.5 px-4">消除人工對表；6 部門權責隔離；一鍵輸出 Word/Excel 與同步 GSheets。</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">2. 資產履歷一致</td>
+              <td class="py-3.5 px-4">直接改車輛主表會使歷史斷裂，刪交易導致狀態錯亂。</td>
+              <td class="py-3.5 px-4">「帳本層＋快取層」分離，工單為零件變更唯一入口。</td>
+              <td class="py-3.5 px-4">寫入時嚴格防呆硬體閥門數；單據級聚合稽核日誌完整可追溯。</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">3. 高頻 IoT 效能</td>
+              <td class="py-3.5 px-4">每 3 秒感測器寫入與核心 ERP 共用 MySQL 易鎖表延遲。</td>
+              <td class="py-3.5 px-4">拆出 FastAPI + PostgreSQL + Redis 微服務＋雙庫降級。</td>
+              <td class="py-3.5 px-4">毫秒級 WS 監控與圍籬越界告警；微服務重啟時前端無縫降級零中斷。</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">4. 批次匯入防呆</td>
+              <td class="py-3.5 px-4">批次匯入客戶、車型與零件時易產生重複或髒資料。</td>
+              <td class="py-3.5 px-4">兩階段匯入：Phase 1 只讀 Diff 預覽，Phase 2 原子寫入。</td>
+              <td class="py-3.5 px-4">精準攔截非法檔案與重複統編，達成「零髒資料寫入」。</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">5. 資安與部署</td>
+              <td class="py-3.5 px-4">地端機台需隔離外網，但傳統手動建置易與雲端環境脫節。</td>
+              <td class="py-3.5 px-4">GitHub Actions 預編譯映像（GHCR）＋7 網域白名單。</td>
+              <td class="py-3.5 px-4">地端免開公網套件庫即可一條指令更新，遷移雲端指令 100% 一致。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 其他實作與作品集（整合現有 4 個連結） -->
+  <section id="projects" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Hands-On Projects & Demos</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">全端開發與團隊協作實作作品</h2>
+        <p class="text-sm text-slate-500 mt-1">涵蓋即時互動前端部署、跨職能開發團隊組長專案、前後端 API 整合與響應式介面設計</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 作品 1: Travel App -->
+        <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">Live Web App • React + Vite</span>
+              <span class="text-xs text-slate-400">快速原型交付</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">五日智慧行程規劃與自動解析 Web App</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              針對多日自駕旅遊文字行程難以視覺化與即時調整的痛點，設計支援「自動文字解析匯入（Text-Parsing Import）」、自訂時程排程與地圖路線連結的互動式網頁應用。
+            </p>
+          </div>
+          <a href="https://travel-app-vite.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-600 hover:text-amber-700">
+            開啟線上 Live Demo 體驗 →
+          </a>
+        </div>
+
+        <!-- 作品 2: 筆電選購網站（團隊組長） -->
+        <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800">開發團隊組長 • 雙動線 UX</span>
+              <span class="text-xs text-slate-400">團隊協作與架構</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">客製化筆電選購與規格媒合平台</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              擔任開發團隊組長，主導系統流程、Figma 雙動線設計與任務拆解。針對專業買家提供「自由硬體搭配」，針對一般買家設計「互動式需求問卷」串接後端資料庫自動推薦規格組合。
+            </p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=mxmn2NJwklo&feature=youtu.be" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-600 hover:text-amber-700">
+            觀看系統架構與操作演示影片 (YouTube) →
+          </a>
+        </div>
+
+        <!-- 作品 3: 前後端整合練習 -->
+        <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-purple-100 text-purple-800">Full-Stack CRUD • API 串接</span>
+              <span class="text-xs text-slate-400">前後端整合</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">全端會員驗證與資料庫 CRUD 系統實作</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              完整實作前後端分離架構下的使用者登入驗證、關聯式資料庫讀寫（CRUD）、表單驗證與 RESTful API 狀態同步流程。
+            </p>
+          </div>
+          <a href="https://www.youtube.com/watch?v=7zuOz5Gil7Y" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-600 hover:text-amber-700">
+            觀看前後端功能實測影片 (YouTube) →
+          </a>
+        </div>
+
+        <!-- 作品 4: 靜態響應式網站 -->
+        <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-slate-200 text-slate-800">HTML5 / CSS3 / JS • RWD</span>
+              <span class="text-xs text-slate-400">前端切版與視覺</span>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900 mb-2">響應式網頁切版與互動式視覺動線設計</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              運用語意化 HTML5、CSS3 彈性排版與原生 JavaScript 打造多裝置自適應（RWD）網頁版面，確立視覺層級與使用者瀏覽動線基礎。
+            </p>
+          </div>
+          <a href="https://willychuang123.github.io/mid1/" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-600 hover:text-amber-700">
+            瀏覽 GitHub Pages 靜態網站 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
+    <p>© 2026 Willy Chuang (莊竣崴). Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.</p>
+  </footer>
+
+  <!-- 初始化 Mermaid 向量圖表渲染 -->
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#fef3c7',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#f59e0b',
+        lineColor: '#64748b',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff',
+        fontFamily: 'Inter, Noto Sans TC, sans-serif'
+      }
+    });
+  </script>
+</body>
+</html>
