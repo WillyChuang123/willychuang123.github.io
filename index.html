@@ -44,7 +44,7 @@
         莊竣崴 Willy Chuang
       </h1>
       <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
-        臺大碩士｜具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可落地、可追溯、高可用的軟體產品與資料流。
+        具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可落地、可追溯、高可用的軟體產品與資料流。
       </p>
       <div class="flex flex-wrap gap-3 text-sm">
         <a href="#case-study" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm">
@@ -60,7 +60,7 @@
     </div>
   </section>
 
-  <!-- 主打專案一：去識別化架構案例研究 -->
+  <!-- 主打專案一：ERP 架構案例研究 -->
   <section id="case-study" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
     <div class="mb-8">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Featured Enterprise Case Study</span>
@@ -68,7 +68,7 @@
         企業級 B2B 智慧車隊與製造訂單中台
       </h2>
       <p class="text-sm text-slate-500 mt-2 bg-slate-100 border-l-4 border-slate-400 px-3 py-2 rounded-r">
-        <strong>保密聲明（NDA Compliance）</strong>：為嚴格遵守前東家資訊安全規範，本案例已全面去除企業名稱、商業機密與真實營運數據，僅呈現個人主導之系統架構設計、跨部門流程收斂與工程治理方法論。
+        <strong>保密聲明（NDA Compliance）</strong>：為嚴格遵守保密義務與資訊安全規範，本案例已全面去除企業名稱、商業機密與真實營運數據，僅呈現個人主導之系統架構設計、跨部門流程收斂與工程治理方法論。
       </p>
     </div>
 
@@ -78,21 +78,21 @@
         <div class="text-amber-600 font-bold text-sm mb-1">01 / 跨部門流程收斂</div>
         <h3 class="font-bold text-lg text-slate-900 mb-2">12 關卡狀態機與 6 部門規則落地</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          將原本仰賴 SAP、Word、Excel 與雲端表單重複登打的作業，重構為「主表＋4 部門子表」狀態機，設定品檢與生管退回白名單防呆，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。
+          將原本仰賴 ERP、Word、Excel 與雲端表單重複登打的作業，重構為「主表＋4 部門子表」狀態機，設定品檢與生管退回白名單防呆，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。
         </p>
       </div>
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="text-amber-600 font-bold text-sm mb-1">02 / 帳務與資產一致性</div>
         <h3 class="font-bold text-lg text-slate-900 mb-2">帳本層＋快取層分離與聚合稽核</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          強制以維修保養工單作為設備零件與硬體閥門變更的唯一入口，寫入時自動檢核硬體剩餘容量；建立單據級聚合稽核日誌（AuditLog），完整記錄每次異動前後快照。
+          強制以維修保養工單作為設備零件與硬體閥門變更的唯一入口，寫入時自動檢核硬體剩餘容量；建立稽核日誌（AuditLog），完整記錄每次異動前後快照。
         </p>
       </div>
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <div class="text-amber-600 font-bold text-sm mb-1">03 / 高頻 IoT 與高可用架構</div>
+        <div class="text-amber-600 font-bold text-sm mb-1">03 / IoT 資料串接微服務架構</div>
         <h3 class="font-bold text-lg text-slate-900 mb-2">FastAPI + PG + Redis 獨立遙測微服務</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          將每 3 秒高頻更新的車載感測器資料獨立拆分，支援毫秒級 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動降級讀取 MySQL 快照之雙庫熱備援機制。
+          將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動降級讀取 MySQL 快照之雙庫熱備援機制。
         </p>
       </div>
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
@@ -108,7 +108,7 @@
     <div class="space-y-8">
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <h3 class="font-bold text-lg text-slate-900 mb-1">系統架構圖：7 容器微服務與網路隔離拓樸</h3>
-        <p class="text-xs text-slate-500 mb-4">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 高頻遙測、獨立警報 Worker 與三層資料儲存</p>
+        <p class="text-xs text-slate-500 mb-4">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 遙測數據、閾值警報與資產資料儲存</p>
         <div class="overflow-x-auto py-2">
           <pre class="mermaid">
 flowchart LR
@@ -122,7 +122,7 @@ flowchart LR
         Nginx["Nginx 反向代理<br/>(:80/:443 + CSP 資安標頭)"]
         Django["Django 核心後端<br/>(業務邏輯 / 稽核 / 匯入)"]
         FastAPI["FastAPI 遙測微服務<br/>(每3秒同步 + WebSocket)"]
-        Worker["獨立警報 Worker<br/>(非同步異常與到期寄信)"]
+        Worker["閾值自動警報<br/>(數據異常與維保到期寄信)"]
     end
 
     subgraph Data["持久化與快取層"]
@@ -159,7 +159,7 @@ stateDiagram-v2
     [*] --> Draft: 業務建單 / 客戶試算
     Draft --> SalesSubmit: 送出訂單 (草稿完成)
     SalesSubmit --> Drawing: 圖面排程
-    Drawing --> Material: 繪圖勾選 BOM
+    Drawing --> Material: 繪圖確認
     Material --> Production: 材控填到料日 (通知倉管)
     Production --> QC: 生產完成送品檢
     QC --> Production: 品檢 NG (限退生產)
@@ -182,7 +182,7 @@ flowchart TD
     MS --> Redis[("Redis DB 0 即時快照")]
     MS -.->|"每日災備"| MySQL[("MySQL 災備表")]
 
-    Redis -->|"正常：WS 毫秒推播"| Guard{"多租戶權限閘道"}
+    Redis -->|"正常：WS 推播"| Guard{"多租戶權限閘道"}
     MySQL -.->|"降級：REST 30s 輪詢"| Guard
 
     Guard -->|"未登入訪客"| Demo["模擬展示數據"]
@@ -224,7 +224,7 @@ flowchart TD
               <td class="py-3.5 px-4">寫入時嚴格防呆硬體閥門數；單據級聚合稽核日誌完整可追溯。</td>
             </tr>
             <tr>
-              <td class="py-3.5 px-4 font-semibold text-slate-900">3. 高頻 IoT 效能</td>
+              <td class="py-3.5 px-4 font-semibold text-slate-900">3. IoT 資料串接效能</td>
               <td class="py-3.5 px-4">每 3 秒感測器寫入與核心 ERP 共用 MySQL 易鎖表延遲。</td>
               <td class="py-3.5 px-4">拆出 FastAPI + PostgreSQL + Redis 微服務＋雙庫降級。</td>
               <td class="py-3.5 px-4">毫秒級 WS 監控與圍籬越界告警；微服務重啟時前端無縫降級零中斷。</td>
