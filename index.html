@@ -44,7 +44,7 @@
         莊竣崴 Willy Chuang
       </h1>
       <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
-        具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可落地、可追溯、高可用的軟體產品與資料流。
+        具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可實際執行、可追溯、符合使用者體驗的軟體產品與資料流。
       </p>
       <div class="flex flex-wrap gap-3 text-sm">
         <a href="#case-study" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm">
@@ -76,7 +76,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="text-amber-600 font-bold text-sm mb-1">01 / 跨部門流程收斂</div>
-        <h3 class="font-bold text-lg text-slate-900 mb-2">12 關卡狀態機與 6 部門規則落地</h3>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">12 關卡狀態機與 6 部門規則確認</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
           將原本仰賴 ERP、Word、Excel 與雲端表單重複登打的作業，重構為「主表＋4 部門子表」狀態機，設定品檢與生管退回白名單防呆，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。
         </p>
@@ -92,14 +92,14 @@
         <div class="text-amber-600 font-bold text-sm mb-1">03 / IoT 資料串接微服務架構</div>
         <h3 class="font-bold text-lg text-slate-900 mb-2">FastAPI + PG + Redis 獨立遙測微服務</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動降級讀取 MySQL 快照之雙庫熱備援機制。
+          將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動讀取 MySQL 快照之雙庫熱備援機制。
         </p>
       </div>
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="text-amber-600 font-bold text-sm mb-1">04 / 資安防護與工程品質</div>
-        <h3 class="font-bold text-lg text-slate-900 mb-2">兩階段防呆匯入與 CI 自動化守門</h3>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">兩階段匯入與 CI 自動化確認</h3>
         <p class="text-sm text-slate-600 leading-relaxed">
-          設計「先預覽 Diff 檢核、確認後原子寫入」批次匯入器達成零髒資料；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並建立後端 52 項＋前端 26 項自動化測試與 CI 檢核。
+          設計「先預覽版本差異檢核、確認後原子寫入」批次匯入器保障資料完整性；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並建立後端 53 項＋前端 26 項自動化測試與 CI 檢核。
         </p>
       </div>
     </div>
@@ -205,7 +205,7 @@ flowchart TD
           <thead>
             <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
               <th class="py-3 px-4 font-semibold w-36">決策領域</th>
-              <th class="py-3 px-4 font-semibold">遇到的痛點</th>
+              <th class="py-3 px-4 font-semibold">遇到的問題</th>
               <th class="py-3 px-4 font-semibold">評估取捨與最終決策</th>
               <th class="py-3 px-4 font-semibold">帶來的業務與工程價值</th>
             </tr>
@@ -221,7 +221,7 @@ flowchart TD
               <td class="py-3.5 px-4 font-semibold text-slate-900">2. 資產履歷一致</td>
               <td class="py-3.5 px-4">直接改車輛主表會使歷史斷裂，刪交易導致狀態錯亂。</td>
               <td class="py-3.5 px-4">「帳本層＋快取層」分離，工單為零件變更唯一入口。</td>
-              <td class="py-3.5 px-4">寫入時嚴格防呆硬體閥門數；單據級聚合稽核日誌完整可追溯。</td>
+              <td class="py-3.5 px-4">寫入時嚴格防呆硬體閥門數；單據聚合稽核日誌完整可追溯。</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-semibold text-slate-900">3. IoT 資料串接效能</td>
@@ -232,8 +232,8 @@ flowchart TD
             <tr>
               <td class="py-3.5 px-4 font-semibold text-slate-900">4. 批次匯入防呆</td>
               <td class="py-3.5 px-4">批次匯入客戶、車型與零件時易產生重複或髒資料。</td>
-              <td class="py-3.5 px-4">兩階段匯入：Phase 1 只讀 Diff 預覽，Phase 2 原子寫入。</td>
-              <td class="py-3.5 px-4">精準攔截非法檔案與重複統編，達成「零髒資料寫入」。</td>
+              <td class="py-3.5 px-4">兩階段匯入：Phase 1 只讀版本差異預覽，Phase 2 原子寫入。</td>
+              <td class="py-3.5 px-4">精準攔截非法檔案與重複統編，確保資料完整性與唯一性 。</td>
             </tr>
             <tr>
               <td class="py-3.5 px-4 font-semibold text-slate-900">5. 資安與部署</td>
