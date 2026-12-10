@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c3k">03 / IoT 資料串接微服務架構</div>
       <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c3t">FastAPI + PG + Redis 獨立遙測微服務</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界告警，並具備微服務斷線時自動讀取 MySQL 快照之雙庫熱備援機制。</p>
+      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界警告，並具備微服務斷線時自動讀取 MySQL 快照之雙庫熱備援機制。</p>
     </div>
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c4k">04 / 資安防護與工程品質</div>
@@ -315,7 +315,7 @@ Redis -->|"正常：WS 推播"| Guard{"多租戶權限閘道"}
 MySQL -.->|"降級：REST 30s 輪詢"| Guard
 Guard -->|"未登入訪客"| Demo["模擬展示數據"]
 Guard -->|"企業客戶 (S/U)"| Tenant["僅限該公司/指定廠區車輛"]
-Guard -->|"內部維運人員"| Admin["全車隊 + 電子圍籬告警"]`,
+Guard -->|"內部維運人員"| Admin["全車隊 + 電子圍籬警告"]`,
 en:`flowchart TD
 IoT["Vehicle sensors (every 3s)"] --> MS["FastAPI telemetry service"]
 MS --> PG[("PostgreSQL time-series")]
