@@ -90,8 +90,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 
   <div class="space-y-8">
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="g1t">系統架構圖：7 容器微服務與網路隔離拓樸</h3>
-      <p class="text-xs text-slate-500 mb-4" data-i18n="g1d">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 遙測數據、閾值警報與資產資料儲存</p>
+      <h3 class="font-bold text-lg text-slate-900 mb-1" data-i18n="g1t">系統架構圖：7 容器微服務與全鏈路資料拓樸</h3>
+      <p class="text-xs text-slate-500 mb-4" data-i18n="g1d">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 遙測雙向分析、獨立警報 Worker、媒體儲存與 CI/CD 管線</p>
       <div class="overflow-x-auto py-2"><pre class="mermaid" data-d="arch"></pre></div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -201,7 +201,7 @@ c3k:'03 / IoT integration microservice',c3t:'Standalone telemetry service: FastA
 c3d:'Vehicle sensor data updating every 3 seconds is split into its own service, with WebSocket push and polygon geofence breach alerts. If the service goes down, the system falls back to MySQL snapshots (dual-database hot standby).',
 c4k:'04 / Security & engineering quality',c4t:'Two-phase import and automated CI checks',
 c4d:'A bulk importer first previews version differences, then writes atomically after confirmation. Security uses RS256 asymmetric JWT, 11 RBAC roles and multi-site isolation, backed by 53 backend and 26 frontend automated tests in CI.',
-g1t:'Architecture: 7-container microservices and network isolation',g1d:'Covers the Nginx secure reverse proxy, Django core business logic, FastAPI telemetry, threshold alerts and asset data storage',
+g1t:'Architecture: 7-container microservices and end-to-end topology',g1d:'Covers Nginx reverse proxy, Django core business, FastAPI bidirectional telemetry analytics, alert worker, media storage and CI/CD pipeline',
 g2t:'State machine: 12-stage cross-department order flow',g2d:'Includes allow-listed rejection boundaries and a three-way automated hand-off on closing',
 g3t:'High-availability data flow: IoT dual-database standby and multi-tenant isolation',g3d:'WebSocket live push ⇄ automatic fallback to REST polling, with IDOR-safe tenant isolation',
 dt:'Architecture & Business Decision Log',dd:'The key architecture trade-offs and risk controls from requirements interviews through go-live',
@@ -222,64 +222,94 @@ ft:'Built for Technical PM, System Analyst & Full-Stack Engineering Opportunitie
 /* ---------- Diagrams: zh / en sources ---------- */
 const D = {
 arch:{
-zh:`flowchart LR
-subgraph Client["前端與外部串接"]
-Browser["使用者瀏覽器<br/>(React 19 SPA)"]
-IoT["車載 IoT 資料源<br/>(地端唯讀閘道)"]
-ExtAPI["Graph API 寄信 &<br/>Google Sheets 同步"]
+zh:`flowchart TB
+subgraph Users["1. 終端存取層"]
+Browser["使用者瀏覽器<br/>(React 19 SPA / TypeScript / Tailwind)"]
+IoTSource["車載 IoT 來源資料庫<br/>(地端閘道 / 唯讀帳號存取)"]
 end
-subgraph Gateway["入口與應用服務層 (Docker)"]
-Nginx["Nginx 反向代理<br/>(:80/:443 + CSP 資安標頭)"]
-Django["Django 核心後端<br/>(業務邏輯 / 稽核 / 匯入)"]
-FastAPI["FastAPI 遙測微服務<br/>(每3秒同步 + WebSocket)"]
-Worker["閾值自動警報<br/>(數據異常與維保到期寄信)"]
+subgraph Edge["2. 邊界代理與安全閘道 (Docker Public Entry)"]
+Nginx["Nginx 反向代理 (:80 / :443)<br/>• 全站安全標頭 & /media CSP Sandbox<br/>• /admin 管理後台 IP 白名單限制"]
 end
-subgraph Data["持久化與快取層"]
-MySQL[("MySQL 8.0<br/>核心交易與資產主檔")]
-PG[("PostgreSQL 16<br/>時序軌跡歷史庫")]
-Redis[("Redis 7<br/>DB0 即時快照 / DB1 節流鎖")]
+subgraph AppLayer["3. 核心應用與微服務層 (Docker Private Network)"]
+Django["Django 5.2 核心業務後端 (Gunicorn)<br/>• RBAC 11 角色與多廠區隔離<br/>• 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>• 單據級聚合稽核日誌 (AuditLog)"]
+FastAPI["FastAPI 高頻遙測微服務 (Uvicorn)<br/>• 每 3 秒增量同步 & 電子圍籬越界判定<br/>• WebSocket RS256 JWT 握手驗證"]
+Worker["獨立非同步警報 Worker<br/>• 輪詢異常事件 & 訂閱到期 (30/5天) 通知"]
 end
-Browser -->|"HTTPS / WSS (RS256 JWT)"| Nginx
+subgraph DataLayer["4. 持久化、快取與媒體儲存層"]
+MySQL[("MySQL 8.0 核心業務庫<br/>• 交易訂單、工單、車籍資產主檔<br/>• 每日遙測災備快照表")]
+PG[("PostgreSQL 16 時序歷史庫<br/>• 車載 GPS 歷史軌跡與感測紀錄")]
+Redis[("Redis 7 雙庫記憶體快取<br/>• DB 0：全車隊即時快照 / Pub-Sub 廣播<br/>• DB 1：多 Worker 登入鎖定 / 節流 / 寄信冷卻")]
+MediaVol[("Media Volume / CDN Ready<br/>• WebP 自動壓縮圖檔 (DM/實車/圖面/工單)")]
+end
+subgraph ExtServices["5. 外部雲端服務與 DevOps 管線"]
+GraphAPI["Microsoft Graph API<br/>(X.509 憑證 / 邀請信與警報派發)"]
+GSheets["Google Sheets API<br/>(成案訂單背景同步控制表)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 項測試守門 + 預編譯映像無痛更新)"]
+end
+Browser -->|"HTTPS REST API"| Nginx
+Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
 Nginx -->|"/api/* & /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
-IoT -->|"增量唯讀拉取"| FastAPI
-Django <--> MySQL
-Django <--> Redis
-Django --> ExtAPI
-Worker --> MySQL
-Worker --> ExtAPI
-FastAPI --> PG
-FastAPI --> Redis
-FastAPI -.->|"每日快照災備"| MySQL`,
-en:`flowchart LR
-subgraph Client["Frontend & external"]
-Browser["User browser<br/>(React 19 SPA)"]
-IoT["Vehicle IoT source<br/>(on-prem read-only gateway)"]
-ExtAPI["Graph API mail &<br/>Google Sheets sync"]
+Nginx -->|"/media/* (唯讀隔離)"| MediaVol
+Django <-->|"業務交易 / 稽核讀寫"| MySQL
+Django <-->|"節流 / 登入鎖定 / 去重 (DB 1)"| Redis
+Django -->|"上傳壓縮儲存"| MediaVol
+Django -->|"降級讀取快照 / 匯出統計報表"| FastAPI
+Django -->|"邀請信 / 重設密碼"| GraphAPI
+Django -->|"非同步排程同步"| GSheets
+IoTSource -->|"每 3 秒增量唯讀 SELECT"| FastAPI
+FastAPI -->|"讀取車籍與多邊形圍籬規則"| MySQL
+FastAPI <-->|"寫入時序軌跡 / 查詢回放與稼動分析"| PG
+FastAPI -->|"寫入即時快照 & Pub/Sub 推播 (DB 0)"| Redis
+FastAPI -.->|"每日定時災備寫入"| MySQL
+Worker <-->|"輪詢未派發事件 & 更新狀態"| MySQL
+Worker <-->|"30 分鐘寄信防抖冷卻 (DB 1)"| Redis
+Worker -->|"寄送異常與訂閱到期預警信"| GraphAPI
+CICD -.->|"拉取已通過測試之容器映像"| AppLayer`,
+en:`flowchart TB
+subgraph Users["1. Client & Data Source Layer"]
+Browser["User Browser<br/>(React 19 SPA / TypeScript / Tailwind)"]
+IoTSource["Vehicle IoT Source DB<br/>(On-Prem Gateway / Read-Only Access)"]
 end
-subgraph Gateway["Entry & application layer (Docker)"]
-Nginx["Nginx reverse proxy<br/>(:80/:443 + CSP headers)"]
-Django["Django core backend<br/>(business logic / audit / import)"]
-FastAPI["FastAPI telemetry service<br/>(3s sync + WebSocket)"]
-Worker["Threshold alerts<br/>(anomalies & maintenance-due mail)"]
+subgraph Edge["2. Edge Reverse Proxy & Security Gateway"]
+Nginx["Nginx Reverse Proxy (:80 / :443)<br/>• Security Headers & /media CSP Sandbox<br/>• /admin IP Allow-List Restriction"]
 end
-subgraph Data["Persistence & cache"]
-MySQL[("MySQL 8.0<br/>transactions & asset master")]
-PG[("PostgreSQL 16<br/>time-series history")]
-Redis[("Redis 7<br/>DB0 live snapshot / DB1 throttle lock")]
+subgraph AppLayer["3. Core Application & Microservices (Docker Network)"]
+Django["Django 5.2 Core Backend (Gunicorn)<br/>• 11 RBAC Roles & Multi-Site Isolation<br/>• 12-Stage Order Engine & 2-Phase Import<br/>• Consolidated AuditLog"]
+FastAPI["FastAPI Telemetry Microservice (Uvicorn)<br/>• 3s Incremental Sync & Geofence Check<br/>• WebSocket RS256 JWT Handshake"]
+Worker["Async Alert Worker<br/>• Anomaly & Subscription Expiry (30d/5d) Mail"]
 end
-Browser -->|"HTTPS / WSS (RS256 JWT)"| Nginx
+subgraph DataLayer["4. Persistence, Cache & Media Storage"]
+MySQL[("MySQL 8.0 Core DB<br/>• Orders, WorkOrders, Asset Master<br/>• Daily Telemetry Backup Table")]
+PG[("PostgreSQL 16 Time-Series DB<br/>• Historical GPS Trajectories & Metrics")]
+Redis[("Redis 7 Dual-DB Cache<br/>• DB 0: Live Snapshot & Pub/Sub Bus<br/>• DB 1: Login Lockout, Throttles & Cooldown")]
+MediaVol[("Media Volume / CDN Ready<br/>• Auto-Compressed WebP Assets")]
+end
+subgraph ExtServices["5. External Cloud APIs & DevOps Pipeline"]
+GraphAPI["Microsoft Graph API<br/>(X.509 Cert / Invites & Alert Mail)"]
+GSheets["Google Sheets API<br/>(Async Order Control Sync)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 Automated Tests + Prebuilt Images)"]
+end
+Browser -->|"HTTPS REST API"| Nginx
+Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
 Nginx -->|"/api/* & /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
-IoT -->|"incremental read-only pull"| FastAPI
-Django <--> MySQL
-Django <--> Redis
-Django --> ExtAPI
-Worker --> MySQL
-Worker --> ExtAPI
-FastAPI --> PG
-FastAPI --> Redis
-FastAPI -.->|"daily snapshot backup"| MySQL`},
+Nginx -->|"/media/* (Read-Only Sandbox)"| MediaVol
+Django <-->|"Transactions & Audit R/W"| MySQL
+Django <-->|"Throttles / Lockout / Dedup (DB 1)"| Redis
+Django -->|"Store Compressed Uploads"| MediaVol
+Django -->|"Fallback Snapshot / Export Analytics"| FastAPI
+Django -->|"Invites & Password Reset"| GraphAPI
+Django -->|"Async Background Sync"| GSheets
+IoTSource -->|"3s Incremental Read-Only SELECT"| FastAPI
+FastAPI -->|"Read Fleet & Polygon Geofence Rules"| MySQL
+FastAPI <-->|"Write History / Query Playback & Analytics"| PG
+FastAPI -->|"Write Live Snapshot & Pub/Sub (DB 0)"| Redis
+FastAPI -.->|"Daily Snapshot Backup"| MySQL
+Worker <-->|"Poll Undispatched Alerts & Update"| MySQL
+Worker <-->|"30-Min Email Debounce (DB 1)"| Redis
+Worker -->|"Dispatch Anomaly & Expiry Mail"| GraphAPI
+CICD -.->|"Pull Verified Container Images"| AppLayer`},
 state:{
 zh:`stateDiagram-v2
 [*] --> Draft: 業務建單 / 客戶試算
@@ -332,6 +362,7 @@ const zhText = new Map();
 document.querySelectorAll('[data-i18n]').forEach(el => zhText.set(el, el.innerHTML));
 const zhTitle = document.title;
 let busy = false;
+let pendingKey = null;
 
 async function setLang(lang, persist = true) {
   const en = lang === 'en';
@@ -346,11 +377,19 @@ async function setLang(lang, persist = true) {
 }
 
 async function renderDiagrams(key) {
-  if (busy) return; busy = true;
+  if (busy) { pendingKey = key; return; }
+  busy = true;
   const nodes = [...document.querySelectorAll('pre.mermaid')];
   nodes.forEach(n => { n.removeAttribute('data-processed'); n.textContent = D[n.dataset.d][key]; });
   try { await mermaid.run({ nodes }); } catch (e) { console.error(e); }
   busy = false;
+  if (pendingKey && pendingKey !== key) {
+    const next = pendingKey;
+    pendingKey = null;
+    await renderDiagrams(next);
+  } else {
+    pendingKey = null;
+  }
 }
 
 document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
