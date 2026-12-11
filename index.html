@@ -94,8 +94,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
         <div>
-          <h3 class="font-bold text-lg text-slate-900" data-i18n="g1t">系統架構圖：7 容器微服務與全鏈路資料拓樸</h3>
-          <p class="text-xs text-slate-500 mt-1" data-i18n="g1d">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 遙測雙向分析、獨立警報 Worker、媒體儲存與 CI/CD 管線</p>
+          <h3 class="font-bold text-lg text-slate-900" data-i18n="g1t">系統架構：服務與資料流</h3>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="g1d">前端、應用服務、資料儲存與外部整合</p>
         </div>
         <button type="button" data-zoom-target="arch" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
           <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
@@ -111,8 +111,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
-            <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">業務狀態機：12 關卡跨部門訂單流</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">含退回白名單防呆邊界與結案三向自動化連動</p>
+            <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">訂單流程：狀態與退回路徑</h3>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">從建單到結案，標示品檢與生管退回</p>
           </div>
           <button type="button" data-zoom-target="state" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
             <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
@@ -127,8 +127,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
-            <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">WebSocket 即時推播 ⇄ 斷線自動降級 REST 輪詢與防 IDOR 隔離</p>
+            <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">IoT 資料流：即時、備援與權限</h3>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">WebSocket 主路徑、REST 備援，並依角色隔離資料</p>
           </div>
           <button type="button" data-zoom-target="flow" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
             <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
@@ -215,21 +215,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 </footer>
 
 <!-- 點擊放大燈箱 Modal -->
-<div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lb-title">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
-    <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
-      <h4 id="lb-title" class="font-bold text-sm sm:text-base text-slate-900"></h4>
-      <div class="flex items-center gap-2">
+<div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="bg-white rounded-none sm:rounded-2xl shadow-2xl w-full h-[100dvh] sm:h-[94dvh] max-w-none sm:max-w-[1600px] max-h-none sm:max-h-[94dvh] flex flex-col overflow-hidden border-0 sm:border border-slate-200">
+    <div class="px-3 sm:px-6 py-3 sm:py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50">
+      <div class="min-w-0">
+        <h4 id="lb-title" class="font-bold text-sm sm:text-base text-slate-900"></h4>
+        <p class="mt-1 text-xs text-slate-500" data-i18n="lbHint">使用＋／－調整大小，滑動檢視圖表</p>
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
         <div class="inline-flex rounded-lg border border-slate-300 bg-white overflow-hidden text-xs font-semibold">
-          <button type="button" id="lb-zoom-out" class="px-2.5 py-1.5 hover:bg-slate-100 text-slate-700" title="縮小">－</button>
-          <span id="lb-zoom-label" class="px-2.5 py-1.5 border-x border-slate-200 text-slate-600 min-w-[54px] text-center">130%</span>
-          <button type="button" id="lb-zoom-in" class="px-2.5 py-1.5 hover:bg-slate-100 text-slate-700" title="放大">＋</button>
+          <button type="button" id="lb-zoom-out" class="min-w-11 min-h-11 px-3 hover:bg-slate-100 text-slate-700" title="縮小" aria-label="縮小">－</button>
+          <span id="lb-zoom-label" class="px-2.5 py-1.5 border-x border-slate-200 text-slate-600 min-w-[58px] text-center self-center">100%</span>
+          <button type="button" id="lb-zoom-in" class="min-w-11 min-h-11 px-3 hover:bg-slate-100 text-slate-700" title="放大" aria-label="放大">＋</button>
         </div>
-        <button type="button" id="lb-close" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold transition" data-i18n="closeBtn">✕ 關閉 (ESC)</button>
+        <button type="button" id="lb-close" class="min-h-11 px-3 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold transition" data-i18n="closeBtn">✕ 關閉 (ESC)</button>
       </div>
     </div>
-    <div id="lb-body" class="flex-1 overflow-auto p-6 bg-white flex items-start justify-center">
-      <div id="lb-canvas" class="origin-top-left transition-transform duration-150"></div>
+    <div id="lb-body" class="flex-1 min-h-0 overflow-auto overscroll-contain p-2 sm:p-6 bg-slate-100 flex items-start justify-start sm:justify-center">
+      <div id="lb-canvas" class="shrink-0"></div>
     </div>
   </div>
 </div>
@@ -268,10 +271,10 @@ c3k:'03 / IoT integration microservice',c3t:'Standalone telemetry service: FastA
 c3d:'Vehicle sensor data updating every 3 seconds is split into its own service, with WebSocket push and polygon geofence breach alerts. If the service goes down, the system falls back to MySQL snapshots (dual-database hot standby).',
 c4k:'04 / Security & engineering quality',c4t:'Two-phase import and automated CI checks',
 c4d:'A bulk importer first previews version differences, then writes atomically after confirmation. Security uses RS256 asymmetric JWT, 11 RBAC roles and multi-site isolation, backed by 53 backend and 26 frontend automated tests in CI.',
-g1t:'Architecture: 7-container microservices and end-to-end topology',g1d:'Covers Nginx reverse proxy, Django core business, FastAPI bidirectional telemetry analytics, alert worker, media storage and CI/CD pipeline',
-g2t:'State machine: 12-stage cross-department order flow',g2d:'Includes allow-listed rejection boundaries and a three-way automated hand-off on closing',
-g3t:'High-availability data flow: IoT dual-database standby and multi-tenant isolation',g3d:'WebSocket live push ⇄ automatic fallback to REST polling, with IDOR-safe tenant isolation',
-zoomBtn:'Click to Enlarge',closeBtn:'✕ Close (ESC)',
+g1t:'System architecture: services and data flow',g1d:'Frontend, application services, storage and integrations',
+g2t:'Order flow: states and return paths',g2d:'From order creation to close, including QC and production returns',
+g3t:'IoT data flow: live, backup and access control',g3d:'WebSocket primary path, REST fallback and role-based data access',
+zoomBtn:'Click to Enlarge',lbHint:'Use + / − to zoom; swipe to pan the diagram',closeBtn:'✕ Close (ESC)',
 dt:'Architecture & Business Decision Log',dd:'The key architecture trade-offs and risk controls from requirements interviews through go-live',
 h1:'Area',h2:'Problem',h3:'Trade-offs and decision',h4:'Business and engineering value',
 r1a:'1. Cross-department order flow',r1b:'ERP, Word, Excel and cloud sheets were re-keyed by hand, with no edit trail.',r1c:'Built a 12-stage state machine ("master + 4 department sub-tables") with a rejection allow-list.',r1d:'No more manual reconciliation; 6 departments with separated responsibilities; one-click Word/Excel output and GSheets sync.',
@@ -287,157 +290,158 @@ p4tag:'Layout & visual design',p4t:'Responsive Layout & Interactive Visual Flow'
 ft:'Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.'
 };
 
-/* ---------- Diagrams: zh / en sources (Avoid leading '1. ' or '• ' to prevent Mermaid Markdown list error) ---------- */
+/* ---------- Diagrams: concise zh / en labels ---------- */
 const D = {
 arch:{
 zh:`flowchart TB
-subgraph Users["[1] 終端存取層"]
-Browser["使用者瀏覽器<br/>(React 19 SPA / TypeScript / Tailwind)"]
-IoTSource["車載 IoT 來源資料庫<br/>(地端閘道 / 唯讀帳號存取)"]
+subgraph Users["用戶端與資料來源"]
+Browser["Web 前端<br/>React · TypeScript"]
+IoTSource["車載閘道<br/>唯讀資料"]
 end
-subgraph Edge["[2] 邊界代理與安全閘道 (Docker Public Entry)"]
-Nginx["Nginx 反向代理 (:80 / :443)<br/>▪ 全站安全標頭 & /media CSP Sandbox<br/>▪ /admin 管理後台 IP 白名單限制"]
+subgraph Edge["入口與安全"]
+Nginx["Nginx<br/>HTTPS · 路由 · 存取限制"]
 end
-subgraph AppLayer["[3] 核心應用與微服務層 (Docker Private Network)"]
-Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與多廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
-FastAPI["FastAPI 高頻遙測微服務 (Uvicorn)<br/>▪ 每 3 秒增量同步 & 電子圍籬越界判定<br/>▪ WebSocket RS256 JWT 握手驗證"]
-Worker["獨立非同步警報 Worker<br/>▪ 輪詢異常事件 & 訂閱到期 (30/5天) 通知"]
+subgraph AppLayer["應用服務"]
+Django["Django<br/>訂單 · 權限 · 稽核"]
+FastAPI["FastAPI<br/>遙測 · 圍籬 · WebSocket"]
+Worker["Alert Worker<br/>事件 · 到期通知"]
 end
-subgraph DataLayer["[4] 持久化、快取與媒體儲存層"]
-MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單、工單、車籍資產主檔<br/>▪ 每日遙測災備快照表")]
-PG[("PostgreSQL 16 時序歷史庫<br/>▪ 車載 GPS 歷史軌跡與感測紀錄")]
-Redis[("Redis 7 雙庫記憶體快取<br/>▪ DB 0：全車隊即時快照 / Pub-Sub 廣播<br/>▪ DB 1：多 Worker 登入鎖定 / 節流 / 寄信冷卻")]
-MediaVol[("Media Volume / CDN Ready<br/>▪ WebP 自動壓縮圖檔 (DM/實車/圖面/工單)")]
+subgraph DataLayer["資料與檔案"]
+MySQL[("MySQL<br/>交易 · 車籍 · 備援快照")]
+PG[("PostgreSQL<br/>GPS 歷史 · 分析")]
+Redis[("Redis<br/>即時快取 · 佇列")]
+MediaVol[("媒體儲存<br/>WebP 檔案")]
 end
-subgraph ExtServices["[5] 外部雲端服務與 DevOps 管線"]
-GraphAPI["Microsoft Graph API<br/>(X.509 憑證 / 邀請信與警報派發)"]
-GSheets["Google Sheets API<br/>(成案訂單背景同步控制表)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 項測試守門 + 預編譯映像無痛更新)"]
+subgraph ExtServices["外部服務與部署"]
+GraphAPI["Microsoft Graph<br/>郵件通知"]
+GSheets["Google Sheets<br/>訂單同步"]
+CICD["GitHub Actions<br/>測試 · 容器部署"]
 end
-Browser -->|"HTTPS REST API"| Nginx
-Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
-Nginx -->|"/api/* & /admin/*"| Django
-Nginx -->|"/ws/telemetry/"| FastAPI
-Nginx -->|"/media/* (唯讀隔離)"| MediaVol
-Django <-->|"業務交易 / 稽核讀寫"| MySQL
-Django <-->|"節流 / 登入鎖定 / 去重 (DB 1)"| Redis
-Django -->|"上傳壓縮儲存"| MediaVol
-Django -->|"降級讀取快照 / 匯出統計報表"| FastAPI
-Django -->|"邀請信 / 重設密碼"| GraphAPI
-Django -->|"非同步排程同步"| GSheets
-IoTSource -->|"每 3 秒增量唯讀 SELECT"| FastAPI
-FastAPI -->|"讀取車籍與多邊形圍籬規則"| MySQL
-FastAPI <-->|"寫入時序軌跡 / 查詢回放與稼動分析"| PG
-FastAPI -->|"寫入即時快照 & Pub/Sub 推播 (DB 0)"| Redis
-FastAPI -.->|"每日定時災備寫入"| MySQL
-Worker <-->|"輪詢未派發事件 & 更新狀態"| MySQL
-Worker <-->|"30 分鐘寄信防抖冷卻 (DB 1)"| Redis
-Worker -->|"寄送異常與訂閱到期預警信"| GraphAPI
-CICD -.->|"拉取已通過測試之容器映像"| AppLayer`,
+Browser -->|"HTTPS"| Nginx
+Nginx -->|"/api"| Django
+Nginx -->|"WebSocket"| FastAPI
+Nginx -->|"/media"| MediaVol
+IoTSource -->|"唯讀遙測"| FastAPI
+Django <-->|"訂單 · 稽核"| MySQL
+Django <-->|"登入 · 節流"| Redis
+Django -->|"上傳"| MediaVol
+Django -->|"郵件"| GraphAPI
+Django -->|"同步"| GSheets
+Django -->|"快照 / 報表"| FastAPI
+FastAPI -->|"車籍 · 規則"| MySQL
+FastAPI <-->|"歷史 · 分析"| PG
+FastAPI -->|"即時快照"| Redis
+FastAPI -.->|"每日備援"| MySQL
+Worker <-->|"告警事件"| MySQL
+Worker <-->|"寄信冷卻"| Redis
+Worker -->|"通知"| GraphAPI
+CICD -.->|"映像部署"| AppLayer`,
 en:`flowchart TB
-subgraph Users["[1] Client & Data Source Layer"]
-Browser["User Browser<br/>(React 19 SPA / TypeScript / Tailwind)"]
-IoTSource["Vehicle IoT Source DB<br/>(On-Prem Gateway / Read-Only Access)"]
+subgraph Users["Clients & data sources"]
+Browser["Web frontend<br/>React · TypeScript"]
+IoTSource["Vehicle gateway<br/>Read-only data"]
 end
-subgraph Edge["[2] Edge Reverse Proxy & Security Gateway"]
-Nginx["Nginx Reverse Proxy (:80 / :443)<br/>▪ Security Headers & /media CSP Sandbox<br/>▪ /admin IP Allow-List Restriction"]
+subgraph Edge["Entry & security"]
+Nginx["Nginx<br/>HTTPS · routing · access control"]
 end
-subgraph AppLayer["[3] Core Application & Microservices (Docker Network)"]
-Django["Django 5.2 Core Backend (Gunicorn)<br/>▪ 11 RBAC Roles & Multi-Site Isolation<br/>▪ 12-Stage Order Engine & 2-Phase Import<br/>▪ Consolidated AuditLog"]
-FastAPI["FastAPI Telemetry Microservice (Uvicorn)<br/>▪ 3s Incremental Sync & Geofence Check<br/>▪ WebSocket RS256 JWT Handshake"]
-Worker["Async Alert Worker<br/>▪ Anomaly & Subscription Expiry (30d/5d) Mail"]
+subgraph AppLayer["Application services"]
+Django["Django<br/>Orders · access · audit"]
+FastAPI["FastAPI<br/>Telemetry · geofence · WebSocket"]
+Worker["Alert worker<br/>Events · expiry notices"]
 end
-subgraph DataLayer["[4] Persistence, Cache & Media Storage"]
-MySQL[("MySQL 8.0 Core DB<br/>▪ Orders, WorkOrders, Asset Master<br/>▪ Daily Telemetry Backup Table")]
-PG[("PostgreSQL 16 Time-Series DB<br/>▪ Historical GPS Trajectories & Metrics")]
-Redis[("Redis 7 Dual-DB Cache<br/>▪ DB 0: Live Snapshot & Pub/Sub Bus<br/>▪ DB 1: Login Lockout, Throttles & Cooldown")]
-MediaVol[("Media Volume / CDN Ready<br/>▪ Auto-Compressed WebP Assets")]
+subgraph DataLayer["Data & files"]
+MySQL[("MySQL<br/>Orders · fleet · backup snapshots")]
+PG[("PostgreSQL<br/>GPS history · analytics")]
+Redis[("Redis<br/>Live cache · queue")]
+MediaVol[("Media storage<br/>WebP files")]
 end
-subgraph ExtServices["[5] External Cloud APIs & DevOps Pipeline"]
-GraphAPI["Microsoft Graph API<br/>(X.509 Cert / Invites & Alert Mail)"]
-GSheets["Google Sheets API<br/>(Async Order Control Sync)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 Automated Tests + Prebuilt Images)"]
+subgraph ExtServices["Integrations & deployment"]
+GraphAPI["Microsoft Graph<br/>Email"]
+GSheets["Google Sheets<br/>Order sync"]
+CICD["GitHub Actions<br/>Tests · container deploy"]
 end
-Browser -->|"HTTPS REST API"| Nginx
-Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
-Nginx -->|"/api/* & /admin/*"| Django
-Nginx -->|"/ws/telemetry/"| FastAPI
-Nginx -->|"/media/* (Read-Only Sandbox)"| MediaVol
-Django <-->|"Transactions & Audit R/W"| MySQL
-Django <-->|"Throttles / Lockout / Dedup (DB 1)"| Redis
-Django -->|"Store Compressed Uploads"| MediaVol
-Django -->|"Fallback Snapshot / Export Analytics"| FastAPI
-Django -->|"Invites & Password Reset"| GraphAPI
-Django -->|"Async Background Sync"| GSheets
-IoTSource -->|"3s Incremental Read-Only SELECT"| FastAPI
-FastAPI -->|"Read Fleet & Polygon Geofence Rules"| MySQL
-FastAPI <-->|"Write History / Query Playback & Analytics"| PG
-FastAPI -->|"Write Live Snapshot & Pub/Sub (DB 0)"| Redis
-FastAPI -.->|"Daily Snapshot Backup"| MySQL
-Worker <-->|"Poll Undispatched Alerts & Update"| MySQL
-Worker <-->|"30-Min Email Debounce (DB 1)"| Redis
-Worker -->|"Dispatch Anomaly & Expiry Mail"| GraphAPI
-CICD -.->|"Pull Verified Container Images"| AppLayer`},
+Browser -->|"HTTPS"| Nginx
+Nginx -->|"/api"| Django
+Nginx -->|"WebSocket"| FastAPI
+Nginx -->|"/media"| MediaVol
+IoTSource -->|"Read-only telemetry"| FastAPI
+Django <-->|"Orders · audit"| MySQL
+Django <-->|"Login · throttling"| Redis
+Django -->|"Uploads"| MediaVol
+Django -->|"Email"| GraphAPI
+Django -->|"Sync"| GSheets
+Django -->|"Snapshots / reports"| FastAPI
+FastAPI -->|"Fleet · rules"| MySQL
+FastAPI <-->|"History · analytics"| PG
+FastAPI -->|"Live snapshot"| Redis
+FastAPI -.->|"Daily backup"| MySQL
+Worker <-->|"Alert events"| MySQL
+Worker <-->|"Email cooldown"| Redis
+Worker -->|"Notices"| GraphAPI
+CICD -.->|"Deploy images"| AppLayer`},
 state:{
 zh:`stateDiagram-v2
-[*] --> Draft: 業務建單 / 客戶試算
-Draft --> SalesSubmit: 送出訂單 (草稿完成)
-SalesSubmit --> Drawing: 圖面排程
-Drawing --> Material: 繪圖確認
-Material --> Production: 材控填到料日 (通知倉管)
-Production --> QC: 生產完成送品檢
-QC --> Production: 品檢 NG (限退生產)
-Production --> SalesSubmit: 生管退回業務重審
-QC --> Shipped: 實際出貨
-Shipped --> Closed: 財務結算歸檔
-Closed --> [*]: 車輛過戶 + 啟動訂閱 + 同步表單`,
+[*] --> Draft: 建立草稿
+Draft --> SalesSubmit: 送出訂單
+SalesSubmit --> Drawing: 排程圖面
+Drawing --> Material: 圖面確認
+Material --> Production: 物料到貨
+Production --> QC: 完工送檢
+QC --> Production: NG / 退回生產
+Production --> SalesSubmit: 生管退回
+QC --> Shipped: 合格出貨
+Shipped --> Closed: 財務結案
+Closed --> [*]: 過戶 · 訂閱 · 同步`,
 en:`stateDiagram-v2
-[*] --> Draft: Sales creates order / customer quote
-Draft --> SalesSubmit: Submit order (draft done)
+[*] --> Draft: Create draft
+Draft --> SalesSubmit: Submit order
 SalesSubmit --> Drawing: Schedule drawings
-Drawing --> Material: Drawing confirmed
-Material --> Production: Material control sets arrival date (notify warehouse)
-Production --> QC: Production done, send to QC
-QC --> Production: QC NG (return to production only)
-Production --> SalesSubmit: Production control returns to sales
-QC --> Shipped: Actual shipment
-Shipped --> Closed: Finance settles and archives
-Closed --> [*]: Vehicle transfer + start subscription + sync forms`},
+Drawing --> Material: Drawings approved
+Material --> Production: Materials arrive
+Production --> QC: Send for QC
+QC --> Production: NG / return to production
+Production --> SalesSubmit: Return to sales
+QC --> Shipped: Pass QC · ship
+Shipped --> Closed: Finance closes
+Closed --> [*]: Transfer · subscribe · sync`},
 flow:{
 zh:`flowchart TD
-IoT["車載感測器 (每 3 秒)"] --> MS["FastAPI 遙測微服務"]
-MS --> PG[("PostgreSQL 時序庫")]
-MS --> Redis[("Redis DB 0 即時快照")]
-MS -.->|"每日災備"| MySQL[("MySQL 災備表")]
-Redis -->|"正常：WS 推播"| Guard{"多租戶權限閘道"}
-MySQL -.->|"降級：REST 30s 輪詢"| Guard
-Guard -->|"未登入訪客"| Demo["模擬展示數據"]
-Guard -->|"企業客戶 (S/U)"| Tenant["僅限該公司/指定廠區車輛"]
-Guard -->|"內部維運人員"| Admin["全車隊 + 電子圍籬警告"]`,
+IoT["車載感測器"] -->|"每 3 秒"| MS["FastAPI 遙測"]
+MS -->|"歷史紀錄"| PG[("PostgreSQL")]
+MS -->|"即時快照"| Redis[("Redis")]
+MS -.->|"每日備援"| MySQL[("MySQL 快照")]
+Redis -->|"WebSocket 主路徑"| Guard{"權限檢查"}
+MySQL -.->|"REST 輪詢備援"| Guard
+Guard -->|"訪客"| Demo["模擬資料"]
+Guard -->|"企業客戶"| Tenant["指定公司 / 廠區"]
+Guard -->|"內部人員"| Admin["全車隊 · 圍籬警示"]`,
 en:`flowchart TD
-IoT["Vehicle sensors (every 3s)"] --> MS["FastAPI telemetry service"]
-MS --> PG[("PostgreSQL time-series")]
-MS --> Redis[("Redis DB 0 live snapshot")]
-MS -.->|"daily backup"| MySQL[("MySQL backup tables")]
-Redis -->|"Normal: WS push"| Guard{"Multi-tenant access gate"}
-MySQL -.->|"Fallback: REST 30s polling"| Guard
-Guard -->|"Anonymous visitor"| Demo["Simulated demo data"]
-Guard -->|"Enterprise customer (S/U)"| Tenant["Only that company's / site's vehicles"]
-Guard -->|"Internal operations"| Admin["Whole fleet + geofence alerts"]`}};
+IoT["Vehicle sensors"] -->|"Every 3s"| MS["FastAPI telemetry"]
+MS -->|"History"| PG[("PostgreSQL")]
+MS -->|"Live snapshot"| Redis[("Redis")]
+MS -.->|"Daily backup"| MySQL[("MySQL snapshot")]
+Redis -->|"WebSocket primary"| Guard{"Access check"}
+MySQL -.->|"REST polling fallback"| Guard
+Guard -->|"Visitor"| Demo["Demo data"]
+Guard -->|"Customer"| Tenant["Assigned company / site"]
+Guard -->|"Operations"| Admin["Full fleet · geofence alerts"]`}};
 
 /* ---------- Lightbox Modal Logic ---------- */
 const modal = document.getElementById('lightbox-modal');
 const lbTitle = document.getElementById('lb-title');
 const lbCanvas = document.getElementById('lb-canvas');
 const lbZoomLabel = document.getElementById('lb-zoom-label');
-let zoomPct = 130;
+let zoomPct = 100;
 
 function applyZoom() {
   lbZoomLabel.textContent = zoomPct + '%';
+  lbCanvas.style.width = zoomPct + '%';
   const svg = lbCanvas.querySelector('svg');
   if (svg) {
     svg.style.maxWidth = 'none';
-    svg.style.width = zoomPct + '%';
+    svg.style.display = 'block';
+    svg.style.width = '100%';
+    svg.style.height = 'auto';
   }
 }
 
@@ -450,7 +454,7 @@ function openLightbox(targetKey) {
   lbCanvas.innerHTML = '';
   const cloned = svg.cloneNode(true);
   lbCanvas.appendChild(cloned);
-  zoomPct = window.innerWidth < 640 ? 180 : 130;
+  zoomPct = 100;
   applyZoom();
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
@@ -466,7 +470,7 @@ document.querySelectorAll('[data-zoom-target]').forEach(el => {
 });
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
 document.getElementById('lb-zoom-in').addEventListener('click', () => { zoomPct = Math.min(250, zoomPct + 25); applyZoom(); });
-document.getElementById('lb-zoom-out').addEventListener('click', () => { zoomPct = Math.max(80, zoomPct - 25); applyZoom(); });
+document.getElementById('lb-zoom-out').addEventListener('click', () => { zoomPct = Math.max(60, zoomPct - 25); applyZoom(); });
 modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeLightbox(); });
 
