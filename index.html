@@ -15,6 +15,8 @@
 body{font-family:'Inter','Noto Sans TC',sans-serif}
 .mermaid svg{max-width:100%;height:auto;margin:0 auto}
 .diagram-box{cursor:zoom-in;position:relative}
+#lb-body{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#lb-canvas svg{display:block;max-width:none!important;height:auto!important;margin:0 auto}
 a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;border-radius:4px}
 .lang-btn[aria-pressed="true"]{background:#f59e0b;color:#0f172a}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
@@ -91,7 +93,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 
   <div class="space-y-8">
     <!-- 圖 1 -->
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+    <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
         <div>
           <h3 class="font-bold text-lg text-slate-900" data-i18n="g1t">系統架構圖：7 容器微服務與全鏈路資料拓樸</h3>
@@ -108,7 +110,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- 圖 2 -->
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">業務狀態機：12 關卡跨部門訂單流</h3>
@@ -124,7 +126,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       </div>
 
       <!-- 圖 3 -->
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
@@ -214,22 +216,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   <p>© 2026 Willy Chuang (莊竣崴). <span data-i18n="ft">Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.</span></p>
 </footer>
 
-<!-- 點擊放大燈箱 Modal -->
-<div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lb-title">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden border border-slate-200">
-    <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
-      <h4 id="lb-title" class="font-bold text-sm sm:text-base text-slate-900"></h4>
-      <div class="flex items-center gap-2">
+<!-- 全螢幕高清晰度放大燈箱 Modal（支援桌機與手機拖曳捲動） -->
+<div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-[96vw] h-[94dvh] flex flex-col overflow-hidden border border-slate-200">
+    <div class="px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50 shrink-0">
+      <div class="min-w-0 flex-1">
+        <h4 id="lb-title" class="font-bold text-xs sm:text-base text-slate-900 truncate"></h4>
+        <p class="text-[11px] text-slate-500 hidden sm:block" data-i18n="lbHint">可自由上下左右滑動檢視細節，或使用右側按鈕調整縮放倍率</p>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <div class="inline-flex rounded-lg border border-slate-300 bg-white overflow-hidden text-xs font-semibold">
-          <button type="button" id="lb-zoom-out" class="px-2.5 py-1.5 hover:bg-slate-100 text-slate-700" title="縮小">－</button>
-          <span id="lb-zoom-label" class="px-2.5 py-1.5 border-x border-slate-200 text-slate-600 min-w-[54px] text-center">130%</span>
-          <button type="button" id="lb-zoom-in" class="px-2.5 py-1.5 hover:bg-slate-100 text-slate-700" title="放大">＋</button>
+          <button type="button" id="lb-zoom-out" class="px-2.5 py-1.5 hover:bg-slate-100 active:bg-slate-200 text-slate-700" aria-label="Zoom out">－</button>
+          <span id="lb-zoom-label" class="px-2 sm:px-2.5 py-1.5 border-x border-slate-200 text-slate-700 min-w-[50px] text-center select-none">100%</span>
+          <button type="button" id="lb-zoom-in" class="px-2.5 py-1.5 hover:bg-slate-100 active:bg-slate-200 text-slate-700" aria-label="Zoom in">＋</button>
         </div>
-        <button type="button" id="lb-close" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold transition" data-i18n="closeBtn">✕ 關閉 (ESC)</button>
+        <button type="button" id="lb-zoom-reset" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition" data-i18n="resetBtn">重設</button>
+        <button type="button" id="lb-close" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold transition" data-i18n="closeBtn">✕ 關閉</button>
       </div>
     </div>
-    <div id="lb-body" class="flex-1 overflow-auto p-6 bg-white flex items-start justify-center">
-      <div id="lb-canvas" class="origin-top-left transition-transform duration-150"></div>
+    <div id="lb-body" class="flex-1 overflow-auto p-4 sm:p-8 bg-white">
+      <div id="lb-canvas" class="min-w-max"></div>
     </div>
   </div>
 </div>
@@ -271,7 +277,7 @@ c4d:'A bulk importer first previews version differences, then writes atomically 
 g1t:'Architecture: 7-container microservices and end-to-end topology',g1d:'Covers Nginx reverse proxy, Django core business, FastAPI bidirectional telemetry analytics, alert worker, media storage and CI/CD pipeline',
 g2t:'State machine: 12-stage cross-department order flow',g2d:'Includes allow-listed rejection boundaries and a three-way automated hand-off on closing',
 g3t:'High-availability data flow: IoT dual-database standby and multi-tenant isolation',g3d:'FastAPI JWT-filtered WebSocket push ⇄ automatic fallback to Django REST polling',
-zoomBtn:'Click to Enlarge',closeBtn:'✕ Close (ESC)',
+zoomBtn:'Click to Enlarge',resetBtn:'Reset',closeBtn:'✕ Close',lbHint:'Scroll or drag in any direction to inspect details, or use the zoom controls',
 dt:'Architecture & Business Decision Log',dd:'The key architecture trade-offs and risk controls from requirements interviews through go-live',
 h1:'Area',h2:'Problem',h3:'Trade-offs and decision',h4:'Business and engineering value',
 r1a:'1. Cross-department order flow',r1b:'ERP, Word, Excel and cloud sheets were re-keyed by hand, with no edit trail.',r1c:'Built a 12-stage state machine ("master + 4 department sub-tables") with a rejection allow-list.',r1d:'No more manual reconciliation; 6 departments with separated responsibilities; one-click Word/Excel output and GSheets sync.',
@@ -423,20 +429,35 @@ MySQL -.->|"Fallback: REST 30s Poll"| DjangoAPI["Django Fallback API<br/>(Filter
 WS -->|"Push Authorized Vehicles Only"| FE["User Frontend Dashboard<br/>▪ Guest: Demo vehicles only<br/>▪ Customer: Subscribed site vehicles<br/>▪ Staff: Full fleet + geofence alerts"]
 DjangoAPI -.->|"Graceful Fallback"| FE`}};
 
-/* ---------- Lightbox Modal Logic ---------- */
+/* ---------- Lightbox Modal Logic (True pixel-based scaling for Desktop & Mobile) ---------- */
 const modal = document.getElementById('lightbox-modal');
 const lbTitle = document.getElementById('lb-title');
+const lbBody = document.getElementById('lb-body');
 const lbCanvas = document.getElementById('lb-canvas');
 const lbZoomLabel = document.getElementById('lb-zoom-label');
-let zoomPct = 130;
+let baseWidthPx = 1200;
+let defaultScale = 1.0;
+let currentScale = 1.0;
 
 function applyZoom() {
-  lbZoomLabel.textContent = zoomPct + '%';
+  const pct = Math.round((currentScale / defaultScale) * 100);
+  lbZoomLabel.textContent = pct + '%';
   const svg = lbCanvas.querySelector('svg');
   if (svg) {
-    svg.style.maxWidth = 'none';
-    svg.style.width = zoomPct + '%';
+    const targetW = Math.round(baseWidthPx * currentScale);
+    svg.style.width = targetW + 'px';
   }
+}
+
+function getNaturalSvgWidth(svg, targetKey) {
+  const vb = svg.getAttribute('viewBox');
+  if (vb) {
+    const parts = vb.trim().split(/[\s,]+/);
+    if (parts.length === 4 && !Number.isNaN(Number(parts[2]))) {
+      return Math.max(Number(parts[2]), targetKey === 'arch' ? 1200 : 800);
+    }
+  }
+  return targetKey === 'arch' ? 1300 : 850;
 }
 
 function openLightbox(targetKey) {
@@ -448,10 +469,19 @@ function openLightbox(targetKey) {
   lbCanvas.innerHTML = '';
   const cloned = svg.cloneNode(true);
   lbCanvas.appendChild(cloned);
-  zoomPct = window.innerWidth < 640 ? 180 : 130;
-  applyZoom();
+
+  const naturalW = getNaturalSvgWidth(cloned, targetKey);
+  const isMobile = window.innerWidth < 768;
+  // 手機版直接以完整可讀寬度展開（至少 1050px ~ 1350px），桌機版以原始寬度 1.15 倍展開
+  baseWidthPx = isMobile ? Math.max(naturalW, targetKey === 'arch' ? 1350 : 900) : Math.max(naturalW * 1.15, targetKey === 'arch' ? 1350 : 950);
+  defaultScale = 1.0;
+  currentScale = defaultScale;
+
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
+  applyZoom();
+  lbBody.scrollTop = 0;
+  lbBody.scrollLeft = 0;
 }
 
 function closeLightbox() {
@@ -463,8 +493,10 @@ document.querySelectorAll('[data-zoom-target]').forEach(el => {
   el.addEventListener('click', () => openLightbox(el.dataset.zoomTarget));
 });
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('lb-zoom-in').addEventListener('click', () => { zoomPct = Math.min(250, zoomPct + 25); applyZoom(); });
-document.getElementById('lb-zoom-out').addEventListener('click', () => { zoomPct = Math.max(80, zoomPct - 25); applyZoom(); });
+document.getElementById('lb-zoom-in').addEventListener('click', () => { currentScale = Math.min(2.4, +(currentScale + 0.2).toFixed(2)); applyZoom(); });
+document.getElementById('lb-zoom-out').addEventListener('click', () => { currentScale = Math.max(0.5, +(currentScale - 0.2).toFixed(2)); applyZoom(); });
+document.getElementById('lb-zoom-reset').addEventListener('click', () => { currentScale = defaultScale; applyZoom(); lbBody.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); });
+lbCanvas.addEventListener('dblclick', () => { currentScale = currentScale === defaultScale ? 1.4 : defaultScale; applyZoom(); });
 modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeLightbox(); });
 
