@@ -79,13 +79,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </div>
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c3k">03 / IoT 資料串接微服務架構</div>
-      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c3t">FastAPI + PG + Redis 獨立遙測微服務</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界警告，並具備微服務斷線時自動讀取 MySQL 快照之雙庫熱備援機制。</p>
+      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c3t">FastAPI 遙測服務＋Django 內部告警模組</h3>
+      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">FastAPI 每 3 秒增量讀取車載遙測，歷史資料寫入 PostgreSQL，即時快照與 Pub/Sub 使用 Redis DB 0。Django 內部 Telemetry Service 模組依圍籬與閾值判斷告警，並寫入 Core_AlertEvent。WebSocket 斷線時前端每 30 秒改以 Django REST 輪詢；FastAPI 不可用時可讀取 MySQL 災備快照，資料新鮮度受快照更新頻率限制。</p>
     </div>
     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c4k">04 / 資安防護與工程品質</div>
       <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c4t">兩階段匯入與 CI 自動化確認</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c4d">設計「先預覽版本差異檢核、確認後原子寫入」批次匯入器保障資料完整性；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並建立後端 53 項＋前端 26 項自動化測試與 CI 檢核。</p>
+      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c4d">設計「先預覽版本差異檢核、確認後原子寫入」批次匯入器保障資料完整性；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並以 CI 自動執行前後端測試。</p>
     </div>
   </div>
 
@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">訂單流程：狀態與退回路徑</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">從建單到結案，標示品檢與生管退回</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">12 關卡流程摘要，標示品檢與生管退回路徑</p>
           </div>
           <button type="button" data-zoom-target="state" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
             <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
@@ -128,7 +128,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">IoT 資料流：即時、備援與權限</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">WebSocket 主路徑、REST 備援，並依角色隔離資料</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">WebSocket 即時推播；斷線後每 30 秒 REST 輪詢，FastAPI 不可用時讀取 MySQL 災備快照</p>
           </div>
           <button type="button" data-zoom-target="flow" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
             <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         <tbody class="divide-y divide-slate-200 text-slate-600">
           <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r1a">1. 跨部門訂單流</td><td class="py-3.5 px-4" data-i18n="r1b">ERP、Word、Excel 與雲端表格重複登打，無修改軌跡。</td><td class="py-3.5 px-4" data-i18n="r1c">建立「主表＋4 部門子表」12 關卡狀態機與退回白名單。</td><td class="py-3.5 px-4" data-i18n="r1d">消除人工對表；6 部門權責隔離；一鍵輸出 Word/Excel 與同步 GSheets。</td></tr>
           <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r2a">2. 資產履歷一致</td><td class="py-3.5 px-4" data-i18n="r2b">直接改車輛主表會使歷史斷裂，刪交易導致狀態錯亂。</td><td class="py-3.5 px-4" data-i18n="r2c">「帳本層＋快取層」分離，工單為零件變更唯一入口。</td><td class="py-3.5 px-4" data-i18n="r2d">寫入時嚴格防呆硬體閥門數；單據聚合稽核日誌完整可追溯。</td></tr>
-          <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r3a">3. IoT 資料串接效能</td><td class="py-3.5 px-4" data-i18n="r3b">每 3 秒感測器寫入與核心 ERP 共用 MySQL 易鎖表延遲。</td><td class="py-3.5 px-4" data-i18n="r3c">拆出 FastAPI + PostgreSQL + Redis 微服務＋雙庫降級。</td><td class="py-3.5 px-4" data-i18n="r3d">毫秒級 WS 監控與圍籬越界告警；微服務重啟時前端無縫降級零中斷。</td></tr>
+          <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r3a">3. IoT 資料串接效能</td><td class="py-3.5 px-4" data-i18n="r3b">高頻遙測若與核心 ERP 交易共用 MySQL，可能造成資源競爭與延遲。</td><td class="py-3.5 px-4" data-i18n="r3c">FastAPI 將歷史資料寫入 PostgreSQL、即時快照寫入 Redis DB 0；Django REST 可在微服務不可用時讀取 MySQL 災備快照。</td><td class="py-3.5 px-4" data-i18n="r3d">WebSocket 提供即時推播；連線中斷時改以 REST 輪詢，服務不可用時降級讀取災備快照，資料可能較舊。</td></tr>
           <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r4a">4. 批次匯入防呆</td><td class="py-3.5 px-4" data-i18n="r4b">批次匯入客戶、車型與零件時易產生重複或髒資料。</td><td class="py-3.5 px-4" data-i18n="r4c">兩階段匯入：Phase 1 只讀版本差異預覽，Phase 2 原子寫入。</td><td class="py-3.5 px-4" data-i18n="r4d">精準攔截非法檔案與重複統編，確保資料完整性與唯一性。</td></tr>
           <tr><td class="py-3.5 px-4 font-semibold text-slate-900" data-i18n="r5a">5. 資安與部署</td><td class="py-3.5 px-4" data-i18n="r5b">地端機台需隔離外網，但傳統手動建置易與雲端環境脫節。</td><td class="py-3.5 px-4" data-i18n="r5c">GitHub Actions 預編譯映像（GHCR）＋7 網域白名單。</td><td class="py-3.5 px-4" data-i18n="r5d">地端免開公網套件庫即可一條指令更新，遷移雲端指令 100% 一致。</td></tr>
         </tbody>
@@ -267,19 +267,19 @@ c1k:'01 / Cross-department process consolidation',c1t:'12-stage state machine, r
 c1d:'Replaced repeated manual entry across ERP, Word, Excel and cloud forms with a "master table + 4 department sub-tables" state machine. QC and production-control rejections are limited by an allow-list, and one click generates the Word material-control sheet, Excel file and Google Sheets sync.',
 c2k:'02 / Ledger & asset consistency',c2t:'Ledger layer separated from cache layer, with aggregate auditing',
 c2d:'Maintenance work orders are the only entry point for changing equipment parts and hardware valves, with remaining hardware capacity checked on every write. An AuditLog records before/after snapshots of every change.',
-c3k:'03 / IoT integration microservice',c3t:'Standalone telemetry service: FastAPI + PostgreSQL + Redis',
-c3d:'Vehicle sensor data updating every 3 seconds is split into its own service, with WebSocket push and polygon geofence breach alerts. If the service goes down, the system falls back to MySQL snapshots (dual-database hot standby).',
+c3k:'03 / IoT integration microservice',c3t:'FastAPI telemetry with an internal Django alert module',
+c3d:'FastAPI incrementally polls vehicle telemetry every 3 seconds, writes history to PostgreSQL, and uses Redis DB 0 for live snapshots and Pub/Sub. Django’s internal Telemetry Service module evaluates geofence and threshold alerts and writes Core_AlertEvent. If WebSocket disconnects, the frontend polls Django REST every 30 seconds; if FastAPI is unavailable, Django can read MySQL disaster-recovery snapshots, whose freshness depends on the backup interval.',
 c4k:'04 / Security & engineering quality',c4t:'Two-phase import and automated CI checks',
-c4d:'A bulk importer first previews version differences, then writes atomically after confirmation. Security uses RS256 asymmetric JWT, 11 RBAC roles and multi-site isolation, backed by 53 backend and 26 frontend automated tests in CI.',
+c4d:'A bulk importer first previews version differences, then writes atomically after confirmation. Security uses RS256 asymmetric JWT, 11 RBAC roles and multi-site isolation, with automated frontend and backend tests in CI.',
 g1t:'System architecture: services and data flow',g1d:'Frontend, application services, storage and integrations',
-g2t:'Order flow: states and return paths',g2d:'From order creation to close, including QC and production returns',
-g3t:'IoT data flow: live, backup and access control',g3d:'WebSocket primary path, REST fallback and role-based data access',
+g2t:'Order flow: states and return paths',g2d:'High-level view of the 12-stage flow, including QC and production return paths',
+g3t:'IoT data flow: live, fallback and access control',g3d:'WebSocket push; REST polling every 30 seconds after disconnect, with MySQL disaster-recovery snapshots if FastAPI is unavailable',
 zoomBtn:'Click to Enlarge',lbHint:'Use + / − to zoom; swipe to pan the diagram',closeBtn:'✕ Close (ESC)',
 dt:'Architecture & Business Decision Log',dd:'The key architecture trade-offs and risk controls from requirements interviews through go-live',
 h1:'Area',h2:'Problem',h3:'Trade-offs and decision',h4:'Business and engineering value',
 r1a:'1. Cross-department order flow',r1b:'ERP, Word, Excel and cloud sheets were re-keyed by hand, with no edit trail.',r1c:'Built a 12-stage state machine ("master + 4 department sub-tables") with a rejection allow-list.',r1d:'No more manual reconciliation; 6 departments with separated responsibilities; one-click Word/Excel output and GSheets sync.',
 r2a:'2. Asset history integrity',r2b:'Editing the vehicle master directly breaks history; deleting transactions corrupts state.',r2c:'Separated a ledger layer from a cache layer; work orders are the only way to change parts.',r2d:'Hardware valve counts validated on write; aggregated audit logs are fully traceable.',
-r3a:'3. IoT data throughput',r3b:'Sensor writes every 3 seconds sharing MySQL with the core ERP risked lock contention and delays.',r3c:'Split out FastAPI + PostgreSQL + Redis, with dual-database fallback.',r3d:'Millisecond-level WS monitoring and geofence alerts; the frontend degrades gracefully with zero downtime when the service restarts.',
+r3a:'3. IoT data flow and throughput',r3b:'High-frequency telemetry sharing the core ERP MySQL can contend with transactional workloads and add latency.',r3c:'FastAPI writes history to PostgreSQL and live snapshots to Redis DB 0; Django’s internal Telemetry Service module evaluates alerts and records events. Django REST can read MySQL disaster-recovery snapshots when FastAPI is unavailable.',r3d:'WebSocket provides live updates; after a disconnect the frontend polls REST, and falls back to disaster-recovery snapshots if FastAPI is unavailable. Snapshot data may be stale.',
 r4a:'4. Safe bulk import',r4b:'Bulk-importing customers, vehicle models and parts easily created duplicates or dirty data.',r4c:'Two phases: a read-only version-diff preview, then an atomic write.',r4d:'Rejects invalid files and duplicate tax IDs, keeping data complete and unique.',
 r5a:'5. Security & deployment',r5b:'On-premise machines must be isolated from the internet, yet manual builds drift from the cloud environment.',r5c:'Prebuilt images via GitHub Actions (GHCR) plus a 7-domain allow-list.',r5d:'On-premise updates with one command and no public package registry; cloud migration uses the identical command.',
 pt:'Full-Stack and Team Projects',pd:'Covers a live frontend deployment, a team-lead project, frontend–backend API integration and responsive interface design',
@@ -302,39 +302,40 @@ subgraph Edge["入口與安全"]
 Nginx["Nginx<br/>HTTPS · 路由 · 存取限制"]
 end
 subgraph AppLayer["應用服務"]
-Django["Django<br/>訂單 · 權限 · 稽核"]
-FastAPI["FastAPI<br/>遙測 · 圍籬 · WebSocket"]
-Worker["Alert Worker<br/>事件 · 到期通知"]
+Django["Django<br/>訂單 · 權限 · 稽核<br/>內部 Telemetry 模組：告警判斷"]
+FastAPI["FastAPI<br/>每 3 秒增量拉取 · WebSocket JWT"]
+Worker["Alert Worker<br/>告警 / 訂閱到期通知 · 30 秒輪詢"]
 end
 subgraph DataLayer["資料與檔案"]
-MySQL[("MySQL<br/>交易 · 車籍 · 備援快照")]
+MySQL[("MySQL 8<br/>交易 · 車籍 · 災備快照")]
 PG[("PostgreSQL<br/>GPS 歷史 · 分析")]
-Redis[("Redis<br/>即時快取 · 佇列")]
+Redis[("Redis 7<br/>requirepass · AOF · maxmemory 256 MB / volatile-LRU<br/>DB 0: 快照 / Pub-Sub<br/>DB 1: 鎖定 · 節流 · 去重 · 冷卻")]
 MediaVol[("媒體儲存<br/>WebP 檔案")]
 end
 subgraph ExtServices["外部服務與部署"]
-GraphAPI["Microsoft Graph<br/>郵件通知"]
-GSheets["Google Sheets<br/>訂單同步"]
-CICD["GitHub Actions<br/>測試 · 容器部署"]
+GraphAPI["Microsoft Graph<br/>X.509 / Secret · 郵件通知"]
+GSheets["Google Sheets<br/>訂單背景同步"]
+CICD["GitHub Actions → GHCR<br/>CI 測試 · 映像部署"]
 end
 Browser -->|"HTTPS"| Nginx
-Nginx -->|"/api"| Django
-Nginx -->|"WebSocket"| FastAPI
+Nginx -->|"/api · /admin"| Django
+Nginx -->|"/ws/telemetry (JWT 握手)"| FastAPI
 Nginx -->|"/media"| MediaVol
 IoTSource -->|"唯讀遙測"| FastAPI
-Django <-->|"訂單 · 稽核"| MySQL
-Django <-->|"登入 · 節流"| Redis
+Django <-->|"訂單 · 告警事件 · 稽核"| MySQL
+Django <-->|"登入 · 節流 · 去重 (DB 1)"| Redis
 Django -->|"上傳"| MediaVol
-Django -->|"郵件"| GraphAPI
-Django -->|"同步"| GSheets
-Django -->|"快照 / 報表"| FastAPI
-FastAPI -->|"車籍 · 規則"| MySQL
+FastAPI -->|"讀取車籍資料"| MySQL
 FastAPI <-->|"歷史 · 分析"| PG
-FastAPI -->|"即時快照"| Redis
-FastAPI -.->|"每日備援"| MySQL
-Worker <-->|"告警事件"| MySQL
-Worker <-->|"寄信冷卻"| Redis
-Worker -->|"通知"| GraphAPI
+FastAPI <-->|"即時快照 · Pub/Sub (DB 0)"| Redis
+FastAPI -.->|"每日 / 手動災備快照"| MySQL
+Django -->|"內部 Telemetry 模組：HTTP 查詢快照 / 歷史"| FastAPI
+Django -->|"邀請信 · 重設密碼"| GraphAPI
+Django -->|"非同步背景同步"| GSheets
+MySQL -->|"未派發告警事件"| Worker
+Worker -->|"更新派送狀態"| MySQL
+Worker <-->|"寄信冷卻 (DB 1)"| Redis
+Worker -->|"異常 / 到期通知"| GraphAPI
 CICD -.->|"映像部署"| AppLayer`,
 en:`flowchart TB
 subgraph Users["Clients & data sources"]
@@ -345,39 +346,40 @@ subgraph Edge["Entry & security"]
 Nginx["Nginx<br/>HTTPS · routing · access control"]
 end
 subgraph AppLayer["Application services"]
-Django["Django<br/>Orders · access · audit"]
-FastAPI["FastAPI<br/>Telemetry · geofence · WebSocket"]
-Worker["Alert worker<br/>Events · expiry notices"]
+Django["Django<br/>Orders · access · audit<br/>Internal Telemetry module: alert evaluation"]
+FastAPI["FastAPI<br/>3s incremental polling · WebSocket JWT"]
+Worker["Alert worker<br/>Alerts / subscription expiry · 30s polling"]
 end
 subgraph DataLayer["Data & files"]
-MySQL[("MySQL<br/>Orders · fleet · backup snapshots")]
+MySQL[("MySQL 8<br/>Orders · fleet · disaster-recovery snapshots")]
 PG[("PostgreSQL<br/>GPS history · analytics")]
-Redis[("Redis<br/>Live cache · queue")]
+Redis[("Redis 7<br/>requirepass · AOF · maxmemory 256 MB / volatile-LRU<br/>DB 0: snapshots / Pub/Sub<br/>DB 1: lockout · throttling · dedup · cooldown")]
 MediaVol[("Media storage<br/>WebP files")]
 end
 subgraph ExtServices["Integrations & deployment"]
-GraphAPI["Microsoft Graph<br/>Email"]
-GSheets["Google Sheets<br/>Order sync"]
-CICD["GitHub Actions<br/>Tests · container deploy"]
+GraphAPI["Microsoft Graph<br/>X.509 / secret · email notices"]
+GSheets["Google Sheets<br/>Background order sync"]
+CICD["GitHub Actions → GHCR<br/>CI tests · image deployment"]
 end
 Browser -->|"HTTPS"| Nginx
-Nginx -->|"/api"| Django
-Nginx -->|"WebSocket"| FastAPI
+Nginx -->|"/api · /admin"| Django
+Nginx -->|"/ws/telemetry (JWT handshake)"| FastAPI
 Nginx -->|"/media"| MediaVol
 IoTSource -->|"Read-only telemetry"| FastAPI
-Django <-->|"Orders · audit"| MySQL
-Django <-->|"Login · throttling"| Redis
+Django <-->|"Orders · alert events · audit"| MySQL
+Django <-->|"Login · throttling · dedup (DB 1)"| Redis
 Django -->|"Uploads"| MediaVol
-Django -->|"Email"| GraphAPI
-Django -->|"Sync"| GSheets
-Django -->|"Snapshots / reports"| FastAPI
-FastAPI -->|"Fleet · rules"| MySQL
+FastAPI -->|"Read fleet metadata"| MySQL
 FastAPI <-->|"History · analytics"| PG
-FastAPI -->|"Live snapshot"| Redis
-FastAPI -.->|"Daily backup"| MySQL
-Worker <-->|"Alert events"| MySQL
-Worker <-->|"Email cooldown"| Redis
-Worker -->|"Notices"| GraphAPI
+FastAPI <-->|"Live snapshots · Pub/Sub (DB 0)"| Redis
+FastAPI -.->|"Daily / manual disaster-recovery snapshots"| MySQL
+Django -->|"Internal Telemetry module: HTTP query snapshots / history"| FastAPI
+Django -->|"Invitations · password resets"| GraphAPI
+Django -->|"Background sync"| GSheets
+MySQL -->|"Undispatched alert events"| Worker
+Worker -->|"Update dispatch status"| MySQL
+Worker <-->|"Email cooldown (DB 1)"| Redis
+Worker -->|"Alert / expiry notices"| GraphAPI
 CICD -.->|"Deploy images"| AppLayer`},
 state:{
 zh:`stateDiagram-v2
@@ -406,25 +408,55 @@ Shipped --> Closed: Finance closes
 Closed --> [*]: Transfer · subscribe · sync`},
 flow:{
 zh:`flowchart TD
-IoT["車載感測器"] -->|"每 3 秒"| MS["FastAPI 遙測"]
-MS -->|"歷史紀錄"| PG[("PostgreSQL")]
-MS -->|"即時快照"| Redis[("Redis")]
-MS -.->|"每日備援"| MySQL[("MySQL 快照")]
-Redis -->|"WebSocket 主路徑"| Guard{"權限檢查"}
-MySQL -.->|"REST 輪詢備援"| Guard
-Guard -->|"訪客"| Demo["模擬資料"]
-Guard -->|"企業客戶"| Tenant["指定公司 / 廠區"]
-Guard -->|"內部人員"| Admin["全車隊 · 圍籬警示"]`,
+IoT["車載 IoT 來源資料庫"] -->|"遙測資料"| MS["FastAPI 遙測<br/>每 3 秒增量拉取"]
+MS -->|"歷史軌跡"| PG[("PostgreSQL")]
+MS -->|"即時快照 · Pub/Sub (DB 0)"| Redis[("Redis")]
+MS -.->|"每日 / 手動災備快照"| MySQL[("Core MySQL")]
+Browser["瀏覽器"] -->|"WSS"| Nginx["Nginx"]
+Nginx -->|"/ws/telemetry/"| JWT{"FastAPI RS256 JWT<br/>握手驗證"}
+JWT -->|"驗證後訂閱"| Redis
+Redis -.->|"Pub/Sub 更新"| JWT
+JWT -->|"WebSocket 推播"| Nginx
+Nginx -->|"WebSocket"| Browser
+Browser -->|"WS 斷線後每 30 秒 REST"| Nginx
+Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST<br/>+ internal Telemetry module"]
+Django -->|"先驗證角色 / 租戶範圍"| Access{"授權範圍"}
+Access -->|"匿名訪客"| Demo["模擬資料"]
+Access -->|"客戶：已訂閱車輛"| Query["依授權範圍查詢"]
+Access -->|"內部：RBAC 車隊範圍"| Query
+Query -->|"正常：HTTP 查詢"| MS
+MS -->|"快照 / 歷史結果"| Query
+Query -->|"FastAPI 不可用：Repository 讀取"| MySQL
+MySQL -->|"災備快照結果"| Query
+Query -->|"REST 回應"| Nginx
+Demo -->|"模擬資料回應"| Nginx
+Django -->|"Telemetry 模組：查詢圍籬規則 / 寫入 Core_AlertEvent"| MySQL
+Nginx -->|"REST"| Browser`,
 en:`flowchart TD
-IoT["Vehicle sensors"] -->|"Every 3s"| MS["FastAPI telemetry"]
+IoT["Vehicle IoT source database"] -->|"Telemetry data"| MS["FastAPI telemetry<br/>3s incremental polling"]
 MS -->|"History"| PG[("PostgreSQL")]
-MS -->|"Live snapshot"| Redis[("Redis")]
-MS -.->|"Daily backup"| MySQL[("MySQL snapshot")]
-Redis -->|"WebSocket primary"| Guard{"Access check"}
-MySQL -.->|"REST polling fallback"| Guard
-Guard -->|"Visitor"| Demo["Demo data"]
-Guard -->|"Customer"| Tenant["Assigned company / site"]
-Guard -->|"Operations"| Admin["Full fleet · geofence alerts"]`}};
+MS -->|"Live snapshots · Pub/Sub (DB 0)"| Redis[("Redis")]
+MS -.->|"Daily / manual disaster-recovery snapshots"| MySQL[("Core MySQL")]
+Browser["Browser"] -->|"WSS"| Nginx["Nginx"]
+Nginx -->|"/ws/telemetry/"| JWT{"FastAPI RS256 JWT<br/>handshake validation"}
+JWT -->|"Subscribe after validation"| Redis
+Redis -.->|"Pub/Sub updates"| JWT
+JWT -->|"WebSocket push"| Nginx
+Nginx -->|"WebSocket"| Browser
+Browser -->|"REST every 30s after WS disconnect"| Nginx
+Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST<br/>+ internal Telemetry module"]
+Django -->|"Validate role / tenant scope first"| Access{"Authorization scope"}
+Access -->|"Anonymous visitor"| Demo["Demo data"]
+Access -->|"Customer: subscribed vehicles"| Query["Query within authorized scope"]
+Access -->|"Internal: RBAC fleet scope"| Query
+Query -->|"Normal: HTTP query"| MS
+MS -->|"Snapshot / history result"| Query
+Query -->|"FastAPI unavailable: repository read"| MySQL
+MySQL -->|"Disaster-recovery snapshot"| Query
+Query -->|"REST response"| Nginx
+Demo -->|"Demo response"| Nginx
+Django -->|"Telemetry module: read geofence rules / write Core_AlertEvent"| MySQL
+Nginx -->|"REST"| Browser`}};
 
 /* ---------- Lightbox Modal Logic ---------- */
 const modal = document.getElementById('lightbox-modal');
