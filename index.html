@@ -293,7 +293,8 @@ ft:'Built for Technical PM, System Analyst & Full-Stack Engineering Opportunitie
 /* ---------- Diagrams: concise zh / en labels ---------- */
 const D = {
 arch:{
-zh:`flowchart TB
+zh:`%%{init: {"flowchart": {"nodeSpacing": 72, "rankSpacing": 64}}}%%
+flowchart TB
 subgraph Users["用戶端與資料來源"]
 Browser["Web 前端<br/>React · TypeScript"]
 IoTSource["車載閘道<br/>唯讀資料"]
@@ -307,10 +308,12 @@ FastAPI["FastAPI<br/>每 3 秒增量拉取 · WebSocket JWT"]
 Worker["Alert Worker<br/>告警 / 訂閱到期通知 · 30 秒輪詢"]
 end
 subgraph DataLayer["資料與檔案"]
-MySQL[("MySQL 8<br/>交易 · 車籍 · 災備快照")]
 PG[("PostgreSQL<br/>GPS 歷史 · 分析")]
-Redis[("Redis 7<br/>requirepass · AOF · maxmemory 256 MB / volatile-LRU<br/>DB 0: 快照 / Pub-Sub<br/>DB 1: 鎖定 · 節流 · 去重 · 冷卻")]
+MySQL[("MySQL 8<br/>交易 · 車籍 · 災備快照")]
+Redis[("Redis 7<br/>requirepass · AOF<br/>maxmemory 256 MB · volatile-LRU<br/>DB 0: 快照 / Pub-Sub<br/>DB 1: 鎖定 · 節流 · 去重 · 冷卻")]
 MediaVol[("媒體儲存<br/>WebP 檔案")]
+%% Keep database nodes on one rank to keep service edges clear.
+PG ~~~ MySQL ~~~ Redis
 end
 subgraph ExtServices["外部服務與部署"]
 GraphAPI["Microsoft Graph<br/>X.509 / Secret · 郵件通知"]
@@ -325,8 +328,8 @@ IoTSource -->|"唯讀遙測"| FastAPI
 Django <-->|"訂單 · 告警事件 · 稽核"| MySQL
 Django <-->|"登入 · 節流 · 去重 (DB 1)"| Redis
 Django -->|"上傳"| MediaVol
-FastAPI -->|"讀取車籍資料"| MySQL
 FastAPI <-->|"歷史 · 分析"| PG
+FastAPI -->|"讀取車籍資料"| MySQL
 FastAPI <-->|"即時快照 · Pub/Sub (DB 0)"| Redis
 FastAPI -.->|"每日 / 手動災備快照"| MySQL
 Django -->|"內部 Telemetry 模組：HTTP 查詢快照 / 歷史"| FastAPI
@@ -337,7 +340,8 @@ Worker -->|"更新派送狀態"| MySQL
 Worker <-->|"寄信冷卻 (DB 1)"| Redis
 Worker -->|"異常 / 到期通知"| GraphAPI
 CICD -.->|"映像部署"| AppLayer`,
-en:`flowchart TB
+en:`%%{init: {"flowchart": {"nodeSpacing": 72, "rankSpacing": 64}}}%%
+flowchart TB
 subgraph Users["Clients & data sources"]
 Browser["Web frontend<br/>React · TypeScript"]
 IoTSource["Vehicle gateway<br/>Read-only data"]
@@ -351,10 +355,12 @@ FastAPI["FastAPI<br/>3s incremental polling · WebSocket JWT"]
 Worker["Alert worker<br/>Alerts / subscription expiry · 30s polling"]
 end
 subgraph DataLayer["Data & files"]
-MySQL[("MySQL 8<br/>Orders · fleet · disaster-recovery snapshots")]
 PG[("PostgreSQL<br/>GPS history · analytics")]
-Redis[("Redis 7<br/>requirepass · AOF · maxmemory 256 MB / volatile-LRU<br/>DB 0: snapshots / Pub/Sub<br/>DB 1: lockout · throttling · dedup · cooldown")]
+MySQL[("MySQL 8<br/>Orders · fleet · disaster-recovery snapshots")]
+Redis[("Redis 7<br/>requirepass · AOF<br/>maxmemory 256 MB · volatile-LRU<br/>DB 0: snapshots / Pub/Sub<br/>DB 1: lockout · throttling · dedup · cooldown")]
 MediaVol[("Media storage<br/>WebP files")]
+%% Keep database nodes on one rank to keep service edges clear.
+PG ~~~ MySQL ~~~ Redis
 end
 subgraph ExtServices["Integrations & deployment"]
 GraphAPI["Microsoft Graph<br/>X.509 / secret · email notices"]
@@ -369,8 +375,8 @@ IoTSource -->|"Read-only telemetry"| FastAPI
 Django <-->|"Orders · alert events · audit"| MySQL
 Django <-->|"Login · throttling · dedup (DB 1)"| Redis
 Django -->|"Uploads"| MediaVol
-FastAPI -->|"Read fleet metadata"| MySQL
 FastAPI <-->|"History · analytics"| PG
+FastAPI -->|"Read fleet metadata"| MySQL
 FastAPI <-->|"Live snapshots · Pub/Sub (DB 0)"| Redis
 FastAPI -.->|"Daily / manual disaster-recovery snapshots"| MySQL
 Django -->|"Internal Telemetry module: HTTP query snapshots / history"| FastAPI
@@ -418,19 +424,23 @@ JWT -->|"驗證後訂閱"| Redis
 Redis -.->|"Pub/Sub 更新"| JWT
 JWT -->|"WebSocket 推播"| Nginx
 Nginx -->|"WebSocket"| Browser
-Browser -->|"WS 斷線後每 30 秒 REST"| Nginx
-Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST<br/>+ internal Telemetry module"]
-Django -->|"先驗證角色 / 租戶範圍"| Access{"授權範圍"}
+Browser -->|"WS 斷線：REST 30 秒"| Nginx
+Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST"]
+Django -->|"驗證角色 / 租戶"| Access{"授權範圍"}
 Access -->|"匿名訪客"| Demo["模擬資料"]
-Access -->|"客戶：已訂閱車輛"| Query["依授權範圍查詢"]
-Access -->|"內部：RBAC 車隊範圍"| Query
-Query -->|"正常：HTTP 查詢"| MS
+Access --> CustomerScope["客戶<br/>已訂閱車輛"]
+Access --> InternalScope["內部<br/>RBAC 車隊範圍"]
+CustomerScope --> Query["依授權範圍查詢"]
+InternalScope --> Query
+Query -->|"正常：HTTP"| MS
 MS -->|"快照 / 歷史結果"| Query
-Query -->|"FastAPI 不可用：Repository 讀取"| MySQL
-MySQL -->|"災備快照結果"| Query
+Query -->|"FastAPI 離線：備援"| MySQL
+MySQL -->|"災備快照"| Query
 Query -->|"REST 回應"| Nginx
 Demo -->|"模擬資料回應"| Nginx
-Django -->|"Telemetry 模組：查詢圍籬規則 / 寫入 Core_AlertEvent"| MySQL
+Telemetry["Telemetry 模組<br/>圍籬規則 / Core_AlertEvent"]
+Django --> Telemetry
+Telemetry -->|"規則 / 告警事件"| MySQL
 Nginx -->|"REST"| Browser`,
 en:`flowchart TD
 IoT["Vehicle IoT source database"] -->|"Telemetry data"| MS["FastAPI telemetry<br/>3s incremental polling"]
@@ -443,19 +453,23 @@ JWT -->|"Subscribe after validation"| Redis
 Redis -.->|"Pub/Sub updates"| JWT
 JWT -->|"WebSocket push"| Nginx
 Nginx -->|"WebSocket"| Browser
-Browser -->|"REST every 30s after WS disconnect"| Nginx
-Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST<br/>+ internal Telemetry module"]
-Django -->|"Validate role / tenant scope first"| Access{"Authorization scope"}
+Browser -->|"WS disconnect: REST 30s"| Nginx
+Nginx -->|"/api/telemetry-export/snapshot/"| Django["Django REST"]
+Django -->|"Validate role / tenant"| Access{"Authorization scope"}
 Access -->|"Anonymous visitor"| Demo["Demo data"]
-Access -->|"Customer: subscribed vehicles"| Query["Query within authorized scope"]
-Access -->|"Internal: RBAC fleet scope"| Query
-Query -->|"Normal: HTTP query"| MS
-MS -->|"Snapshot / history result"| Query
-Query -->|"FastAPI unavailable: repository read"| MySQL
-MySQL -->|"Disaster-recovery snapshot"| Query
+Access --> CustomerScope["Customer<br/>Subscribed vehicles"]
+Access --> InternalScope["Internal<br/>RBAC fleet scope"]
+CustomerScope --> Query["Query within authorized scope"]
+InternalScope --> Query
+Query -->|"Normal: HTTP"| MS
+MS -->|"Snapshot / history"| Query
+Query -->|"FastAPI offline: fallback"| MySQL
+MySQL -->|"DR snapshot"| Query
 Query -->|"REST response"| Nginx
 Demo -->|"Demo response"| Nginx
-Django -->|"Telemetry module: read geofence rules / write Core_AlertEvent"| MySQL
+Telemetry["Telemetry module<br/>Geofence rules / Core_AlertEvent"]
+Django --> Telemetry
+Telemetry -->|"Rules / alert events"| MySQL
 Nginx -->|"REST"| Browser`}};
 
 /* ---------- Lightbox Modal Logic ---------- */
