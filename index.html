@@ -304,21 +304,21 @@ end
 subgraph Edge["[2] 邊界代理與安全閘道 (Docker Public Entry)"]
 Nginx["Nginx 反向代理 (:80 / :443)<br/>▪ 全站安全標頭 & /media CSP Sandbox<br/>▪ /admin 管理後台 IP 白名單限制"]
 end
-subgraph AppLayer["[3] 核心應用與微服務層 (Docker Private Network)"]
-Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與多廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
+subgraph AppLayer["[3] 核心應用與微服務層 (Docker)"]
+Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
 FastAPI["FastAPI 高頻遙測微服務 (Uvicorn)<br/>▪ 每 3 秒增量同步 & 電子圍籬越界判定<br/>▪ WebSocket RS256 JWT 握手驗證"]
 Worker["獨立非同步警報 Worker<br/>▪ 輪詢異常事件 & 訂閱到期 (30/5天) 通知"]
 end
-subgraph DataLayer["[4] 持久化、快取與媒體儲存層"]
-MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單、工單、車籍資產主檔<br/>▪ 每日遙測災備快照表")]
+subgraph DataLayer["[4] 持久化/快取/媒體儲存層"]
+MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單/工單/資產<br/>▪ 每日遙測災備快照表")]
 PG[("PostgreSQL 16 時序歷史庫<br/>▪ 車載 GPS 歷史軌跡與感測紀錄")]
 Redis[("Redis 7 雙庫記憶體快取<br/>▪ DB 0：全車隊即時快照 / Pub-Sub 廣播<br/>▪ DB 1：多 Worker 登入鎖定 / 節流 / 寄信冷卻")]
 MediaVol[("Media Volume / CDN Ready<br/>▪ WebP 自動壓縮圖檔 (DM/實車/圖面/工單)")]
 end
-subgraph ExtServices["[5] 外部雲端服務與 DevOps 管線"]
+subgraph ExtServices["[5] 外部雲端服務與 DevOps"]
 GraphAPI["Microsoft Graph API<br/>(X.509 憑證 / 邀請信與警報派發)"]
 GSheets["Google Sheets API<br/>(成案訂單背景同步控制表)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 項測試守門 + 預編譯映像無痛更新)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(自動測試+預編譯映像更新)"]
 end
 Browser -->|"HTTPS REST API"| Nginx
 Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
@@ -362,7 +362,7 @@ end
 subgraph ExtServices["[5] External Cloud APIs & DevOps Pipeline"]
 GraphAPI["Microsoft Graph API<br/>(X.509 Cert / Invites & Alert Mail)"]
 GSheets["Google Sheets API<br/>(Async Order Control Sync)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 Automated Tests + Prebuilt Images)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(Automated Tests + Prebuilt Images)"]
 end
 Browser -->|"HTTPS REST API"| Nginx
 Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
