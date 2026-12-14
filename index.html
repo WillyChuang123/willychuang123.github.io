@@ -8,7 +8,6 @@
 <meta property="og:title" content="Willy Chuang | Technical PM & Full-Stack System Architect" />
 <meta property="og:type" content="website" />
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<!-- AOS (Animate On Scroll) CSS -->
 <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +21,7 @@ body{font-family:'Inter','Noto Sans TC',sans-serif}
 a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;border-radius:4px}
 .lang-btn[aria-pressed="true"]{background:#f59e0b;color:#0f172a}
 
-/* Mermaid 連線 CSS 虛線流動動畫 */
+/* 基礎虛線流動動畫 */
 @keyframes flowDash {
   to { stroke-dashoffset: -24; }
 }
@@ -30,7 +29,34 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 .mermaid svg path.flowchart-link,
 .mermaid svg .transition {
   stroke-dasharray: 6 6 !important;
-  animation: flowDash 1.1s linear infinite;
+  animation: flowDash 1.2s linear infinite;
+  transition: opacity 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+/* 互動式架構圖：聚焦高亮與暗化樣式 */
+#arch-interactive svg g.node {
+  cursor: pointer;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+#arch-interactive.has-focus svg g.node.dimmed {
+  opacity: 0.24;
+}
+#arch-interactive.has-focus svg g.node.active-node rect,
+#arch-interactive.has-focus svg g.node.active-node polygon,
+#arch-interactive.has-focus svg g.node.active-node path {
+  stroke: #d97706 !important;
+  stroke-width: 2.8px !important;
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.35));
+}
+#arch-interactive.has-focus svg path.flowchart-link.dimmed,
+#arch-interactive.has-focus svg .edgeLabel.dimmed {
+  opacity: 0.16 !important;
+}
+#arch-interactive.has-focus svg path.flowchart-link.active-edge {
+  opacity: 1 !important;
+  stroke: #d97706 !important;
+  stroke-width: 2.8px !important;
+  animation: flowDash 0.65s linear infinite !important;
 }
 
 /* Bento Grid 微透明毛玻璃卡片與關鍵字微互動 */
@@ -61,14 +87,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   transform: translateY(-1px);
 }
 
-/* 作品集卡片與按鈕流光過渡 (Shimmer Gloss) */
+/* 作品集卡片與按鈕流光過渡 */
 .tilt-card {
   transform-style: preserve-3d;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.tilt-card-inner {
-  transform: translateZ(18px);
-}
+.tilt-card-inner { transform: translateZ(18px); }
 .btn-shimmer {
   position: relative;
   overflow: hidden;
@@ -87,10 +111,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 .btn-shimmer::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
   transition: left 0.55s ease;
 }
@@ -100,9 +122,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   color: #0f172a;
   box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.5);
 }
-.btn-shimmer:hover::after {
-  left: 140%;
-}
+.btn-shimmer:hover::after { left: 140%; }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto!important}
@@ -130,21 +150,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </header>
 
-<section class="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-22">
-  <!-- 背景微光裝飾 -->
+<section class="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-20">
   <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
   <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
-    <div data-aos="fade-up" data-aos-duration="600" class="inline-flex flex-wrap items-center gap-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
+    <div data-aos="fade-up" class="inline-flex flex-wrap items-center gap-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
       <span>Technical Project Manager</span><span>•</span><span>System Analyst</span><span>•</span><span>Full-Stack Engineer</span>
     </div>
-    <h1 data-aos="fade-up" data-aos-delay="80" data-aos-duration="650" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">莊竣崴 Willy Chuang</h1>
-    <p data-aos="fade-up" data-aos-delay="160" data-aos-duration="700" class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8" data-i18n="hero">
+    <h1 data-aos="fade-up" data-aos-delay="80" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">莊竣崴 Willy Chuang</h1>
+    <p data-aos="fade-up" data-aos-delay="160" class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8" data-i18n="hero">
       具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可實際執行、可追溯、符合使用者體驗的軟體產品與資料流。
     </p>
-    <div id="hero-cta" data-aos="fade-up" data-aos-delay="240" data-aos-duration="700" class="flex flex-wrap gap-3 text-sm">
-      <a href="#case-study" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm" data-i18n="cta">檢視企業級架構案例 ↓</a>
+    <div id="hero-cta" data-aos="fade-up" data-aos-delay="240" class="flex flex-wrap gap-3 text-sm">
+      <a href="#interactive-arch" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm" data-i18n="cta">體驗互動式架構導覽 ↓</a>
       <a href="https://www.linkedin.com/in/willy-chuang-233284231" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">LinkedIn ↗</a>
       <a href="mailto:weiweichuang123@gmail.com" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">weiweichuang123@gmail.com</a>
     </div>
@@ -160,9 +179,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </p>
   </div>
 
-  <!-- 不對稱 Bento Grid（便當盒網格）＋ 微透明毛玻璃卡片 -->
+  <!-- 不對稱 Bento Grid -->
   <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-12">
-    <!-- Bento 1：佔 7 欄（主跨部門流程亮點） -->
     <div data-aos="fade-up" data-aos-delay="50" class="md:col-span-7 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
       <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl"></div>
       <div>
@@ -182,7 +200,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       </div>
     </div>
 
-    <!-- Bento 2：佔 5 欄（帳務與資產一致性） -->
     <div data-aos="fade-up" data-aos-delay="120" class="md:col-span-5 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-2">
@@ -200,7 +217,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       </div>
     </div>
 
-    <!-- Bento 3：佔 5 欄（IoT 資料串接微服務架構） -->
     <div data-aos="fade-up" data-aos-delay="160" class="md:col-span-5 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-2">
@@ -218,7 +234,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       </div>
     </div>
 
-    <!-- Bento 4：佔 7 欄（資安防護與工程品質） -->
     <div data-aos="fade-up" data-aos-delay="220" class="md:col-span-7 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
       <div class="pointer-events-none absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-sky-400/10 blur-2xl"></div>
       <div>
@@ -239,55 +254,108 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </div>
   </div>
 
-  <!-- 架構圖＋流程圖區塊（Mermaid 向量圖 ＋ CSS 虛線流動動畫） -->
-  <div class="space-y-8">
-    <!-- 圖 1 -->
-    <div data-aos="fade-up" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
-      <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-        <div>
-          <h3 class="font-bold text-lg text-slate-900" data-i18n="g1t">系統架構圖：7 容器微服務與全鏈路資料拓樸</h3>
-          <p class="text-xs text-slate-500 mt-1" data-i18n="g1d">涵蓋 Nginx 安全反向代理、Django 核心業務、FastAPI 遙測雙向分析、獨立警報 Worker、媒體儲存與 CI/CD 管線</p>
+  <!-- 【全新升級】互動式架構與資料流導覽器（左圖點擊連動 ＋ 右欄資料流說明） -->
+  <div id="interactive-arch" data-aos="fade-up" class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-8 scroll-mt-20">
+    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">
+          <span>⚡ Interactive Dataflow Walkthrough</span>
         </div>
-        <button type="button" data-zoom-target="arch" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
-          <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
-        </button>
+        <h3 class="font-bold text-lg sm:text-xl text-slate-900" data-i18n="g1t">互動式系統架構圖：7 容器微服務與全鏈路資料流</h3>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="g1d">點擊右側「下一步」或直接點擊左側圖中元件，查看各階段的通訊協定、資料流向與資安設計</p>
       </div>
-      <div class="diagram-box overflow-x-auto py-2 rounded-lg hover:bg-slate-50/80 transition" data-zoom-target="arch" title="點擊放大檢視">
-        <pre class="mermaid" data-d="arch"></pre>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-autoplay" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+          <span id="autoplay-icon">▶</span><span id="autoplay-text" data-i18n="autoPlay">自動演示</span>
+        </button>
+        <button type="button" data-zoom-target="arch" class="zoom-hint inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
+          <span>🔍</span><span data-i18n="zoomBtn">全螢幕放大</span>
+        </button>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- 圖 2 -->
-      <div data-aos="fade-up" data-aos-delay="80" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-          <div>
-            <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">業務狀態機：12 關卡跨部門訂單流</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">含退回白名單防呆邊界與結案三向自動化連動</p>
-          </div>
-          <button type="button" data-zoom-target="state" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
-            <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
-          </button>
+    <!-- 左右分欄：左側互動圖 (7/12) + 右側資料流步驟說明 (5/12) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- 左側 Mermaid 互動圖 -->
+      <div class="lg:col-span-7 bg-slate-50/70 rounded-xl border border-slate-200/80 p-3 sm:p-4 overflow-x-auto">
+        <div id="arch-interactive" class="min-w-[540px]">
+          <pre class="mermaid" data-d="arch"></pre>
         </div>
-        <div class="diagram-box overflow-x-auto py-2 rounded-lg hover:bg-slate-50/80 transition" data-zoom-target="state" title="點擊放大檢視">
-          <pre class="mermaid" data-d="state"></pre>
-        </div>
+        <p class="text-[11px] text-slate-400 text-center mt-2" data-i18n="clickNodeHint">💡 提示：可直接點擊圖中任一服務方塊查看對應資料流</p>
       </div>
 
-      <!-- 圖 3 -->
-      <div data-aos="fade-up" data-aos-delay="160" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
-          <div>
-            <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">FastAPI 依 JWT 權限過濾即時推播 ⇄ 斷線自動降級 Django REST 備援查詢</p>
+      <!-- 右側動態資料流解說面板 -->
+      <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 text-white rounded-xl p-5 sm:p-6 shadow-md min-h-[420px]">
+        <div>
+          <!-- 步驟切換膠囊列 -->
+          <div class="flex items-center justify-between gap-1 mb-5 pb-3 border-b border-slate-800">
+            <div id="step-dots" class="flex items-center gap-1.5"></div>
+            <span id="step-counter" class="text-xs font-mono text-amber-400 font-semibold">ALL / OVERVIEW</span>
           </div>
-          <button type="button" data-zoom-target="flow" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
-            <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
+
+          <!-- 動態標題與標籤 -->
+          <div id="step-badge" class="inline-block px-2.5 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-2.5"></div>
+          <h4 id="step-title" class="text-lg sm:text-xl font-bold text-white leading-snug mb-3"></h4>
+          <p id="step-desc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+
+          <!-- 資料流細節卡片 -->
+          <div class="space-y-3 bg-slate-800/80 rounded-lg p-4 border border-slate-700/80 text-xs">
+            <div>
+              <span class="text-slate-400 block mb-0.5 font-semibold" data-i18n="lblPath">📡 關鍵資料路徑與協定</span>
+              <span id="step-path" class="text-amber-300 font-mono leading-relaxed block"></span>
+            </div>
+            <div class="pt-2.5 border-t border-slate-700/80">
+              <span class="text-slate-400 block mb-0.5 font-semibold" data-i18n="lblGuard">🛡️ 架構設計理由與資安把關</span>
+              <span id="step-guard" class="text-slate-200 leading-relaxed block"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部上下一步控制鈕 -->
+        <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+          <button type="button" id="btn-prev-step" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+            ← <span data-i18n="prevBtn">上一步</span>
+          </button>
+          <button type="button" id="btn-reset-step" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white text-xs font-medium transition" data-i18n="allBtn">
+            顯示全貌
+          </button>
+          <button type="button" id="btn-next-step" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow-sm">
+            <span data-i18n="nextBtn">下一動</span> →
           </button>
         </div>
-        <div class="diagram-box overflow-x-auto py-2 rounded-lg hover:bg-slate-50/80 transition" data-zoom-target="flow" title="點擊放大檢視">
-          <pre class="mermaid" data-d="flow"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下方兩張輔助狀態機與 IoT 隔離圖 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div data-aos="fade-up" data-aos-delay="80" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">業務狀態機：12 關卡跨部門訂單流</h3>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="g2d">含退回白名單防呆邊界與結案三向自動化連動</p>
         </div>
+        <button type="button" data-zoom-target="state" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
+          <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
+        </button>
+      </div>
+      <div class="diagram-box overflow-x-auto py-2 rounded-lg hover:bg-slate-50/80 transition" data-zoom-target="state" title="點擊放大檢視">
+        <pre class="mermaid" data-d="state"></pre>
+      </div>
+    </div>
+
+    <div data-aos="fade-up" data-aos-delay="160" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="g3d">FastAPI 依 JWT 權限過濾即時推播 ⇄ 斷線自動降級 Django REST 備援查詢</p>
+        </div>
+        <button type="button" data-zoom-target="flow" class="zoom-hint shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold transition">
+          <span>🔍</span><span data-i18n="zoomBtn">點擊放大檢視</span>
+        </button>
+      </div>
+      <div class="diagram-box overflow-x-auto py-2 rounded-lg hover:bg-slate-50/80 transition" data-zoom-target="flow" title="點擊放大檢視">
+        <pre class="mermaid" data-d="flow"></pre>
       </div>
     </div>
   </div>
@@ -318,7 +386,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </section>
 
-<!-- 其他作品連結區塊（引入 Vanilla-tilt.js 3D 傾斜與流光按鈕） -->
+<!-- 其他作品連結區塊（Vanilla-tilt.js 3D 傾斜卡片） -->
 <section id="projects" class="py-16 bg-white border-t border-slate-200 scroll-mt-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div data-aos="fade-up" class="mb-8">
@@ -328,7 +396,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- 作品 1 -->
       <div data-aos="fade-up" data-aos-delay="50" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
         <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">Live Web App • React + Vite</span><span class="text-xs text-slate-500" data-i18n="p1tag">快速原型交付</span></div>
@@ -340,7 +407,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         </div>
       </div>
 
-      <!-- 作品 2 -->
       <div data-aos="fade-up" data-aos-delay="120" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
         <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800" data-i18n="p2b">開發團隊組長 • 雙動線 UX</span><span class="text-xs text-slate-500" data-i18n="p2tag">團隊協作與架構</span></div>
@@ -352,7 +418,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         </div>
       </div>
 
-      <!-- 作品 3 -->
       <div data-aos="fade-up" data-aos-delay="160" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
         <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-purple-100 text-purple-800">Full-Stack CRUD • API</span><span class="text-xs text-slate-500" data-i18n="p3tag">前後端整合</span></div>
@@ -364,7 +429,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
         </div>
       </div>
 
-      <!-- 作品 4 -->
       <div data-aos="fade-up" data-aos-delay="220" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
         <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-slate-200 text-slate-800">HTML5 / CSS3 / JS • RWD</span><span class="text-xs text-slate-500" data-i18n="p4tag">前端切版與視覺</span></div>
@@ -383,7 +447,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   <p>© 2026 Willy Chuang (莊竣崴). <span data-i18n="ft">Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.</span></p>
 </footer>
 
-<!-- 全螢幕高清晰度放大燈箱 Modal（支援桌機與手機拖曳捲動） -->
+<!-- 全螢幕高清晰度放大燈箱 Modal -->
 <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lb-title">
   <div class="bg-white rounded-xl sm:rounded-2xl shadow-2xl w-[96vw] h-[94dvh] flex flex-col overflow-hidden border border-slate-200">
     <div class="px-3 sm:px-6 py-2.5 sm:py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50 shrink-0">
@@ -407,26 +471,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </div>
 
-<!-- AOS & Vanilla-tilt.js CDN -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
 
-AOS.init({
-  once: true,
-  offset: 60,
-  duration: 650,
-  easing: 'ease-out-cubic'
-});
+AOS.init({ once: true, offset: 60, duration: 650, easing: 'ease-out-cubic' });
 
 mermaid.initialize({
   startOnLoad: false,
   theme: 'base',
-  flowchart: { nodeSpacing: 36, rankSpacing: 48, padding: 14, htmlLabels: true },
+  flowchart: { nodeSpacing: 34, rankSpacing: 46, padding: 14, htmlLabels: true },
   themeVariables: {
-    fontSize: '15px',
+    fontSize: '14px',
     primaryColor: '#fef3c7',
     primaryTextColor: '#0f172a',
     primaryBorderColor: '#f59e0b',
@@ -437,12 +495,118 @@ mermaid.initialize({
   }
 });
 
-/* ---------- English strings (Chinese stays as the HTML default) ---------- */
+/* ---------- 互動式架構導覽步驟資料（中英雙語） ---------- */
+const ARCH_STEPS = [
+  {
+    nodes: [], // 空陣列代表顯示全貌
+    zh: {
+      badge: '系統全貌 Overview',
+      title: '7 容器微服務與雙庫熱備援架構',
+      desc: '系統透過 Docker Compose 編排 7 個職責單一的容器，將「高一致性 ERP 交易」與「每 3 秒高頻車載 IoT 數據」徹底解耦。點擊「下一動」可逐步追蹤資料如何在各服務間流動。',
+      path: 'Client ➔ Nginx Gateway ➔ [Django Core / FastAPI Telemetry / Alert Worker] ➔ [MySQL / PostgreSQL / Redis]',
+      guard: '所有資料庫與 Redis 皆隔離於私有網路，僅 Nginx 對外開放 80/443 埠，兼顧高併發效能與 OT/IT 資安邊界。'
+    },
+    en: {
+      badge: 'System Overview',
+      title: '7-Container Microservices & Dual-DB Architecture',
+      desc: 'Orchestrated via Docker Compose, decoupling high-consistency ERP transactions from 3-second high-frequency vehicle IoT streams. Click "Next" to trace each dataflow step.',
+      path: 'Client ➔ Nginx Gateway ➔ [Django Core / FastAPI Telemetry / Alert Worker] ➔ [MySQL / PostgreSQL / Redis]',
+      guard: 'Databases and Redis stay isolated in a private bridge network; only Nginx exposes ports 80/443.'
+    }
+  },
+  {
+    nodes: ['Browser', 'Nginx', 'MediaVol'],
+    zh: {
+      badge: 'Step 1 / 邊界代理與安全閘道',
+      title: 'HTTPS / WSS 統一入口與媒體沙盒隔離',
+      desc: '使用者瀏覽器（React 19 SPA）的所有 API 與 WebSocket 請求皆先經過 Nginx 反向代理進行分流，圖片與工程圖面則由獨立 Media Volume 提供唯讀存取。',
+      path: 'Browser ➔ Nginx (:80/:443) ➔ /api/* | /ws/telemetry/ | /media/*',
+      guard: 'Nginx 強制掛載 nosniff、X-Frame-Options，/admin/ 限制管理網段 IP 白名單，/media/ 套用 CSP Sandbox 防範 Stored-XSS。'
+    },
+    en: {
+      badge: 'Step 1 / Edge Reverse Proxy',
+      title: 'Unified HTTPS/WSS Gateway & Media Sandbox',
+      desc: 'All React SPA requests route through Nginx for path-based dispatching, while WebP-compressed assets are served from an isolated Media Volume.',
+      path: 'Browser ➔ Nginx (:80/:443) ➔ /api/* | /ws/telemetry/ | /media/*',
+      guard: 'Enforces CSP sandbox on /media/ against Stored-XSS and restricts /admin/ via IP allow-listing.'
+    }
+  },
+  {
+    nodes: ['Nginx', 'Django', 'MySQL', 'Redis', 'GSheets'],
+    zh: {
+      badge: 'Step 2 / 核心業務與 12 關卡狀態機',
+      title: '跨部門訂單簽核、兩階段匯入與稽核追蹤',
+      desc: 'Django（Gunicorn 多 Worker）承載 RBAC 11 角色與 12 關卡訂單流，業務資料與單據級聚合稽核日誌寫入 MySQL；跨進程登入鎖定與 API 節流則由 Redis DB 1 共享。',
+      path: 'Nginx (/api/*) ➔ Django ⇄ MySQL 8.0 & Redis DB 1 ➔ Google Sheets API',
+      guard: '兩階段 Excel 匯入先只讀預覽 Diff 再原子寫入；成案後透過 transaction.on_commit 非同步同步 Google Sheets，不阻塞前端。'
+    },
+    en: {
+      badge: 'Step 2 / Core Business & 12-Stage Engine',
+      title: 'Cross-Department Order Workflow & Consolidated Audit',
+      desc: 'Django (Gunicorn) handles 11 RBAC roles and the 12-stage order pipeline in MySQL, sharing login lockout and rate throttles across workers via Redis DB 1.',
+      path: 'Nginx (/api/*) ➔ Django ⇄ MySQL 8.0 & Redis DB 1 ➔ Google Sheets API',
+      guard: 'Two-phase Excel import validates diffs before atomic writes; Google Sheets sync runs asynchronously post-commit.'
+    }
+  },
+  {
+    nodes: ['IoTSource', 'FastAPI', 'PG', 'Redis', 'MySQL'],
+    zh: {
+      badge: 'Step 3 / 高頻 IoT 採集與雙庫分流',
+      title: '每 3 秒增量拉取、時序寫入與即時快取',
+      desc: '獨立 FastAPI 微服務每 3 秒從地端 IoT 閘道增量拉取封包，依 Redis 水位線去重後，將歷史軌跡寫入 PostgreSQL，最新車況與圍籬狀態覆寫進 Redis DB 0 並觸發 Pub/Sub。',
+      path: 'IoT Source ➔ FastAPI ➔ PostgreSQL 16 (歷史) & Redis DB 0 (快照/Pub-Sub)',
+      guard: '對 IoT 來源庫僅使用單表唯讀帳號；高頻寫入與核心 MySQL 隔離避免鎖表，並每日定時寫入 MySQL 災備表。'
+    },
+    en: {
+      badge: 'Step 3 / High-Frequency IoT Ingestion',
+      title: '3-Second Incremental Sync & Dual-DB Storage',
+      desc: 'FastAPI polls the on-prem IoT gateway every 3s using a Redis watermark, persisting history to PostgreSQL and publishing live snapshots to Redis DB 0.',
+      path: 'IoT Source ➔ FastAPI ➔ PostgreSQL 16 (History) & Redis DB 0 (Snapshot/Pub-Sub)',
+      guard: 'Uses strict read-only single-table DB credentials and isolates high-frequency writes from core MySQL.'
+    }
+  },
+  {
+    nodes: ['Redis', 'FastAPI', 'Nginx', 'Browser', 'Django', 'MySQL'],
+    zh: {
+      badge: 'Step 4 / 毫秒即時推播與斷線熱備援',
+      title: 'JWT 權限過濾 WebSocket 推播 ⇄ REST 降級',
+      desc: 'FastAPI 收到 Redis Pub/Sub 喚醒後，依各 WebSocket 連線綁定的 JWT 公司/廠區權限過濾車輛後直接推播前端；若 WS 斷線則自動降級由 Django 讀取 MySQL 災備快照。',
+      path: 'Redis Pub/Sub ➔ FastAPI WS (RS256 JWT) ➔ Browser | [降級] Django ➔ MySQL',
+      guard: '伺服器端完成多租戶與廠區範圍過濾後才送出封包，從源頭杜絕 IDOR 越權讀取其他客戶車況。'
+    },
+    en: {
+      badge: 'Step 4 / Live Push & Hot-Standby Fallback',
+      title: 'JWT-Filtered WebSocket Push ⇄ REST Degradation',
+      desc: 'Upon Redis Pub/Sub wake-up, FastAPI filters fleet data per JWT tenant/site claims before pushing over WSS; if disconnected, frontend falls back to Django REST + MySQL backup.',
+      path: 'Redis Pub/Sub ➔ FastAPI WS (RS256 JWT) ➔ Browser | [Fallback] Django ➔ MySQL',
+      guard: 'Server-side tenant and plant-site filtering eliminates IDOR cross-customer data leaks.'
+    }
+  },
+  {
+    nodes: ['Worker', 'MySQL', 'Redis', 'GraphAPI', 'CICD'],
+    zh: {
+      badge: 'Step 5 / 非同步告警與 CI/CD 自動化治理',
+      title: '獨立警報 Worker 與 79 項測試守門部署',
+      desc: '背景 Worker 每 30 秒輪詢異常事件與訂閱到期（前 30 天 / 5 天）提醒，經 Redis DB 1 30 分鐘冷卻防抖後透過 Graph API 寄信；程式碼則經 GitHub Actions 測試通過後推入 GHCR。',
+      path: 'Worker ⇄ MySQL & Redis DB 1 ➔ Graph API | GitHub Actions ➔ GHCR',
+      guard: '寄信 I/O 完全移出 HTTP 請求週期；落地機無需開通公網套件庫即可透過 GHCR 預編譯映像一鍵安全更新。'
+    },
+    en: {
+      badge: 'Step 5 / Async Alerts & CI/CD Governance',
+      title: 'Decoupled Alert Worker & 79-Test CI Gate',
+      desc: 'Alert Worker polls anomalies and 30d/5d subscription expiries every 30s with a 30-min Redis debounce lock before emailing via Graph API; CI builds verified images to GHCR.',
+      path: 'Worker ⇄ MySQL & Redis DB 1 ➔ Graph API | GitHub Actions ➔ GHCR',
+      guard: 'Decouples slow email I/O from user requests and enables single-command air-gapped deployments via GHCR.'
+    }
+  }
+];
+
+/* ---------- English strings ---------- */
 const EN = {
 title:'Willy Chuang | Technical PM & Full-Stack System Architect',
 nav1:'Core architecture case',nav2:'Decision log',nav3:'Projects',
 hero:'Hands-on full-stack architecture experience (React / Django / FastAPI / Docker) plus large public-sector tenders and multi-vendor subcontractor management. I turn vague cross-department business needs into software and data flows that are executable, traceable and pleasant to use.',
-cta:'View the enterprise architecture case ↓',
+cta:'Explore Interactive Architecture ↓',
 cs_t:'Enterprise B2B Smart-Fleet & Manufacturing Order Platform',
 nda:'<strong>NDA compliance</strong>: to honor confidentiality and security obligations, all company names, trade secrets and real operating data have been removed. Only my own system architecture design, cross-department process consolidation and engineering governance approach are shown.',
 c1k:'01 / Cross-department process consolidation',c1t:'12-stage state machine, rules confirmed with 6 departments',
@@ -453,10 +617,13 @@ c3k:'03 / IoT integration microservice',c3t:'Standalone telemetry service: FastA
 c3d:'Vehicle sensor data updating every 3s is split into its own service with <span class="kw-pill">WebSocket push</span> and polygon geofence alerts, falling back to MySQL snapshots via <span class="kw-pill">dual-DB hot standby</span>.',
 c4k:'04 / Security & engineering quality',c4t:'Two-phase import and automated CI checks',
 c4d:'A bulk importer performs a <span class="kw-pill">read-only diff preview</span> before atomic writes. Secured by <span class="kw-pill">RS256 JWT</span>, 11 RBAC roles, multi-site isolation and 79 automated CI tests.',
-g1t:'Architecture: 7-container microservices and end-to-end topology',g1d:'Covers Nginx reverse proxy, Django core business, FastAPI bidirectional telemetry analytics, alert worker, media storage and CI/CD pipeline',
+g1t:'Interactive Architecture: 7-Container Microservices & Dataflow',g1d:'Click "Next" on the right or click any diagram node to inspect protocols, data paths and security controls',
+autoPlay:'Auto-Play',autoPause:'Pause',clickNodeHint:'💡 Tip: Click any service box on the diagram to jump to its dataflow step',
+lblPath:'📡 Key Data Path & Protocol',lblGuard:'🛡️ Design Rationale & Security Control',
+prevBtn:'Prev',nextBtn:'Next',allBtn:'Show All',
 g2t:'State machine: 12-stage cross-department order flow',g2d:'Includes allow-listed rejection boundaries and a three-way automated hand-off on closing',
 g3t:'High-availability data flow: IoT dual-database standby and multi-tenant isolation',g3d:'FastAPI JWT-filtered WebSocket push ⇄ automatic fallback to Django REST polling',
-zoomBtn:'Click to Enlarge',resetBtn:'Reset',closeBtn:'✕ Close',lbHint:'Scroll or drag in any direction to inspect details, or use the zoom controls',
+zoomBtn:'Enlarge',resetBtn:'Reset',closeBtn:'✕ Close',lbHint:'Scroll or drag in any direction to inspect details, or use the zoom controls',
 dt:'Architecture & Business Decision Log',dd:'The key architecture trade-offs and risk controls from requirements interviews through go-live',
 h1:'Area',h2:'Problem',h3:'Trade-offs and decision',h4:'Business and engineering value',
 r1a:'1. Cross-department order flow',r1b:'ERP, Word, Excel and cloud sheets were re-keyed by hand, with no edit trail.',r1c:'Built a 12-stage state machine ("master + 4 department sub-tables") with a rejection allow-list.',r1d:'No more manual reconciliation; 6 departments with separated responsibilities; one-click Word/Excel output and GSheets sync.',
@@ -472,97 +639,97 @@ p4tag:'Layout & visual design',p4t:'Responsive Layout & Interactive Visual Flow'
 ft:'Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.'
 };
 
-/* ---------- Diagrams: zh / en sources ---------- */
+/* ---------- Mermaid Diagrams ---------- */
 const D = {
 arch:{
 zh:`flowchart TB
 subgraph Users["[1] 終端存取層"]
-Browser["使用者瀏覽器<br/>(React 19 SPA / TypeScript / Tailwind)"]
-IoTSource["車載 IoT 來源資料庫<br/>(地端閘道 / 唯讀帳號存取)"]
+Browser["使用者瀏覽器<br/>(React 19 SPA / TypeScript)"]
+IoTSource["車載 IoT 來源資料庫<br/>(地端閘道 / 唯讀存取)"]
 end
-subgraph Edge["[2] 邊界代理與安全閘道 (Docker Public Entry)"]
-Nginx["Nginx 反向代理 (:80 / :443)<br/>▪ 全站安全標頭 & /media CSP Sandbox<br/>▪ /admin 管理後台 IP 白名單限制"]
+subgraph Edge["[2] 邊界代理與安全閘道"]
+Nginx["Nginx 反向代理 (:80 / :443)<br/>▪ 全站安全標頭 & /media CSP Sandbox<br/>▪ /admin IP 白名單限制"]
 end
-subgraph AppLayer["[3] 核心應用與微服務層 (Docker Private Network)"]
-Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與多廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
-FastAPI["FastAPI 高頻遙測微服務 (Uvicorn)<br/>▪ 每 3 秒增量同步 & 電子圍籬越界判定<br/>▪ WebSocket RS256 JWT 握手驗證"]
-Worker["獨立非同步警報 Worker<br/>▪ 輪詢異常事件 & 訂閱到期 (30/5天) 通知"]
+subgraph AppLayer["[3] 核心應用與微服務層 (Docker)"]
+Django["Django 5.2 核心後端 (Gunicorn)<br/>▪ RBAC 11 角色 & 12 關卡訂單流<br/>▪ 兩階段匯入 & 聚合稽核日誌"]
+FastAPI["FastAPI 遙測微服務 (Uvicorn)<br/>▪ 每 3 秒同步 & 電子圍籬判定<br/>▪ WebSocket RS256 JWT 驗證"]
+Worker["獨立非同步警報 Worker<br/>▪ 異常事件 & 訂閱到期 (30/5天) 通知"]
 end
 subgraph DataLayer["[4] 持久化、快取與媒體儲存層"]
-MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單、工單、車籍資產主檔<br/>▪ 每日遙測災備快照表")]
-PG[("PostgreSQL 16 時序歷史庫<br/>▪ 車載 GPS 歷史軌跡與感測紀錄")]
-Redis[("Redis 7 雙庫記憶體快取<br/>▪ DB 0：全車隊即時快照 / Pub-Sub 廣播<br/>▪ DB 1：多 Worker 登入鎖定 / 節流 / 寄信冷卻")]
-MediaVol[("Media Volume / CDN Ready<br/>▪ WebP 自動壓縮圖檔 (DM/實車/圖面/工單)")]
+MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易、工單、車籍主檔 & 災備表")]
+PG[("PostgreSQL 16 時序庫<br/>▪ 車載 GPS 歷史軌跡與感測紀錄")]
+Redis[("Redis 7 雙庫快取<br/>▪ DB0：即時快照 & Pub/Sub<br/>▪ DB1：登入鎖定 / 節流 / 寄信冷卻")]
+MediaVol[("Media Volume / CDN<br/>▪ WebP 自動壓縮圖檔")]
 end
-subgraph ExtServices["[5] 外部雲端服務與 DevOps 管線"]
-GraphAPI["Microsoft Graph API<br/>(X.509 憑證 / 邀請信與警報派發)"]
-GSheets["Google Sheets API<br/>(成案訂單背景同步控制表)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 項測試守門 + 預編譯映像無痛更新)"]
+subgraph ExtServices["[5] 外部服務與 DevOps"]
+GraphAPI["Microsoft Graph API<br/>(X.509 憑證寄信)"]
+GSheets["Google Sheets API<br/>(成案訂單同步)"]
+CICD["GitHub Actions ➔ GHCR<br/>(79 項測試守門)"]
 end
-Browser -->|"HTTPS REST API"| Nginx
-Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
+Browser -->|"HTTPS REST"| Nginx
+Browser -->|"WSS /ws/telemetry/"| Nginx
 Nginx -->|"/api/* & /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
-Nginx -->|"/media/* (唯讀隔離)"| MediaVol
-Django <-->|"業務交易 / 稽核讀寫"| MySQL
-Django <-->|"節流 / 登入鎖定 / 去重 (DB 1)"| Redis
-Django -->|"上傳壓縮儲存"| MediaVol
-Django -->|"降級讀取快照 / 匯出統計報表"| FastAPI
-Django -->|"邀請信 / 重設密碼"| GraphAPI
-Django -->|"非同步排程同步"| GSheets
-IoTSource -->|"每 3 秒增量唯讀 SELECT"| FastAPI
-FastAPI -->|"讀取車籍與多邊形圍籬規則"| MySQL
-FastAPI <-->|"寫入時序軌跡 / 查詢回放與稼動分析"| PG
-FastAPI -->|"寫入即時快照 & Pub/Sub 推播 (DB 0)"| Redis
-FastAPI -.->|"每日定時災備寫入"| MySQL
-Worker <-->|"輪詢未派發事件 & 更新狀態"| MySQL
-Worker <-->|"30 分鐘寄信防抖冷卻 (DB 1)"| Redis
-Worker -->|"寄送異常與訂閱到期預警信"| GraphAPI
-CICD -.->|"拉取已通過測試之容器映像"| AppLayer`,
+Nginx -->|"/media/*"| MediaVol
+Django <-->|"業務與稽核讀寫"| MySQL
+Django <-->|"節流/鎖定 (DB1)"| Redis
+Django -->|"壓縮儲存"| MediaVol
+Django -->|"降級讀取快照"| FastAPI
+Django -->|"邀請/重設密碼"| GraphAPI
+Django -->|"背景同步"| GSheets
+IoTSource -->|"每3秒增量唯讀"| FastAPI
+FastAPI -->|"讀車籍與圍籬規則"| MySQL
+FastAPI <-->|"時序寫入與軌跡查詢"| PG
+FastAPI -->|"快照 & Pub/Sub (DB0)"| Redis
+FastAPI -.->|"每日災備"| MySQL
+Worker <-->|"輪詢事件"| MySQL
+Worker <-->|"30分防抖 (DB1)"| Redis
+Worker -->|"派發警報信"| GraphAPI
+CICD -.->|"預編譯映像"| AppLayer`,
 en:`flowchart TB
 subgraph Users["[1] Client & Data Source Layer"]
-Browser["User Browser<br/>(React 19 SPA / TypeScript / Tailwind)"]
-IoTSource["Vehicle IoT Source DB<br/>(On-Prem Gateway / Read-Only Access)"]
+Browser["User Browser<br/>(React 19 SPA / TypeScript)"]
+IoTSource["Vehicle IoT Source DB<br/>(On-Prem Read-Only Gateway)"]
 end
-subgraph Edge["[2] Edge Reverse Proxy & Security Gateway"]
-Nginx["Nginx Reverse Proxy (:80 / :443)<br/>▪ Security Headers & /media CSP Sandbox<br/>▪ /admin IP Allow-List Restriction"]
+subgraph Edge["[2] Edge Reverse Proxy & Security"]
+Nginx["Nginx Reverse Proxy (:80 / :443)<br/>▪ Security Headers & /media CSP Sandbox<br/>▪ /admin IP Allow-List"]
 end
-subgraph AppLayer["[3] Core Application & Microservices (Docker Network)"]
-Django["Django 5.2 Core Backend (Gunicorn)<br/>▪ 11 RBAC Roles & Multi-Site Isolation<br/>▪ 12-Stage Order Engine & 2-Phase Import<br/>▪ Consolidated AuditLog"]
-FastAPI["FastAPI Telemetry Microservice (Uvicorn)<br/>▪ 3s Incremental Sync & Geofence Check<br/>▪ WebSocket RS256 JWT Handshake"]
-Worker["Async Alert Worker<br/>▪ Anomaly & Subscription Expiry (30d/5d) Mail"]
+subgraph AppLayer["[3] Core Application & Microservices"]
+Django["Django 5.2 Core Backend (Gunicorn)<br/>▪ 11 RBAC Roles & 12-Stage Orders<br/>▪ 2-Phase Import & AuditLog"]
+FastAPI["FastAPI Telemetry Service (Uvicorn)<br/>▪ 3s Sync & Geofence Check<br/>▪ WebSocket RS256 JWT Auth"]
+Worker["Async Alert Worker<br/>▪ Anomaly & Expiry (30d/5d) Mail"]
 end
-subgraph DataLayer["[4] Persistence, Cache & Media Storage"]
-MySQL[("MySQL 8.0 Core DB<br/>▪ Orders, WorkOrders, Asset Master<br/>▪ Daily Telemetry Backup Table")]
-PG[("PostgreSQL 16 Time-Series DB<br/>▪ Historical GPS Trajectories & Metrics")]
-Redis[("Redis 7 Dual-DB Cache<br/>▪ DB 0: Live Snapshot & Pub/Sub Bus<br/>▪ DB 1: Login Lockout, Throttles & Cooldown")]
-MediaVol[("Media Volume / CDN Ready<br/>▪ Auto-Compressed WebP Assets")]
+subgraph DataLayer["[4] Persistence, Cache & Storage"]
+MySQL[("MySQL 8.0 Core DB<br/>▪ Orders, WorkOrders, Assets & Backup")]
+PG[("PostgreSQL 16 Time-Series<br/>▪ Historical GPS & Sensor Metrics")]
+Redis[("Redis 7 Dual-DB Cache<br/>▪ DB0: Live Snapshot & Pub/Sub<br/>▪ DB1: Lockout, Throttles & Cooldown")]
+MediaVol[("Media Volume / CDN<br/>▪ Compressed WebP Assets")]
 end
-subgraph ExtServices["[5] External Cloud APIs & DevOps Pipeline"]
-GraphAPI["Microsoft Graph API<br/>(X.509 Cert / Invites & Alert Mail)"]
-GSheets["Google Sheets API<br/>(Async Order Control Sync)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 Automated Tests + Prebuilt Images)"]
+subgraph ExtServices["[5] External APIs & DevOps"]
+GraphAPI["Microsoft Graph API<br/>(X.509 Cert Mail)"]
+GSheets["Google Sheets API<br/>(Order Control Sync)"]
+CICD["GitHub Actions ➔ GHCR<br/>(79 Automated Tests)"]
 end
-Browser -->|"HTTPS REST API"| Nginx
-Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
+Browser -->|"HTTPS REST"| Nginx
+Browser -->|"WSS /ws/telemetry/"| Nginx
 Nginx -->|"/api/* & /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
-Nginx -->|"/media/* (Read-Only Sandbox)"| MediaVol
-Django <-->|"Transactions & Audit R/W"| MySQL
-Django <-->|"Throttles / Lockout / Dedup (DB 1)"| Redis
-Django -->|"Store Compressed Uploads"| MediaVol
-Django -->|"Fallback Snapshot / Export Analytics"| FastAPI
-Django -->|"Invites & Password Reset"| GraphAPI
-Django -->|"Async Background Sync"| GSheets
-IoTSource -->|"3s Incremental Read-Only SELECT"| FastAPI
-FastAPI -->|"Read Fleet & Polygon Geofence Rules"| MySQL
-FastAPI <-->|"Write History / Query Playback & Analytics"| PG
-FastAPI -->|"Write Live Snapshot & Pub/Sub (DB 0)"| Redis
-FastAPI -.->|"Daily Snapshot Backup"| MySQL
-Worker <-->|"Poll Undispatched Alerts & Update"| MySQL
-Worker <-->|"30-Min Email Debounce (DB 1)"| Redis
-Worker -->|"Dispatch Anomaly & Expiry Mail"| GraphAPI
-CICD -.->|"Pull Verified Container Images"| AppLayer`},
+Nginx -->|"/media/*"| MediaVol
+Django <-->|"Transactions & Audit"| MySQL
+Django <-->|"Throttles/Lockout (DB1)"| Redis
+Django -->|"Store Uploads"| MediaVol
+Django -->|"Fallback Snapshot"| FastAPI
+Django -->|"Invites/Reset"| GraphAPI
+Django -->|"Async Sync"| GSheets
+IoTSource -->|"3s Read-Only Pull"| FastAPI
+FastAPI -->|"Read Fleet & Geofence"| MySQL
+FastAPI <-->|"Write & Query History"| PG
+FastAPI -->|"Snapshot & Pub/Sub (DB0)"| Redis
+FastAPI -.->|"Daily Backup"| MySQL
+Worker <-->|"Poll Alerts"| MySQL
+Worker <-->|"30m Debounce (DB1)"| Redis
+Worker -->|"Send Alert Mail"| GraphAPI
+CICD -.->|"Verified Images"| AppLayer`},
 state:{
 zh:`stateDiagram-v2
 [*] --> Draft: 業務建單 / 客戶試算
@@ -608,23 +775,125 @@ MySQL -.->|"Fallback: REST 30s Poll"| DjangoAPI["Django Fallback API<br/>(Filter
 WS -->|"Push Authorized Vehicles Only"| FE["User Frontend Dashboard<br/>▪ Guest: Demo vehicles only<br/>▪ Customer: Subscribed site vehicles<br/>▪ Staff: Full fleet + geofence alerts"]
 DjangoAPI -.->|"Graceful Fallback"| FE`}};
 
+/* ---------- 互動式架構步驟控制邏輯 ---------- */
+let currentStep = 0;
+let currentLangKey = 'zh';
+let autoPlayTimer = null;
+
+const archContainer = document.getElementById('arch-interactive');
+const stepDots = document.getElementById('step-dots');
+const stepCounter = document.getElementById('step-counter');
+const stepBadge = document.getElementById('step-badge');
+const stepTitle = document.getElementById('step-title');
+const stepDesc = document.getElementById('step-desc');
+const stepPath = document.getElementById('step-path');
+const stepGuard = document.getElementById('step-guard');
+
+function buildStepDots() {
+  stepDots.innerHTML = '';
+  ARCH_STEPS.forEach((_, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `h-2 rounded-full transition-all ${idx === currentStep ? 'w-6 bg-amber-400' : 'w-2 bg-slate-600 hover:bg-slate-400'}`;
+    btn.setAttribute('aria-label', `Step ${idx}`);
+    btn.addEventListener('click', () => { stopAutoPlay(); setArchStep(idx); });
+    stepDots.appendChild(btn);
+  });
+}
+
+function applySvgHighlight() {
+  const svg = archContainer.querySelector('svg');
+  if (!svg) return;
+  const activeIds = ARCH_STEPS[currentStep].nodes;
+  const allNodes = svg.querySelectorAll('g.node');
+  const allEdges = svg.querySelectorAll('path.flowchart-link');
+
+  if (!activeIds || activeIds.length === 0) {
+    archContainer.classList.remove('has-focus');
+    allNodes.forEach(n => n.classList.remove('active-node', 'dimmed'));
+    allEdges.forEach(e => e.classList.remove('active-edge', 'dimmed'));
+    return;
+  }
+
+  archContainer.classList.add('has-focus');
+  allNodes.forEach(node => {
+    const isMatch = activeIds.some(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`));
+    node.classList.toggle('active-node', isMatch);
+    node.classList.toggle('dimmed', !isMatch);
+  });
+
+  // 依據邊線 class 或前後節點位置判斷是否高亮連線
+  allEdges.forEach(edge => {
+    const cls = edge.getAttribute('class') || '';
+    const connectedCount = activeIds.filter(id => cls.includes(`LS-${id}`) || cls.includes(`LE-${id}`)).length;
+    const isEdgeActive = connectedCount >= 2;
+    edge.classList.toggle('active-edge', isEdgeActive);
+    edge.classList.toggle('dimmed', !isEdgeActive);
+  });
+}
+
+function bindSvgNodeClicks() {
+  const svg = archContainer.querySelector('svg');
+  if (!svg) return;
+  svg.querySelectorAll('g.node').forEach(node => {
+    node.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stopAutoPlay();
+      // 尋找包含此節點的步驟
+      const foundIdx = ARCH_STEPS.findIndex((s, i) => i > 0 && s.nodes.some(id => node.id.includes(`-${id}-`)));
+      if (foundIdx !== -1) setArchStep(foundIdx);
+    });
+  });
+}
+
+function setArchStep(idx) {
+  currentStep = (idx + ARCH_STEPS.length) % ARCH_STEPS.length;
+  const data = ARCH_STEPS[currentStep][currentLangKey];
+  stepCounter.textContent = currentStep === 0 ? 'OVERVIEW' : `STEP 0${currentStep} / 0${ARCH_STEPS.length - 1}`;
+  stepBadge.textContent = data.badge;
+  stepTitle.textContent = data.title;
+  stepDesc.textContent = data.desc;
+  stepPath.textContent = data.path;
+  stepGuard.textContent = data.guard;
+  buildStepDots();
+  applySvgHighlight();
+}
+
+function stopAutoPlay() {
+  if (autoPlayTimer) {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+    document.getElementById('autoplay-icon').textContent = '▶';
+    document.getElementById('autoplay-text').textContent = currentLangKey === 'en' ? EN.autoPlay : '自動演示';
+  }
+}
+
+document.getElementById('btn-prev-step').addEventListener('click', () => { stopAutoPlay(); setArchStep(currentStep - 1); });
+document.getElementById('btn-next-step').addEventListener('click', () => { stopAutoPlay(); setArchStep(currentStep + 1); });
+document.getElementById('btn-reset-step').addEventListener('click', () => { stopAutoPlay(); setArchStep(0); });
+document.getElementById('btn-autoplay').addEventListener('click', () => {
+  if (autoPlayTimer) {
+    stopAutoPlay();
+  } else {
+    document.getElementById('autoplay-icon').textContent = '⏸';
+    document.getElementById('autoplay-text').textContent = currentLangKey === 'en' ? EN.autoPause : '暫停演示';
+    if (currentStep === 0) setArchStep(1);
+    autoPlayTimer = setInterval(() => setArchStep(currentStep + 1), 3200);
+  }
+});
+
 /* ---------- Lightbox Modal Logic ---------- */
 const modal = document.getElementById('lightbox-modal');
 const lbTitle = document.getElementById('lb-title');
 const lbBody = document.getElementById('lb-body');
 const lbCanvas = document.getElementById('lb-canvas');
 const lbZoomLabel = document.getElementById('lb-zoom-label');
-let baseWidthPx = 1200;
-let defaultScale = 1.0;
-let currentScale = 1.0;
+let baseWidthPx = 1200, defaultScale = 1.0, currentScale = 1.0;
 
 function applyZoom() {
-  const pct = Math.round((currentScale / defaultScale) * 100);
-  lbZoomLabel.textContent = pct + '%';
+  lbZoomLabel.textContent = Math.round((currentScale / defaultScale) * 100) + '%';
   const svg = lbCanvas.querySelector('svg');
-  if (svg) {
-    svg.style.width = Math.round(baseWidthPx * currentScale) + 'px';
-  }
+  if (svg) svg.style.width = Math.round(baseWidthPx * currentScale) + 'px';
 }
 
 function getNaturalSvgWidth(svg, targetKey) {
@@ -647,18 +916,14 @@ function openLightbox(targetKey) {
   lbCanvas.innerHTML = '';
   const cloned = svg.cloneNode(true);
   lbCanvas.appendChild(cloned);
-
   const naturalW = getNaturalSvgWidth(cloned, targetKey);
   const isMobile = window.innerWidth < 768;
   baseWidthPx = isMobile ? Math.max(naturalW, targetKey === 'arch' ? 1350 : 900) : Math.max(naturalW * 1.15, targetKey === 'arch' ? 1350 : 950);
-  defaultScale = 1.0;
-  currentScale = defaultScale;
-
+  defaultScale = 1.0; currentScale = defaultScale;
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   applyZoom();
-  lbBody.scrollTop = 0;
-  lbBody.scrollLeft = 0;
+  lbBody.scrollTop = 0; lbBody.scrollLeft = 0;
 }
 
 function closeLightbox() {
@@ -666,9 +931,7 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 
-document.querySelectorAll('[data-zoom-target]').forEach(el => {
-  el.addEventListener('click', () => openLightbox(el.dataset.zoomTarget));
-});
+document.querySelectorAll('[data-zoom-target]').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.zoomTarget)));
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
 document.getElementById('lb-zoom-in').addEventListener('click', () => { currentScale = Math.min(2.4, +(currentScale + 0.2).toFixed(2)); applyZoom(); });
 document.getElementById('lb-zoom-out').addEventListener('click', () => { currentScale = Math.max(0.5, +(currentScale - 0.2).toFixed(2)); applyZoom(); });
@@ -681,11 +944,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.c
 const zhText = new Map();
 document.querySelectorAll('[data-i18n]').forEach(el => zhText.set(el, el.innerHTML));
 const zhTitle = document.title;
-let busy = false;
-let pendingKey = null;
+let busy = false, pendingKey = null;
 
 async function setLang(lang, persist = true) {
   const en = lang === 'en';
+  currentLangKey = en ? 'en' : 'zh';
   document.documentElement.lang = en ? 'en' : 'zh-Hant';
   document.title = en ? EN.title : zhTitle;
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -693,7 +956,8 @@ async function setLang(lang, persist = true) {
   });
   document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   if (persist) { try { localStorage.setItem('lang', lang); } catch (e) {} }
-  await renderDiagrams(en ? 'en' : 'zh');
+  await renderDiagrams(currentLangKey);
+  setArchStep(currentStep);
 }
 
 async function renderDiagrams(key) {
@@ -702,10 +966,11 @@ async function renderDiagrams(key) {
   const nodes = [...document.querySelectorAll('pre.mermaid')];
   nodes.forEach(n => { n.removeAttribute('data-processed'); n.textContent = D[n.dataset.d][key]; });
   try { await mermaid.run({ nodes }); } catch (e) { console.error(e); }
+  bindSvgNodeClicks();
+  applySvgHighlight();
   busy = false;
   if (pendingKey && pendingKey !== key) {
-    const next = pendingKey;
-    pendingKey = null;
+    const next = pendingKey; pendingKey = null;
     await renderDiagrams(next);
   } else {
     pendingKey = null;
