@@ -8,6 +8,8 @@
 <meta property="og:title" content="Willy Chuang | Technical PM & Full-Stack System Architect" />
 <meta property="og:type" content="website" />
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<!-- AOS (Animate On Scroll) CSS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,7 +21,93 @@ body{font-family:'Inter','Noto Sans TC',sans-serif}
 #lb-canvas svg{display:block;max-width:none!important;height:auto!important;margin:0 auto}
 a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px;border-radius:4px}
 .lang-btn[aria-pressed="true"]{background:#f59e0b;color:#0f172a}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Mermaid 連線 CSS 虛線流動動畫 */
+@keyframes flowDash {
+  to { stroke-dashoffset: -24; }
+}
+.mermaid svg .edgePath path,
+.mermaid svg path.flowchart-link,
+.mermaid svg .transition {
+  stroke-dasharray: 6 6 !important;
+  animation: flowDash 1.1s linear infinite;
+}
+
+/* Bento Grid 微透明毛玻璃卡片與關鍵字微互動 */
+.bento-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.12);
+}
+.kw-pill {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.375rem;
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.bento-card:hover .kw-pill,
+.kw-pill:hover {
+  background: #f59e0b;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+/* 作品集卡片與按鈕流光過渡 (Shimmer Gloss) */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tilt-card-inner {
+  transform: translateZ(18px);
+}
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #b45309;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.25s ease;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transition: left 0.55s ease;
+}
+.btn-shimmer:hover {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0f172a;
+  box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.5);
+}
+.btn-shimmer:hover::after {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .mermaid svg .edgePath path,.mermaid svg path.flowchart-link,.mermaid svg .transition{animation:none!important}
+}
 @media print{header,#hero-cta,#lightbox-modal,.zoom-hint{display:none!important}}
 </style>
 </head>
@@ -28,7 +116,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
     <a href="#" class="font-bold text-lg tracking-tight text-slate-900 flex items-center gap-2 shrink-0">
-      <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Willy Chuang
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>Willy Chuang
     </a>
     <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium text-slate-600">
       <a href="#case-study" class="hover:text-slate-900" data-i18n="nav1">核心系統架構案例</a>
@@ -42,16 +130,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </header>
 
-<section class="bg-slate-900 text-white py-16 sm:py-20">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="inline-flex flex-wrap items-center gap-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
+<section class="relative overflow-hidden bg-slate-900 text-white py-16 sm:py-22">
+  <!-- 背景微光裝飾 -->
+  <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+    <div data-aos="fade-up" data-aos-duration="600" class="inline-flex flex-wrap items-center gap-x-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium mb-5">
       <span>Technical Project Manager</span><span>•</span><span>System Analyst</span><span>•</span><span>Full-Stack Engineer</span>
     </div>
-    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">莊竣崴 Willy Chuang</h1>
-    <p class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8" data-i18n="hero">
+    <h1 data-aos="fade-up" data-aos-delay="80" data-aos-duration="650" class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">莊竣崴 Willy Chuang</h1>
+    <p data-aos="fade-up" data-aos-delay="160" data-aos-duration="700" class="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8" data-i18n="hero">
       具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可實際執行、可追溯、符合使用者體驗的軟體產品與資料流。
     </p>
-    <div id="hero-cta" class="flex flex-wrap gap-3 text-sm">
+    <div id="hero-cta" data-aos="fade-up" data-aos-delay="240" data-aos-duration="700" class="flex flex-wrap gap-3 text-sm">
       <a href="#case-study" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition shadow-sm" data-i18n="cta">檢視企業級架構案例 ↓</a>
       <a href="https://www.linkedin.com/in/willy-chuang-233284231" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">LinkedIn ↗</a>
       <a href="mailto:weiweichuang123@gmail.com" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">weiweichuang123@gmail.com</a>
@@ -59,8 +151,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </section>
 
-<section id="case-study" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
-  <div class="mb-8">
+<section id="case-study" class="py-16 max-w-6xl mx-auto px-4 sm:px-6 relative">
+  <div data-aos="fade-up" class="mb-8">
     <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Featured Enterprise Case Study</span>
     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="cs_t">企業級 B2B 智慧車隊與製造訂單中台</h2>
     <p class="text-sm text-slate-600 mt-2 bg-slate-100 border-l-4 border-slate-400 px-3 py-2 rounded-r" data-i18n="nda">
@@ -68,32 +160,89 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c1k">01 / 跨部門流程收斂</div>
-      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c1t">12 關卡狀態機與 6 部門規則確認</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c1d">將原本仰賴 ERP、Word、Excel 與雲端表單重複登打的作業，重構為「主表＋4 部門子表」狀態機，設定品檢與生管退回白名單防呆，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。</p>
+  <!-- 不對稱 Bento Grid（便當盒網格）＋ 微透明毛玻璃卡片 -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-12">
+    <!-- Bento 1：佔 7 欄（主跨部門流程亮點） -->
+    <div data-aos="fade-up" data-aos-delay="50" class="md:col-span-7 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-10 -top-10 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl"></div>
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-amber-700 font-bold text-sm" data-i18n="c1k">01 / 跨部門流程收斂</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">12 Stages • 6 Depts</span>
+        </div>
+        <h3 class="font-bold text-lg sm:text-xl text-slate-900 mb-3" data-i18n="c1t">12 關卡狀態機與 6 部門規則確認</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c1d">
+          將原本仰賴 ERP、Word、Excel 與雲端表單重複登打的作業，重構為<span class="kw-pill">主表＋4 部門子表</span>狀態機，設定品檢與生管<span class="kw-pill">退回白名單防呆</span>，並一鍵動態產出 Word 材控單、Excel 與同步 Google Sheets。
+        </p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs text-slate-500">
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">BPMN 流程收斂</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">動態文件渲染</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">Google Sheets 同步</span>
+      </div>
     </div>
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c2k">02 / 帳務與資產一致性</div>
-      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c2t">帳本層＋快取層分離與聚合稽核</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c2d">強制以維修保養工單作為設備零件與硬體閥門變更的唯一入口，寫入時自動檢核硬體剩餘容量；建立稽核日誌（AuditLog），完整記錄每次異動前後快照。</p>
+
+    <!-- Bento 2：佔 5 欄（帳務與資產一致性） -->
+    <div data-aos="fade-up" data-aos-delay="120" class="md:col-span-5 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-amber-700 font-bold text-sm" data-i18n="c2k">02 / 帳務與資產一致性</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Ledger + Cache</span>
+        </div>
+        <h3 class="font-bold text-lg sm:text-xl text-slate-900 mb-3" data-i18n="c2t">帳本層＋快取層分離與聚合稽核</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c2d">
+          強制以<span class="kw-pill">維修保養工單</span>作為設備零件與硬體閥門變更的唯一入口，寫入時自動檢核硬體剩餘容量；建立<span class="kw-pill">單據級聚合稽核日誌</span>（AuditLog），完整記錄每次異動前後快照。
+        </p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs text-slate-500">
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">ACID 交易鎖定</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">不可竄改稽核軌跡</span>
+      </div>
     </div>
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c3k">03 / IoT 資料串接微服務架構</div>
-      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c3t">FastAPI + PG + Redis 獨立遙測微服務</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">將每 3 秒更新的車載感測器資料獨立拆分，支援 WebSocket 推播與多邊形電子圍籬越界警告，並具備微服務斷線時自動讀取 MySQL 快照之雙庫熱備援機制。</p>
+
+    <!-- Bento 3：佔 5 欄（IoT 資料串接微服務架構） -->
+    <div data-aos="fade-up" data-aos-delay="160" class="md:col-span-5 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-amber-700 font-bold text-sm" data-i18n="c3k">03 / IoT 資料串接微服務架構</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">3s Real-Time</span>
+        </div>
+        <h3 class="font-bold text-lg sm:text-xl text-slate-900 mb-3" data-i18n="c3t">FastAPI + PG + Redis 獨立遙測微服務</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c3d">
+          將每 3 秒更新的車載感測器資料獨立拆分，支援<span class="kw-pill">WebSocket 毫秒推播</span>與多邊形電子圍籬越界警告，並具備微服務斷線時自動讀取 MySQL 快照之<span class="kw-pill">雙庫熱備援機制</span>。
+        </p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs text-slate-500">
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">Pub/Sub 廣播</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">斷線無縫降級</span>
+      </div>
     </div>
-    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-      <div class="text-amber-700 font-bold text-sm mb-1" data-i18n="c4k">04 / 資安防護與工程品質</div>
-      <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="c4t">兩階段匯入與 CI 自動化確認</h3>
-      <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c4d">設計「先預覽版本差異檢核、確認後原子寫入」批次匯入器保障資料完整性；導入 RS256 非對稱 JWT、RBAC 11 種角色與多廠區隔離，並建立後端 53 項＋前端 26 項自動化測試與 CI 檢核。</p>
+
+    <!-- Bento 4：佔 7 欄（資安防護與工程品質） -->
+    <div data-aos="fade-up" data-aos-delay="220" class="md:col-span-7 bento-card p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
+      <div class="pointer-events-none absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-sky-400/10 blur-2xl"></div>
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-amber-700 font-bold text-sm" data-i18n="c4k">04 / 資安防護與工程品質</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">79 CI Tests • RS256</span>
+        </div>
+        <h3 class="font-bold text-lg sm:text-xl text-slate-900 mb-3" data-i18n="c4t">兩階段匯入與 CI 自動化確認</h3>
+        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="c4d">
+          設計<span class="kw-pill">先預覽版本差異檢核、確認後原子寫入</span>批次匯入器保障資料完整性；導入<span class="kw-pill">RS256 非對稱 JWT</span>、RBAC 11 種角色與多廠區隔離，並建立後端 53 項＋前端 26 項自動化測試與 CI 檢核。
+        </p>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-200/70 flex flex-wrap gap-2 text-xs text-slate-500">
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">防 IDOR 多租戶隔離</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">CSP Sandbox</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 font-medium">GitHub Actions CI/CD</span>
+      </div>
     </div>
   </div>
 
+  <!-- 架構圖＋流程圖區塊（Mermaid 向量圖 ＋ CSS 虛線流動動畫） -->
   <div class="space-y-8">
     <!-- 圖 1 -->
-    <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+    <div data-aos="fade-up" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
         <div>
           <h3 class="font-bold text-lg text-slate-900" data-i18n="g1t">系統架構圖：7 容器微服務與全鏈路資料拓樸</h3>
@@ -110,7 +259,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- 圖 2 -->
-      <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div data-aos="fade-up" data-aos-delay="80" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g2t">業務狀態機：12 關卡跨部門訂單流</h3>
@@ -126,7 +275,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
       </div>
 
       <!-- 圖 3 -->
-      <div class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
+      <div data-aos="fade-up" data-aos-delay="160" class="bg-white p-4 sm:p-6 rounded-xl border border-slate-200 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
           <div>
             <h3 class="font-bold text-lg text-slate-900" data-i18n="g3t">高可用資料流：IoT 雙庫熱備援與多租戶隔離</h3>
@@ -143,7 +292,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
     </div>
   </div>
 
-  <div id="decisions" class="mt-12 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
+  <!-- 關鍵決策清單 -->
+  <div id="decisions" data-aos="fade-up" class="mt-12 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden scroll-mt-20">
     <div class="p-6 border-b border-slate-200">
       <h3 class="font-bold text-lg text-slate-900" data-i18n="dt">關鍵業務與技術決策清單（Architecture & Business Decision Log）</h3>
       <p class="text-xs text-slate-500 mt-1" data-i18n="dd">呈現從需求訪談到系統上線過程中的核心架構取捨與風險控管</p>
@@ -168,45 +318,62 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </section>
 
+<!-- 其他作品連結區塊（引入 Vanilla-tilt.js 3D 傾斜與流光按鈕） -->
 <section id="projects" class="py-16 bg-white border-t border-slate-200 scroll-mt-16">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mb-8">
+    <div data-aos="fade-up" class="mb-8">
       <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Hands-On Projects & Demos</span>
       <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1" data-i18n="pt">全端開發與團隊協作實作作品</h2>
       <p class="text-sm text-slate-500 mt-1" data-i18n="pd">涵蓋即時互動前端部署、跨職能開發團隊組長專案、前後端 API 整合與響應式介面設計</p>
     </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
-        <div>
+      <!-- 作品 1 -->
+      <div data-aos="fade-up" data-aos-delay="50" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
+        <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">Live Web App • React + Vite</span><span class="text-xs text-slate-500" data-i18n="p1tag">快速原型交付</span></div>
           <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="p1t">五日智慧行程規劃與自動解析 Web App</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p1d">針對多日自駕旅遊文字行程難以視覺化與即時調整的痛點，設計支援「自動文字解析匯入（Text-Parsing Import）」、自訂時程排程與地圖路線連結的互動式網頁應用。</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p1d">針對多日自駕旅遊文字行程難以視覺化與即時調整的痛點，設計支援「自動文字解析匯入（Text-Parsing Import）」、自訂時程排程與地圖路線連結的互動式網頁應用。</p>
         </div>
-        <a href="https://travel-app-vite.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-800" data-i18n="p1l">開啟線上 Live Demo 體驗 →</a>
+        <div class="tilt-card-inner">
+          <a href="https://travel-app-vite.vercel.app" target="_blank" rel="noopener" class="btn-shimmer" data-i18n="p1l">開啟線上 Live Demo 體驗 →</a>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
-        <div>
+
+      <!-- 作品 2 -->
+      <div data-aos="fade-up" data-aos-delay="120" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
+        <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-blue-100 text-blue-800" data-i18n="p2b">開發團隊組長 • 雙動線 UX</span><span class="text-xs text-slate-500" data-i18n="p2tag">團隊協作與架構</span></div>
           <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="p2t">客製化筆電選購與規格媒合平台</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p2d">擔任開發團隊組長，主導系統流程、Figma 雙動線設計與任務拆解。針對專業買家提供「自由硬體搭配」，針對一般買家設計「互動式需求問卷」串接後端資料庫自動推薦規格組合。</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p2d">擔任開發團隊組長，主導系統流程、Figma 雙動線設計與任務拆解。針對專業買家提供「自由硬體搭配」，針對一般買家設計「互動式需求問卷」串接後端資料庫自動推薦規格組合。</p>
         </div>
-        <a href="https://www.youtube.com/watch?v=mxmn2NJwklo&feature=youtu.be" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-800" data-i18n="p2l">觀看系統架構與操作演示影片 (YouTube) →</a>
+        <div class="tilt-card-inner">
+          <a href="https://www.youtube.com/watch?v=mxmn2NJwklo&feature=youtu.be" target="_blank" rel="noopener" class="btn-shimmer" data-i18n="p2l">觀看系統架構與操作演示影片 (YouTube) →</a>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
-        <div>
+
+      <!-- 作品 3 -->
+      <div data-aos="fade-up" data-aos-delay="160" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
+        <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-purple-100 text-purple-800">Full-Stack CRUD • API</span><span class="text-xs text-slate-500" data-i18n="p3tag">前後端整合</span></div>
           <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="p3t">全端會員驗證與資料庫 CRUD 系統實作</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p3d">完整實作前後端分離架構下的使用者登入驗證、關聯式資料庫讀寫（CRUD）、表單驗證與 RESTful API 狀態同步流程。</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p3d">完整實作前後端分離架構下的使用者登入驗證、關聯式資料庫讀寫（CRUD）、表單驗證與 RESTful API 狀態同步流程。</p>
         </div>
-        <a href="https://www.youtube.com/watch?v=7zuOz5Gil7Y" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-800" data-i18n="p3l">觀看前後端功能實測影片 (YouTube) →</a>
+        <div class="tilt-card-inner">
+          <a href="https://www.youtube.com/watch?v=7zuOz5Gil7Y" target="_blank" rel="noopener" class="btn-shimmer" data-i18n="p3l">觀看前後端功能實測影片 (YouTube) →</a>
+        </div>
       </div>
-      <div class="p-6 rounded-xl border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between bg-slate-50/50">
-        <div>
+
+      <!-- 作品 4 -->
+      <div data-aos="fade-up" data-aos-delay="220" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.18" class="tilt-card p-6 rounded-2xl border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl flex flex-col justify-between bg-gradient-to-br from-slate-50 to-white">
+        <div class="tilt-card-inner">
           <div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 text-xs font-semibold rounded bg-slate-200 text-slate-800">HTML5 / CSS3 / JS • RWD</span><span class="text-xs text-slate-500" data-i18n="p4tag">前端切版與視覺</span></div>
           <h3 class="font-bold text-lg text-slate-900 mb-2" data-i18n="p4t">響應式網頁切版與互動式視覺動線設計</h3>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4" data-i18n="p4d">運用語意化 HTML5、CSS3 彈性排版與原生 JavaScript 打造多裝置自適應（RWD）網頁版面，確立視覺層級與使用者瀏覽動線基礎。</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p4d">運用語意化 HTML5、CSS3 彈性排版與原生 JavaScript 打造多裝置自適應（RWD）網頁版面，確立視覺層級與使用者瀏覽動線基礎。</p>
         </div>
-        <a href="https://willychuang123.github.io/mid1/" target="_blank" rel="noopener" class="inline-flex items-center text-sm font-semibold text-amber-700 hover:text-amber-800" data-i18n="p4l">瀏覽 GitHub Pages 靜態網站 →</a>
+        <div class="tilt-card-inner">
+          <a href="https://willychuang123.github.io/mid1/" target="_blank" rel="noopener" class="btn-shimmer" data-i18n="p4l">瀏覽 GitHub Pages 靜態網站 →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -240,8 +407,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #f59e0b;outline-offset:2p
   </div>
 </div>
 
+<!-- AOS & Vanilla-tilt.js CDN -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+
+AOS.init({
+  once: true,
+  offset: 60,
+  duration: 650,
+  easing: 'ease-out-cubic'
+});
+
 mermaid.initialize({
   startOnLoad: false,
   theme: 'base',
@@ -267,13 +446,13 @@ cta:'View the enterprise architecture case ↓',
 cs_t:'Enterprise B2B Smart-Fleet & Manufacturing Order Platform',
 nda:'<strong>NDA compliance</strong>: to honor confidentiality and security obligations, all company names, trade secrets and real operating data have been removed. Only my own system architecture design, cross-department process consolidation and engineering governance approach are shown.',
 c1k:'01 / Cross-department process consolidation',c1t:'12-stage state machine, rules confirmed with 6 departments',
-c1d:'Replaced repeated manual entry across ERP, Word, Excel and cloud forms with a "master table + 4 department sub-tables" state machine. QC and production-control rejections are limited by an allow-list, and one click generates the Word material-control sheet, Excel file and Google Sheets sync.',
+c1d:'Replaced repeated manual entry across ERP, Word, Excel and cloud forms with a <span class="kw-pill">master + 4 sub-tables</span> state machine. QC and production-control rejections use an <span class="kw-pill">allow-list guard</span>, and one click generates Word, Excel and Google Sheets sync.',
 c2k:'02 / Ledger & asset consistency',c2t:'Ledger layer separated from cache layer, with aggregate auditing',
-c2d:'Maintenance work orders are the only entry point for changing equipment parts and hardware valves, with remaining hardware capacity checked on every write. An AuditLog records before/after snapshots of every change.',
+c2d:'<span class="kw-pill">Maintenance work orders</span> are the single entry point for changing equipment parts and valves, validating capacity on write. An <span class="kw-pill">aggregated AuditLog</span> records before/after snapshots of every change.',
 c3k:'03 / IoT integration microservice',c3t:'Standalone telemetry service: FastAPI + PostgreSQL + Redis',
-c3d:'Vehicle sensor data updating every 3 seconds is split into its own service, with WebSocket push and polygon geofence breach alerts. If the service goes down, the system falls back to MySQL snapshots (dual-database hot standby).',
+c3d:'Vehicle sensor data updating every 3s is split into its own service with <span class="kw-pill">WebSocket push</span> and polygon geofence alerts, falling back to MySQL snapshots via <span class="kw-pill">dual-DB hot standby</span>.',
 c4k:'04 / Security & engineering quality',c4t:'Two-phase import and automated CI checks',
-c4d:'A bulk importer first previews version differences, then writes atomically after confirmation. Security uses RS256 asymmetric JWT, 11 RBAC roles and multi-site isolation, backed by 53 backend and 26 frontend automated tests in CI.',
+c4d:'A bulk importer performs a <span class="kw-pill">read-only diff preview</span> before atomic writes. Secured by <span class="kw-pill">RS256 JWT</span>, 11 RBAC roles, multi-site isolation and 79 automated CI tests.',
 g1t:'Architecture: 7-container microservices and end-to-end topology',g1d:'Covers Nginx reverse proxy, Django core business, FastAPI bidirectional telemetry analytics, alert worker, media storage and CI/CD pipeline',
 g2t:'State machine: 12-stage cross-department order flow',g2d:'Includes allow-listed rejection boundaries and a three-way automated hand-off on closing',
 g3t:'High-availability data flow: IoT dual-database standby and multi-tenant isolation',g3d:'FastAPI JWT-filtered WebSocket push ⇄ automatic fallback to Django REST polling',
@@ -304,21 +483,21 @@ end
 subgraph Edge["[2] 邊界代理與安全閘道 (Docker Public Entry)"]
 Nginx["Nginx 反向代理 (:80 / :443)<br/>▪ 全站安全標頭 & /media CSP Sandbox<br/>▪ /admin 管理後台 IP 白名單限制"]
 end
-subgraph AppLayer["[3] 核心應用與微服務層 (Docker)"]
-Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
+subgraph AppLayer["[3] 核心應用與微服務層 (Docker Private Network)"]
+Django["Django 5.2 核心業務後端 (Gunicorn)<br/>▪ RBAC 11 角色與多廠區隔離<br/>▪ 12 關卡訂單狀態機 & 兩階段 Excel 匯入<br/>▪ 單據級聚合稽核日誌 (AuditLog)"]
 FastAPI["FastAPI 高頻遙測微服務 (Uvicorn)<br/>▪ 每 3 秒增量同步 & 電子圍籬越界判定<br/>▪ WebSocket RS256 JWT 握手驗證"]
 Worker["獨立非同步警報 Worker<br/>▪ 輪詢異常事件 & 訂閱到期 (30/5天) 通知"]
 end
-subgraph DataLayer["[4] 持久化/快取/媒體儲存層"]
-MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單/工單/資產<br/>▪ 每日遙測災備快照表")]
+subgraph DataLayer["[4] 持久化、快取與媒體儲存層"]
+MySQL[("MySQL 8.0 核心業務庫<br/>▪ 交易訂單、工單、車籍資產主檔<br/>▪ 每日遙測災備快照表")]
 PG[("PostgreSQL 16 時序歷史庫<br/>▪ 車載 GPS 歷史軌跡與感測紀錄")]
 Redis[("Redis 7 雙庫記憶體快取<br/>▪ DB 0：全車隊即時快照 / Pub-Sub 廣播<br/>▪ DB 1：多 Worker 登入鎖定 / 節流 / 寄信冷卻")]
 MediaVol[("Media Volume / CDN Ready<br/>▪ WebP 自動壓縮圖檔 (DM/實車/圖面/工單)")]
 end
-subgraph ExtServices["[5] 外部雲端服務與 DevOps"]
+subgraph ExtServices["[5] 外部雲端服務與 DevOps 管線"]
 GraphAPI["Microsoft Graph API<br/>(X.509 憑證 / 邀請信與警報派發)"]
 GSheets["Google Sheets API<br/>(成案訂單背景同步控制表)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(自動測試+預編譯映像更新)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 項測試守門 + 預編譯映像無痛更新)"]
 end
 Browser -->|"HTTPS REST API"| Nginx
 Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
@@ -362,7 +541,7 @@ end
 subgraph ExtServices["[5] External Cloud APIs & DevOps Pipeline"]
 GraphAPI["Microsoft Graph API<br/>(X.509 Cert / Invites & Alert Mail)"]
 GSheets["Google Sheets API<br/>(Async Order Control Sync)"]
-CICD["GitHub Actions CI/CD ➔ GHCR<br/>(Automated Tests + Prebuilt Images)"]
+CICD["GitHub Actions CI/CD ➔ GHCR<br/>(79 Automated Tests + Prebuilt Images)"]
 end
 Browser -->|"HTTPS REST API"| Nginx
 Browser -->|"WSS /ws/telemetry/ (RS256 JWT)"| Nginx
@@ -429,7 +608,7 @@ MySQL -.->|"Fallback: REST 30s Poll"| DjangoAPI["Django Fallback API<br/>(Filter
 WS -->|"Push Authorized Vehicles Only"| FE["User Frontend Dashboard<br/>▪ Guest: Demo vehicles only<br/>▪ Customer: Subscribed site vehicles<br/>▪ Staff: Full fleet + geofence alerts"]
 DjangoAPI -.->|"Graceful Fallback"| FE`}};
 
-/* ---------- Lightbox Modal Logic (True pixel-based scaling for Desktop & Mobile) ---------- */
+/* ---------- Lightbox Modal Logic ---------- */
 const modal = document.getElementById('lightbox-modal');
 const lbTitle = document.getElementById('lb-title');
 const lbBody = document.getElementById('lb-body');
@@ -444,8 +623,7 @@ function applyZoom() {
   lbZoomLabel.textContent = pct + '%';
   const svg = lbCanvas.querySelector('svg');
   if (svg) {
-    const targetW = Math.round(baseWidthPx * currentScale);
-    svg.style.width = targetW + 'px';
+    svg.style.width = Math.round(baseWidthPx * currentScale) + 'px';
   }
 }
 
@@ -472,7 +650,6 @@ function openLightbox(targetKey) {
 
   const naturalW = getNaturalSvgWidth(cloned, targetKey);
   const isMobile = window.innerWidth < 768;
-  // 手機版直接以完整可讀寬度展開（至少 1050px ~ 1350px），桌機版以原始寬度 1.15 倍展開
   baseWidthPx = isMobile ? Math.max(naturalW, targetKey === 'arch' ? 1350 : 900) : Math.max(naturalW * 1.15, targetKey === 'arch' ? 1350 : 950);
   defaultScale = 1.0;
   currentScale = defaultScale;
