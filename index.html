@@ -79,32 +79,50 @@ a:focus-visible, button:focus-visible {
   background: #ffffff;
 }
 
-/* ---------- Mermaid 視覺升級與鏡頭縮放舞台 ---------- */
+/* ---------- 互動式 SVG 鏡頭與自由縮放舞台 ---------- */
+#svg-stage {
+  touch-action: none;
+  cursor: grab;
+}
+#svg-stage.is-dragging {
+  cursor: grabbing;
+}
 .svg-pan-zoom-layer {
   position: absolute;
   top: 0;
   left: 0;
   transform-origin: 0 0;
   will-change: transform;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.svg-pan-zoom-layer.no-transition {
+  transition: none !important;
+}
+
+/* ---------- Mermaid 視覺升級（純 SVG 文字，解決手機縮放與語系切換掉字） ---------- */
 .mermaid svg {
   display: block;
+  overflow: visible;
   font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
 }
+.mermaid svg text,
+.mermaid svg tspan {
+  font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
+  text-rendering: geometricPrecision;
+}
 .mermaid svg .cluster rect {
-  fill: rgba(233, 226, 221, 0.56) !important;
-  stroke: rgba(109, 94, 84, 0.45) !important;
+  fill: rgba(233, 226, 221, 0.58) !important;
+  stroke: rgba(109, 94, 84, 0.48) !important;
   stroke-width: 1.4px !important;
   stroke-dasharray: 5 4 !important;
   rx: 14px !important;
   ry: 14px !important;
 }
-.mermaid svg .cluster-label .nodeLabel {
-  color: #332016 !important;
+.mermaid svg .cluster-label text,
+.mermaid svg .cluster-label tspan {
+  fill: #332016 !important;
   font-weight: 700 !important;
   font-size: 12px !important;
-  letter-spacing: 0.02em;
 }
 .mermaid svg g.node rect,
 .mermaid svg g.node polygon,
@@ -116,21 +134,25 @@ a:focus-visible, button:focus-visible {
 }
 .mermaid svg g.node {
   cursor: pointer;
-  transition: opacity 0.32s ease, filter 0.32s ease;
+  transition: opacity 0.3s ease;
 }
 .mermaid svg g.node:hover rect,
 .mermaid svg g.node:hover polygon,
 .mermaid svg g.node:hover path.basic {
   stroke: #f5c400 !important;
   stroke-width: 2.6px !important;
-  filter: drop-shadow(0 6px 14px rgba(245, 196, 0, 0.35));
 }
-.mermaid svg .edgeLabel {
-  background-color: rgba(244, 244, 241, 0.94) !important;
-  border-radius: 6px;
-  padding: 1px 4px;
+.mermaid svg .edgeLabel rect {
+  fill: #f4f4f1 !important;
+  opacity: 0.92 !important;
+  rx: 5px;
+  ry: 5px;
+}
+.mermaid svg .edgeLabel text,
+.mermaid svg .edgeLabel tspan {
+  fill: #3B291F !important;
   font-size: 11px !important;
-  color: #3B291F !important;
+  font-weight: 500;
 }
 
 /* 虛線流動動畫 */
@@ -154,7 +176,7 @@ a:focus-visible, button:focus-visible {
 .svg-pan-zoom-layer.has-focus svg g.node.active-node path {
   stroke: #f5c400 !important;
   stroke-width: 3px !important;
-  filter: drop-shadow(0 6px 16px rgba(245, 196, 0, 0.5));
+  filter: drop-shadow(0 5px 14px rgba(245, 196, 0, 0.45));
 }
 .svg-pan-zoom-layer.has-focus svg path.flowchart-link.dimmed,
 .svg-pan-zoom-layer.has-focus svg .edgeLabel.dimmed {
@@ -169,7 +191,7 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- 資料流小視窗 (Mini-HUD) ---------- */
 #flow-mini-hud {
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.32s ease;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.3s ease;
 }
 #flow-mini-hud.hud-hidden {
   opacity: 0;
@@ -197,7 +219,7 @@ a:focus-visible, button:focus-visible {
 .hud-arrow-track {
   position: relative;
   height: 2px;
-  min-width: 28px;
+  min-width: 26px;
   background: rgba(245, 196, 0, 0.38);
   border-radius: 999px;
 }
@@ -229,7 +251,7 @@ a:focus-visible, button:focus-visible {
 
 /* ---------- Bento 與作品卡片 ---------- */
 .bento-card {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--surface-sand);
@@ -327,15 +349,15 @@ a:focus-visible, button:focus-visible {
       <a href="#decisions" class="hover:text-ink-deep transition hidden sm:inline" data-i18n="nav2">關鍵決策清單</a>
       <a href="#projects" class="hover:text-ink-deep transition" data-i18n="nav3">作品集</a>
       <div class="flex rounded-lg border border-taupe/40 bg-white/80 overflow-hidden text-xs" role="group" aria-label="Language">
-        <button class="lang-btn px-2.5 py-1 transition" data-lang="zh-Hant" aria-pressed="true">中</button>
-        <button class="lang-btn px-2.5 py-1 border-l border-taupe/30 transition" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn px-2.5 py-1 transition" data-lang="zh-Hant" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn px-2.5 py-1 border-l border-taupe/30 transition" data-lang="en" aria-pressed="false">EN</button>
       </div>
     </nav>
   </div>
 </header>
 
-<!-- Hero 主視覺（手機版更緊湊） -->
-<section class="relative overflow-hidden bg-espresso text-cream py-10 sm:py-18 lg:py-20">
+<!-- Hero 主視覺 -->
+<section class="relative overflow-hidden bg-espresso text-cream py-10 sm:py-16 lg:py-20">
   <div class="pointer-events-none absolute -top-24 -right-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-gold/15 blur-3xl"></div>
   <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-taupe/25 blur-3xl"></div>
 
@@ -344,7 +366,6 @@ a:focus-visible, button:focus-visible {
       <span>Technical PM</span><span>•</span><span>System Analyst</span><span>•</span><span>Full-Stack Engineer</span>
     </div>
     <h1 data-aos="fade-up" data-aos-delay="60" class="text-2xl sm:text-5xl font-bold tracking-tight leading-tight mb-3 text-cream">莊竣崴 Willy Chuang</h1>
-    <!-- 桌面完整簡介 / 手機精簡一句話 -->
     <p data-aos="fade-up" data-aos-delay="120" class="hidden sm:block text-linen/90 text-base sm:text-lg max-w-3xl leading-relaxed mb-7" data-i18n="hero">
       具備全端系統架構實作（React / Django / FastAPI / Docker）與大型政策標案、多方分包商管理經驗。擅長將跨部門模糊的商業需求，收斂為可實際執行、可追溯、符合使用者體驗的軟體產品與資料流。
     </p>
@@ -369,26 +390,24 @@ a:focus-visible, button:focus-visible {
     </p>
   </div>
 
-  <!-- 【三大核心架構 — 單一頁籤互動導覽器】直接置於核心焦點 -->
+  <!-- 【三大核心架構 — 單一頁籤互動導覽器】 -->
   <div id="interactive-suite" data-aos="fade-up" class="bg-white p-3.5 sm:p-6 rounded-2xl border border-sand shadow-sm mb-10 sm:mb-12 scroll-mt-20">
     <!-- 頂部：頁籤列 ＋ 控制鈕 -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-sand">
-      <!-- 三大架構頁籤 -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-sand">
       <div class="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2" role="tablist" aria-label="Architecture Diagrams">
-        <button type="button" role="tab" class="arch-tab px-2.5 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="arch" aria-selected="true" data-i18n="tab1">01 微服務架構</button>
-        <button type="button" role="tab" class="arch-tab px-2.5 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="state" aria-selected="false" data-i18n="tab2">02 業務狀態機</button>
-        <button type="button" role="tab" class="arch-tab px-2.5 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="flow" aria-selected="false" data-i18n="tab3">03 IoT 資料流</button>
+        <button type="button" role="tab" class="arch-tab px-2 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="arch" aria-selected="true" data-i18n="tab1">01 微服務架構</button>
+        <button type="button" role="tab" class="arch-tab px-2 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="state" aria-selected="false" data-i18n="tab2">02 業務狀態機</button>
+        <button type="button" role="tab" class="arch-tab px-2 sm:px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition text-center" data-tab="flow" aria-selected="false" data-i18n="tab3">03 IoT 資料流</button>
       </div>
 
-      <!-- 工具列 -->
       <div class="flex items-center justify-between lg:justify-end gap-2">
-        <span id="active-mod-subtitle" class="text-[11px] sm:text-xs text-taupe truncate max-w-[210px] sm:max-w-none lg:hidden"></span>
+        <span id="active-mod-subtitle" class="text-[11px] sm:text-xs text-taupe truncate max-w-[190px] sm:max-w-none lg:hidden"></span>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button type="button" id="btn-autoplay" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-linen hover:bg-sand text-ink-deep text-xs font-semibold transition border border-sand">
             <span id="ap-icon">▶</span><span id="ap-text" data-i18n="autoPlay">自動演示</span>
           </button>
           <button type="button" id="btn-open-lightbox" class="zoom-hint inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold/25 hover:bg-gold/40 text-ink-deep border border-gold/60 text-xs font-bold transition">
-            <span>🔍</span><span class="hidden sm:inline" data-i18n="zoomBtn">全螢幕放大</span><span class="sm:hidden" data-i18n="zoomShort">放大</span>
+            <span>🔍</span><span class="hidden sm:inline" data-i18n="zoomBtn">全螢幕放大</span><span class="sm:hidden" data-i18n="zoomShort">全螢幕</span>
           </button>
         </div>
       </div>
@@ -402,21 +421,31 @@ a:focus-visible, button:focus-visible {
 
     <!-- 核心左右雙欄：桌面固定以全架構為基準高度 lg:h-[620px] -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:h-[620px]">
-      <!-- 左欄：自動聚焦 Mermaid 舞台 + 底部資料流小視窗 (Mini-HUD) -->
+      <!-- 左欄：自動聚焦＋可自由縮放拖曳的 Mermaid 舞台 + 底部資料流小視窗 -->
       <div class="lg:col-span-7 relative bg-cream rounded-xl border border-sand flex flex-col overflow-hidden">
-        <!-- 上方 SVG 鏡頭舞台 -->
-        <div id="svg-stage" class="relative w-full h-[300px] sm:h-[380px] lg:h-full overflow-hidden select-none">
-          <!-- 左上角焦點狀態膠囊 / 右上角重置視角 -->
-          <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between pointer-events-none">
-            <span id="zoom-status-pill" class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur border border-sand text-[11px] font-bold text-ink-deep shadow-sm">
+        <!-- SVG 自由縮放與拖曳舞台 -->
+        <div id="svg-stage" class="relative w-full h-[320px] sm:h-[400px] lg:h-full overflow-hidden select-none">
+          <!-- 頂部浮動工具列：左為狀態膠囊，右為自由縮放控制組 -->
+          <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
+            <span id="zoom-status-pill" class="px-2.5 py-1 rounded-full bg-white/92 backdrop-blur border border-sand text-[10px] sm:text-[11px] font-bold text-ink-deep shadow-sm truncate max-w-[46%]">
               OVERVIEW
             </span>
-            <button type="button" id="btn-reset-view" class="pointer-events-auto hidden px-2.5 py-1 rounded-full bg-espresso/90 hover:bg-espresso text-gold text-[11px] font-bold shadow-sm transition">
-              ↻ <span data-i18n="resetView">回到全貌</span>
-            </button>
+
+            <!-- 直接在圖內自由縮放按鈕組 -->
+            <div class="pointer-events-auto inline-flex items-center gap-1 bg-white/92 backdrop-blur border border-sand rounded-full p-0.5 shadow-sm">
+              <button type="button" id="stage-zoom-out" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-linen active:bg-sand text-ink-deep text-xs font-bold flex items-center justify-center transition" aria-label="Zoom out">－</button>
+              <span id="stage-zoom-label" class="text-[10px] sm:text-[11px] font-mono font-bold text-ink-deep min-w-[38px] text-center select-none">100%</span>
+              <button type="button" id="stage-zoom-in" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-linen active:bg-sand text-ink-deep text-xs font-bold flex items-center justify-center transition" aria-label="Zoom in">＋</button>
+              <button type="button" id="stage-fit-btn" class="px-2 h-6 sm:h-7 rounded-full bg-espresso hover:bg-taupe text-gold text-[10px] sm:text-[11px] font-bold transition" data-i18n="fitBtn">重置</button>
+            </div>
           </div>
 
-          <!-- 三個圖表的獨立 Pan-Zoom 圖層（切換頁籤時延遲渲染） -->
+          <!-- 互動操作微提示（僅全貌顯示） -->
+          <div id="stage-drag-hint" class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-10 px-2.5 py-0.5 rounded-full bg-white/85 border border-sand/80 text-[10px] text-taupe whitespace-nowrap">
+            <span data-i18n="dragHint">可拖曳平移・雙指或右上按鈕縮放・點擊節點聚焦</span>
+          </div>
+
+          <!-- 三個圖表的獨立 Pan-Zoom 圖層 -->
           <div id="pane-arch" class="tab-pane absolute inset-0">
             <div class="svg-pan-zoom-layer" data-layer="arch"><pre class="mermaid" data-d="arch"></pre></div>
           </div>
@@ -447,10 +476,9 @@ a:focus-visible, button:focus-visible {
         </div>
       </div>
 
-      <!-- 右欄：步驟解說與切換（手機版預設精簡，點按鈕展開詳細說明） -->
+      <!-- 右欄：步驟解說與切換（手機版預設精簡） -->
       <div class="lg:col-span-5 flex flex-col justify-between bg-espresso text-cream rounded-xl p-4 sm:p-6 shadow-md border border-taupe/30 lg:h-full overflow-y-auto no-scrollbar">
         <div>
-          <!-- 步驟進度點 -->
           <div class="flex items-center justify-between gap-2 mb-3.5 sm:mb-5 pb-2.5 sm:pb-3 border-b border-taupe/35">
             <div id="step-dots" class="flex items-center gap-1.5"></div>
             <span id="step-counter" class="text-xs font-mono text-gold font-bold">OVERVIEW</span>
@@ -460,16 +488,16 @@ a:focus-visible, button:focus-visible {
             <div id="step-badge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-bold bg-gold/20 text-gold border border-gold/35 mb-2"></div>
             <h4 id="step-title" class="text-base sm:text-xl font-bold text-cream leading-snug mb-2 sm:mb-3"></h4>
 
-            <!-- 手機版簡要一句話說明 -->
+            <!-- 手機版簡要說明 -->
             <p id="step-short" class="lg:hidden text-xs sm:text-sm text-linen/90 leading-relaxed mb-3"></p>
 
             <!-- 手機版展開詳細說明切換鈕 -->
             <button type="button" id="btn-mobile-detail" class="lg:hidden w-full mb-3 py-1.5 px-3 rounded-lg bg-black/25 border border-taupe/40 text-xs font-semibold text-gold flex items-center justify-between transition">
-              <span id="mobile-detail-label" data-i18n="expandDetail">展開詳細路徑與資安設計</span>
+              <span id="mobile-detail-label">展開詳細路徑與資安設計</span>
               <span id="mobile-detail-arrow">▾</span>
             </button>
 
-            <!-- 詳細解說區（桌面恆顯，手機依按鈕展開） -->
+            <!-- 詳細解說區 -->
             <div id="step-detail-box" class="hidden lg:block">
               <p id="step-desc" class="text-xs sm:text-sm text-linen/90 leading-relaxed mb-4"></p>
               <div class="space-y-3 bg-black/25 rounded-xl p-3.5 sm:p-4 border border-taupe/40 text-xs">
@@ -502,9 +530,9 @@ a:focus-visible, button:focus-visible {
     </div>
   </div>
 
-  <!-- 核心能力 Bento Grid（手機版自動精簡為簡要重點卡） -->
+  <!-- 核心能力 Bento Grid（手機版自動精簡） -->
   <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 mb-10 sm:mb-12">
-    <div data-aos="fade-up" data-aos-delay="40" class="md:col-span-7 bento-card p-4 sm:p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+    <div data-aos="fade-up" data-aos-delay="40" class="md:col-span-7 bento-card p-4 sm:p-6 rounded-2xl shadow-sm flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="text-taupe font-bold text-xs" data-i18n="c1k">01 / 跨部門流程收斂</span>
@@ -581,11 +609,9 @@ a:focus-visible, button:focus-visible {
 
   <!-- 關鍵決策清單 -->
   <div id="decisions" data-aos="fade-up" class="bg-white rounded-2xl border border-sand shadow-sm overflow-hidden scroll-mt-20">
-    <div class="p-4 sm:p-6 border-b border-sand bg-linen/50 flex items-center justify-between gap-2">
-      <div>
-        <h3 class="font-bold text-base sm:text-lg text-ink-deep" data-i18n="dt">關鍵業務與技術決策清單</h3>
-        <p class="text-xs text-taupe mt-0.5" data-i18n="dd">核心架構取捨與風險控管（手機可左右滑動檢視）</p>
-      </div>
+    <div class="p-4 sm:p-6 border-b border-sand bg-linen/50">
+      <h3 class="font-bold text-base sm:text-lg text-ink-deep" data-i18n="dt">關鍵業務與技術決策清單</h3>
+      <p class="text-xs text-taupe mt-0.5" data-i18n="dd">核心架構取捨與風險控管（手機可左右滑動檢視）</p>
     </div>
     <div class="overflow-x-auto no-scrollbar">
       <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
@@ -710,10 +736,17 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.Va
   VanillaTilt.init(document.querySelectorAll('.tilt-card'), { max: 4, speed: 400, glare: true, 'max-glare': 0.12 });
 }
 
+/* 使用 htmlLabels: false (純原生 SVG text/tspan)，徹底根除 iOS Safari 與手機縮放/切換語系時的 foreignObject 掉字問題 */
 mermaid.initialize({
   startOnLoad: false,
   theme: 'base',
-  flowchart: { curve: 'basis', nodeSpacing: 34, rankSpacing: 46, padding: 16, htmlLabels: true },
+  flowchart: {
+    htmlLabels: false,
+    curve: 'basis',
+    nodeSpacing: 36,
+    rankSpacing: 48,
+    padding: 18
+  },
   themeVariables: {
     fontSize: '13.5px',
     primaryColor: '#ffffff',
@@ -743,8 +776,8 @@ const MODULES = {
       en: 'Interactive Architecture: Multi-Container Microservices & Dataflow'
     },
     subtitle: {
-      zh: '點擊右側步驟或圖中節點，左側自動聚焦放大並顯示即時資料流',
-      en: 'Click steps or nodes to auto-zoom and inspect live dataflow'
+      zh: '點擊右側步驟自動放大，並可於圖內自由縮放與拖曳檢視',
+      en: 'Click steps to auto-zoom, then freely pinch, zoom, or drag the diagram'
     },
     diagram: {
       zh: `flowchart TB
@@ -844,16 +877,16 @@ ${MERMAID_CLASSES}`
         zh: {
           badge: '系統全貌 Overview',
           title: '職責分離的私有網路微服務拓樸',
-          short: '以 Docker Compose 隔離核心 ERP 交易與高頻 IoT 串流，點擊「下一動」自動放大追蹤各階段。',
-          desc: '系統透過 Docker Compose 編排於隔離私有網路，將「高一致性 ERP 交易」與「高頻車載 IoT 串流」徹底解耦。點擊「下一動」左側圖表將自動聚焦放大對應元件。',
+          short: '以 Docker Compose 隔離核心 ERP 交易與高頻 IoT 串流，點「下一動」自動放大各階段。',
+          desc: '系統透過 Docker Compose 編排於隔離私有網路，將「高一致性 ERP 交易」與「高頻車載 IoT 串流」徹底解耦。點擊「下一動」左側圖表將自動聚焦放大，亦可自由拖曳與縮放。',
           path: 'Client ➔ Nginx Gateway ➔ [Django / FastAPI / Worker] ➔ [MySQL / PostgreSQL / Redis]',
           guard: '資料庫與快取皆不對外暴露，僅 Nginx 作為唯一入口，兼顧高併發吞吐與 OT/IT 資安邊界。'
         },
         en: {
           badge: 'System Overview',
           title: 'Private-Network Microservices Topology',
-          short: 'Decouples OLTP ERP from high-frequency IoT inside Docker; click Next to auto-zoom each flow.',
-          desc: 'Orchestrated via Docker Compose inside an isolated bridge network, decoupling OLTP ERP transactions from high-frequency IoT streams. Click "Next" to auto-zoom each stage.',
+          short: 'Decouples OLTP ERP from high-frequency IoT inside Docker; click Next to auto-zoom.',
+          desc: 'Orchestrated via Docker Compose inside an isolated bridge network, decoupling OLTP ERP transactions from high-frequency IoT streams. Click "Next" to auto-zoom, and pan/zoom freely anytime.',
           path: 'Client ➔ Nginx Gateway ➔ [Django / FastAPI / Worker] ➔ [MySQL / PostgreSQL / Redis]',
           guard: 'Databases and Redis stay strictly private; Nginx is the sole entry point enforcing OT/IT boundaries.'
         }
@@ -1236,8 +1269,8 @@ ${MERMAID_CLASSES}`
         en: {
           badge: 'Stage 3 / Production & Reject Allow-List',
           title: 'Strict Reverse-Transition Boundaries',
-          desc: 'QC failures can only return to Production for rework; only Production Control can return an order to Sales for spec revision via the allow-list.',
           short: 'QC NG returns to Production only; Production Control returns to Sales via allow-list.',
+          desc: 'QC failures can only return to Production for rework; only Production Control can return an order to Sales for spec revision via the allow-list.',
           path: 'Production ➔ QC | [Allowed Reject] QC ➔ Production / Production ➔ Sales',
           guard: 'Transition allow-lists are enforced server-side and locked by automated backend tests.'
         },
@@ -1557,8 +1590,9 @@ const EN = {
   cs_t: 'Enterprise B2B Smart-Fleet & Manufacturing Order Platform',
   nda: '<strong>NDA Compliance</strong>: Fully anonymized—showcasing only my own architecture design, cross-department process consolidation and engineering governance.',
   tab1: '01 Microservices', tab2: '02 State Machine', tab3: '03 IoT Dataflow',
-  autoPlay: 'Auto-Play', autoPause: 'Pause', zoomBtn: 'Fullscreen', zoomShort: 'Zoom',
-  resetView: 'Reset View', expandDetail: 'Show technical path & security details', collapseDetail: 'Hide technical details',
+  autoPlay: 'Auto-Play', autoPause: 'Pause', zoomBtn: 'Fullscreen', zoomShort: 'Full',
+  fitBtn: 'Reset', dragHint: 'Drag to pan・Pinch or use +/- to zoom・Tap nodes to focus',
+  expandDetail: 'Show technical path & security details', collapseDetail: 'Hide technical details',
   lblPath: '📡 Key Data Path & Protocol', lblGuard: '🛡️ Design Rationale & Security Control',
   prevBtn: 'Prev', nextBtn: 'Next', allBtn: 'Overview',
   c1k: '01 / Process consolidation', c1t: 'Cross-department order state machine & rules',
@@ -1589,18 +1623,25 @@ const EN = {
   ft: 'Built for Technical PM, System Analyst & Full-Stack Engineering Opportunities.'
 };
 
-/* ---------- 核心狀態與互動控制器 ---------- */
+/* ---------- 核心狀態與互動鏡頭 ---------- */
 let currentLangKey = 'zh';
 let activeTab = 'arch';
 const tabSteps = { arch: 0, state: 0, flow: 0 };
 const renderedLang = { arch: null, state: null, flow: null };
+const camState = {
+  arch: { x: 0, y: 0, scale: 1, baseScale: 1 },
+  state: { x: 0, y: 0, scale: 1, baseScale: 1 },
+  flow: { x: 0, y: 0, scale: 1, baseScale: 1 }
+};
 let autoPlayTimer = null;
 let isHudCollapsed = false;
 let isMobileDetailOpen = false;
+let suppressNodeClick = false;
 
 const svgStage = document.getElementById('svg-stage');
 const zoomStatusPill = document.getElementById('zoom-status-pill');
-const btnResetView = document.getElementById('btn-reset-view');
+const stageZoomLabel = document.getElementById('stage-zoom-label');
+const stageDragHint = document.getElementById('stage-drag-hint');
 const flowMiniHud = document.getElementById('flow-mini-hud');
 const hudTitle = document.getElementById('hud-title');
 const hudBody = document.getElementById('hud-body');
@@ -1621,8 +1662,7 @@ const mobileDetailBtn = document.getElementById('btn-mobile-detail');
 const mobileDetailLabel = document.getElementById('mobile-detail-label');
 const mobileDetailArrow = document.getElementById('mobile-detail-arrow');
 
-/* ---------- 鏡頭自動縮放演算法（保證底部小視窗絕不遮擋焦點節點） ---------- */
-function getActiveLayer(tabId) {
+function getActiveLayer(tabId = activeTab) {
   return document.querySelector(`.svg-pan-zoom-layer[data-layer="${tabId}"]`);
 }
 
@@ -1637,7 +1677,73 @@ function normalizeSvgSize(svg) {
   }
 }
 
-function updateCamera(tabId = activeTab) {
+/* 純 SVG DOM 矩陣累積，完全不依賴受 CSS transform/Safari 影響的 getScreenCTM */
+function getNodeBBoxInSvg(svg, node) {
+  const bbox = node.getBBox();
+  let matrix = svg.createSVGMatrix();
+  const chain = [];
+  let cur = node;
+  while (cur && cur !== svg) {
+    chain.push(cur);
+    cur = cur.parentNode;
+  }
+  for (let i = chain.length - 1; i >= 0; i--) {
+    const el = chain[i];
+    if (el.transform && el.transform.baseVal && el.transform.baseVal.numberOfItems > 0) {
+      const consolidated = el.transform.baseVal.consolidate();
+      if (consolidated) matrix = matrix.multiply(consolidated.matrix);
+    }
+  }
+  const corners = [
+    [bbox.x, bbox.y],
+    [bbox.x + bbox.width, bbox.y],
+    [bbox.x, bbox.y + bbox.height],
+    [bbox.x + bbox.width, bbox.y + bbox.height]
+  ];
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  corners.forEach(([cx, cy]) => {
+    const pt = svg.createSVGPoint();
+    pt.x = cx; pt.y = cy;
+    const t = pt.matrixTransform(matrix);
+    if (t.x < minX) minX = t.x;
+    if (t.y < minY) minY = t.y;
+    if (t.x > maxX) maxX = t.x;
+    if (t.y > maxY) maxY = t.y;
+  });
+  return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+}
+
+function getSafeViewportMetrics(tabId = activeTab) {
+  const vpW = svgStage.clientWidth;
+  const vpH = svgStage.clientHeight;
+  const isDesktop = window.innerWidth >= 1024;
+  const stepIdx = tabSteps[tabId];
+  const stepObj = MODULES[tabId].steps[stepIdx];
+  const hudVisible = stepIdx > 0 && Boolean(stepObj.hud);
+  let bottomSafeZone = stepIdx === 0 ? 28 : 8;
+  if (isDesktop && hudVisible) {
+    const hudH = flowMiniHud.offsetHeight || (isHudCollapsed ? 38 : 148);
+    bottomSafeZone = hudH + 18;
+  }
+  const topSafeZone = 42;
+  const usableH = Math.max(140, vpH - topSafeZone - bottomSafeZone);
+  return { vpW, vpH, topSafeZone, bottomSafeZone, usableH, isDesktop };
+}
+
+function applyCameraTransform(tabId = activeTab, animate = true) {
+  const layer = getActiveLayer(tabId);
+  if (!layer) return;
+  const st = camState[tabId];
+  layer.classList.toggle('no-transition', !animate);
+  layer.style.transform = `translate3d(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px, 0) scale(${st.scale.toFixed(3)})`;
+  if (tabId === activeTab) {
+    const pct = Math.round((st.scale / (st.baseScale || 1)) * 100);
+    stageZoomLabel.textContent = `${pct}%`;
+  }
+}
+
+/* 根據目前步驟自動計算最佳放大與置中座標（保留底部小視窗安全區） */
+function focusCameraOnStep(tabId = activeTab, animate = true) {
   const layer = getActiveLayer(tabId);
   const svg = layer?.querySelector('svg');
   if (!svg) return;
@@ -1645,82 +1751,161 @@ function updateCamera(tabId = activeTab) {
   const vb = svg.viewBox?.baseVal;
   if (!vb || vb.width === 0 || vb.height === 0) return;
 
-  const vpW = svgStage.clientWidth;
-  const vpH = svgStage.clientHeight;
-  if (vpW === 0 || vpH === 0) return;
+  const { vpW, topSafeZone, usableH, isDesktop } = getSafeViewportMetrics(tabId);
+  if (vpW === 0) return;
+
+  // 計算「全貌」基準倍率
+  const overviewScale = Math.min((vpW - 24) / vb.width, (usableH - 16) / vb.height, 1.05);
+  camState[tabId].baseScale = overviewScale;
 
   const stepIdx = tabSteps[tabId];
-  const stepObj = MODULES[tabId].steps[stepIdx];
-  const activeIds = stepObj.nodes || [];
-
-  // 桌面版若底部 Mini-HUD 展開，自動扣除底部安全區高度，確保放大區域永遠在 HUD 上方
-  const isDesktop = window.innerWidth >= 1024;
-  const hudVisible = stepIdx > 0 && Boolean(stepObj.hud);
-  let bottomSafeZone = 0;
-  if (isDesktop && hudVisible) {
-    const hudRectH = flowMiniHud.offsetHeight || (isHudCollapsed ? 40 : 148);
-    bottomSafeZone = hudRectH + 18;
-  }
-  const topSafeZone = 38; // 保留左上角狀態膠囊空間
-  const usableH = Math.max(150, vpH - topSafeZone - bottomSafeZone);
+  const activeIds = MODULES[tabId].steps[stepIdx].nodes || [];
 
   let targetX = 0, targetY = 0, targetW = vb.width, targetH = vb.height;
-  let pad = 14;
-  let maxScale = 1.05;
+  let pad = 12;
+  let maxScale = overviewScale;
 
   if (activeIds.length > 0) {
     const matchedNodes = [...svg.querySelectorAll('g.node')].filter(node =>
       activeIds.some(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`))
     );
-
     if (matchedNodes.length > 0) {
-      const svgCTM = svg.getScreenCTM();
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-
       matchedNodes.forEach(node => {
-        const bbox = node.getBBox();
-        const nodeCTM = node.getScreenCTM();
-        if (!svgCTM || !nodeCTM) return;
-        const relM = svgCTM.inverse().multiply(nodeCTM);
-        const corners = [
-          [bbox.x, bbox.y],
-          [bbox.x + bbox.width, bbox.y],
-          [bbox.x, bbox.y + bbox.height],
-          [bbox.x + bbox.width, bbox.y + bbox.height]
-        ];
-        corners.forEach(([cx, cy]) => {
-          const pt = svg.createSVGPoint();
-          pt.x = cx; pt.y = cy;
-          const t = pt.matrixTransform(relM);
-          minX = Math.min(minX, t.x);
-          minY = Math.min(minY, t.y);
-          maxX = Math.max(maxX, t.x);
-          maxY = Math.max(maxY, t.y);
-        });
+        const b = getNodeBBoxInSvg(svg, node);
+        if (b.width > 0 && b.height > 0) {
+          minX = Math.min(minX, b.x);
+          minY = Math.min(minY, b.y);
+          maxX = Math.max(maxX, b.x + b.width);
+          maxY = Math.max(maxY, b.y + b.height);
+        }
       });
-
       if (Number.isFinite(minX) && maxX > minX && maxY > minY) {
         targetX = minX - vb.x;
         targetY = minY - vb.y;
         targetW = maxX - minX;
         targetH = maxY - minY;
-        pad = isDesktop ? 28 : 18;
-        maxScale = isDesktop ? 1.55 : 1.35;
+        pad = isDesktop ? 26 : 16;
+        maxScale = isDesktop ? Math.max(overviewScale * 2.1, 1.5) : Math.max(overviewScale * 2.2, 1.25);
       }
     }
   }
 
-  const scaleX = (vpW - pad * 2) / targetW;
-  const scaleY = (usableH - pad * 2) / targetH;
-  const scale = Math.min(scaleX, scaleY, maxScale);
-
+  const scale = Math.min((vpW - pad * 2) / targetW, (usableH - pad * 2) / targetH, maxScale);
   const centerX = targetX + targetW / 2;
   const centerY = targetY + targetH / 2;
-  const tx = (vpW / 2) - centerX * scale;
-  const ty = topSafeZone + (usableH / 2) - centerY * scale;
 
-  layer.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+  camState[tabId].scale = scale;
+  camState[tabId].x = (vpW / 2) - centerX * scale;
+  camState[tabId].y = topSafeZone + (usableH / 2) - centerY * scale;
+
+  applyCameraTransform(tabId, animate);
 }
+
+/* 使用者手動自由縮放（以目前可視安全區中心或指定游標點為支點） */
+function zoomStageBy(factor, pivotX = null, pivotY = null, animate = true) {
+  const st = camState[activeTab];
+  const minS = Math.max(0.25, st.baseScale * 0.65);
+  const maxS = Math.max(2.8, st.baseScale * 4.2);
+  const nextScale = Math.min(maxS, Math.max(minS, st.scale * factor));
+  const actualFactor = nextScale / st.scale;
+  if (Math.abs(actualFactor - 1) < 0.001) return;
+
+  const { vpW, topSafeZone, usableH } = getSafeViewportMetrics(activeTab);
+  const cx = pivotX !== null ? pivotX : vpW / 2;
+  const cy = pivotY !== null ? pivotY : topSafeZone + usableH / 2;
+
+  st.x = cx - (cx - st.x) * actualFactor;
+  st.y = cy - (cy - st.y) * actualFactor;
+  st.scale = nextScale;
+  applyCameraTransform(activeTab, animate);
+}
+
+/* ---------- 舞台內自由拖曳平移 + 雙指捏合縮放 + 滾輪縮放 ---------- */
+const activePointers = new Map();
+let lastPinchDist = 0;
+let lastPanMid = null;
+let pointerDownOrigin = null;
+
+svgStage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('button')) return;
+  svgStage.setPointerCapture(e.pointerId);
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activePointers.size === 1) {
+    pointerDownOrigin = { x: e.clientX, y: e.clientY };
+    lastPanMid = { x: e.clientX, y: e.clientY };
+    suppressNodeClick = false;
+  } else if (activePointers.size === 2) {
+    suppressNodeClick = true;
+    const pts = [...activePointers.values()];
+    lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    lastPanMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+  }
+  svgStage.classList.add('is-dragging');
+});
+
+svgStage.addEventListener('pointermove', (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  const st = camState[activeTab];
+
+  if (activePointers.size === 1 && lastPanMid) {
+    const dx = e.clientX - lastPanMid.x;
+    const dy = e.clientY - lastPanMid.y;
+    if (pointerDownOrigin && Math.hypot(e.clientX - pointerDownOrigin.x, e.clientY - pointerDownOrigin.y) > 6) {
+      suppressNodeClick = true;
+    }
+    st.x += dx;
+    st.y += dy;
+    lastPanMid = { x: e.clientX, y: e.clientY };
+    applyCameraTransform(activeTab, false);
+  } else if (activePointers.size === 2) {
+    const pts = [...activePointers.values()];
+    const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    const rect = svgStage.getBoundingClientRect();
+
+    if (lastPanMid) {
+      st.x += mid.x - lastPanMid.x;
+      st.y += mid.y - lastPanMid.y;
+    }
+    if (lastPinchDist > 10 && dist > 10) {
+      zoomStageBy(dist / lastPinchDist, mid.x - rect.left, mid.y - rect.top, false);
+    } else {
+      applyCameraTransform(activeTab, false);
+    }
+    lastPinchDist = dist;
+    lastPanMid = mid;
+  }
+});
+
+function releasePointer(e) {
+  activePointers.delete(e.pointerId);
+  if (activePointers.size === 1) {
+    const [pt] = activePointers.values();
+    lastPanMid = { x: pt.x, y: pt.y };
+    lastPinchDist = 0;
+  } else if (activePointers.size === 0) {
+    lastPanMid = null;
+    lastPinchDist = 0;
+    svgStage.classList.remove('is-dragging');
+  }
+}
+svgStage.addEventListener('pointerup', releasePointer);
+svgStage.addEventListener('pointercancel', releasePointer);
+
+// 桌面按住 Ctrl/Cmd + 滾輪縮放（一般滾輪保留頁面順暢捲動）
+svgStage.addEventListener('wheel', (e) => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  const rect = svgStage.getBoundingClientRect();
+  const factor = e.deltaY < 0 ? 1.15 : 0.87;
+  zoomStageBy(factor, e.clientX - rect.left, e.clientY - rect.top, false);
+}, { passive: false });
+
+document.getElementById('stage-zoom-in').addEventListener('click', () => zoomStageBy(1.25));
+document.getElementById('stage-zoom-out').addEventListener('click', () => zoomStageBy(0.8));
+document.getElementById('stage-fit-btn').addEventListener('click', () => focusCameraOnStep(activeTab, true));
 
 /* ---------- 節點高亮與 Mini-HUD 渲染 ---------- */
 function applyHighlight(tabId = activeTab) {
@@ -1761,6 +1946,8 @@ function applyHighlight(tabId = activeTab) {
 function renderMiniHud() {
   const stepIdx = tabSteps[activeTab];
   const stepObj = MODULES[activeTab].steps[stepIdx];
+  stageDragHint.classList.toggle('hidden', stepIdx > 0);
+
   if (stepIdx === 0 || !stepObj.hud) {
     flowMiniHud.classList.add('hud-hidden');
     return;
@@ -1779,7 +1966,7 @@ function renderMiniHud() {
       ? 'bg-gold/20 border-gold text-cream shadow-sm shadow-gold/20'
       : 'bg-taupe/25 border-taupe/60 text-linen';
     const nodeHtml = `
-      <div class="flex-1 min-w-[92px] px-2 py-1.5 rounded-lg border ${cardCls} text-center">
+      <div class="flex-1 min-w-[90px] px-2 py-1.5 rounded-lg border ${cardCls} text-center">
         <div class="text-xs sm:text-sm leading-none mb-0.5">${n.icon}</div>
         <div class="text-[11px] sm:text-xs font-bold leading-tight">${n.name}</div>
         <div class="text-[9px] sm:text-[10px] text-linen/75 mt-0.5 leading-tight truncate">${n.sub}</div>
@@ -1810,16 +1997,21 @@ function buildDots() {
   });
 }
 
-function setStep(idx) {
+function updateMobileDetailLabel() {
+  mobileDetailLabel.textContent = currentLangKey === 'en'
+    ? (isMobileDetailOpen ? EN.collapseDetail : EN.expandDetail)
+    : (isMobileDetailOpen ? '收合詳細說明' : '展開詳細路徑與資安設計');
+  mobileDetailArrow.textContent = isMobileDetailOpen ? '▴' : '▾';
+}
+
+function setStep(idx, animateCam = true) {
   const steps = MODULES[activeTab].steps;
   const nextIdx = (idx + steps.length) % steps.length;
   tabSteps[activeTab] = nextIdx;
   const data = steps[nextIdx][currentLangKey];
 
-  const counterLabel = nextIdx === 0 ? 'OVERVIEW' : `STEP 0${nextIdx} / 0${steps.length - 1}`;
-  stepCounter.textContent = counterLabel;
-  zoomStatusPill.textContent = nextIdx === 0 ? 'OVERVIEW' : `ZOOM • ${data.badge}`;
-  btnResetView.classList.toggle('hidden', nextIdx === 0);
+  stepCounter.textContent = nextIdx === 0 ? 'OVERVIEW' : `STEP 0${nextIdx} / 0${steps.length - 1}`;
+  zoomStatusPill.textContent = nextIdx === 0 ? 'OVERVIEW' : data.badge;
 
   stepBadge.textContent = data.badge;
   stepTitle.textContent = data.title;
@@ -1835,7 +2027,7 @@ function setStep(idx) {
   buildDots();
   applyHighlight(activeTab);
   renderMiniHud();
-  requestAnimationFrame(() => updateCamera(activeTab));
+  requestAnimationFrame(() => focusCameraOnStep(activeTab, animateCam));
 }
 
 function bindSvgClicks(tabId) {
@@ -1844,37 +2036,41 @@ function bindSvgClicks(tabId) {
   if (!svg) return;
   svg.querySelectorAll('g.node').forEach(node => {
     node.addEventListener('click', (e) => {
+      if (suppressNodeClick) return;
       e.stopPropagation();
       stopAutoPlay();
       const foundIdx = MODULES[tabId].steps.findIndex((s, i) =>
         i > 0 && s.nodes.some(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`))
       );
-      if (foundIdx !== -1) setStep(foundIdx);
+      if (foundIdx !== -1) setStep(foundIdx, true);
     });
   });
 }
 
-/* ---------- 延遲渲染目前頁籤（確保 Mermaid 尺寸 100% 正確） ---------- */
-let renderBusy = false;
-async function ensureTabRendered(tabId) {
-  if (renderedLang[tabId] === currentLangKey) return;
-  if (renderBusy) return;
-  renderBusy = true;
-
-  const pre = document.querySelector(`pre.mermaid[data-d="${tabId}"]`);
-  if (pre) {
+/* ---------- 序列防重入 Mermaid 渲染（快速切換語系或頁籤絕不掉字） ---------- */
+let renderQueue = Promise.resolve();
+function ensureTabRendered(tabId, targetLang = currentLangKey) {
+  renderQueue = renderQueue.then(async () => {
+    if (renderedLang[tabId] === targetLang) return;
+    const pre = document.querySelector(`pre.mermaid[data-d="${tabId}"]`);
+    if (!pre) return;
     pre.removeAttribute('data-processed');
-    pre.textContent = MODULES[tabId].diagram[currentLangKey];
-    try { await mermaid.run({ nodes: [pre] }); } catch (e) { console.error(e); }
-    const svg = pre.querySelector('svg');
-    if (svg) normalizeSvgSize(svg);
-    bindSvgClicks(tabId);
-    renderedLang[tabId] = currentLangKey;
-  }
-  renderBusy = false;
+    pre.innerHTML = '';
+    pre.textContent = MODULES[tabId].diagram[targetLang];
+    try {
+      await mermaid.run({ nodes: [pre] });
+      const svg = pre.querySelector('svg');
+      if (svg) normalizeSvgSize(svg);
+      bindSvgClicks(tabId);
+      renderedLang[tabId] = targetLang;
+    } catch (e) {
+      console.error('Mermaid render error:', e);
+    }
+  });
+  return renderQueue;
 }
 
-async function switchTab(tabId) {
+async function switchTab(tabId, animateCam = false) {
   stopAutoPlay();
   activeTab = tabId;
 
@@ -1890,8 +2086,8 @@ async function switchTab(tabId) {
   document.getElementById('active-mod-desc').textContent = mod.subtitle[currentLangKey];
   document.getElementById('active-mod-subtitle').textContent = mod.title[currentLangKey];
 
-  await ensureTabRendered(tabId);
-  setStep(tabSteps[tabId]);
+  await ensureTabRendered(tabId, currentLangKey);
+  setStep(tabSteps[tabId], animateCam);
 }
 
 function stopAutoPlay() {
@@ -1903,14 +2099,11 @@ function stopAutoPlay() {
   }
 }
 
-/* ---------- 綁定互動事件 ---------- */
-document.querySelectorAll('.arch-tab').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-document.getElementById('btn-prev').addEventListener('click', () => { stopAutoPlay(); setStep(tabSteps[activeTab] - 1); });
-document.getElementById('btn-next').addEventListener('click', () => { stopAutoPlay(); setStep(tabSteps[activeTab] + 1); });
-document.getElementById('btn-reset').addEventListener('click', () => { stopAutoPlay(); setStep(0); });
-btnResetView.addEventListener('click', () => { stopAutoPlay(); setStep(0); });
+/* ---------- 控制事件 ---------- */
+document.querySelectorAll('.arch-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab, false)));
+document.getElementById('btn-prev').addEventListener('click', () => { stopAutoPlay(); setStep(tabSteps[activeTab] - 1, true); });
+document.getElementById('btn-next').addEventListener('click', () => { stopAutoPlay(); setStep(tabSteps[activeTab] + 1, true); });
+document.getElementById('btn-reset').addEventListener('click', () => { stopAutoPlay(); setStep(0, true); });
 
 document.getElementById('btn-autoplay').addEventListener('click', () => {
   if (autoPlayTimer) {
@@ -1918,8 +2111,8 @@ document.getElementById('btn-autoplay').addEventListener('click', () => {
   } else {
     document.getElementById('ap-icon').textContent = '⏸';
     document.getElementById('ap-text').textContent = currentLangKey === 'en' ? EN.autoPause : '暫停演示';
-    if (tabSteps[activeTab] === 0) setStep(1);
-    autoPlayTimer = setInterval(() => setStep(tabSteps[activeTab] + 1), 3600);
+    if (tabSteps[activeTab] === 0) setStep(1, true);
+    autoPlayTimer = setInterval(() => setStep(tabSteps[activeTab] + 1, true), 3600);
   }
 });
 
@@ -1929,22 +2122,19 @@ hudToggleBtn.addEventListener('click', () => {
   hudToggleBtn.textContent = currentLangKey === 'en'
     ? (isHudCollapsed ? 'Expand' : 'Minimize')
     : (isHudCollapsed ? '展開' : '收合');
-  requestAnimationFrame(() => updateCamera(activeTab));
+  requestAnimationFrame(() => focusCameraOnStep(activeTab, true));
 });
 
 mobileDetailBtn.addEventListener('click', () => {
   isMobileDetailOpen = !isMobileDetailOpen;
   stepDetailBox.classList.toggle('hidden', !isMobileDetailOpen);
-  mobileDetailArrow.textContent = isMobileDetailOpen ? '▴' : '▾';
-  mobileDetailLabel.textContent = currentLangKey === 'en'
-    ? (isMobileDetailOpen ? EN.collapseDetail : EN.expandDetail)
-    : (isMobileDetailOpen ? '收合詳細說明' : '展開詳細路徑與資安設計');
+  updateMobileDetailLabel();
 });
 
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => updateCamera(activeTab), 120);
+  resizeTimer = setTimeout(() => focusCameraOnStep(activeTab, false), 140);
 });
 
 /* ---------- Lightbox Modal ---------- */
@@ -1955,7 +2145,7 @@ const lbCanvas = document.getElementById('lb-canvas');
 const lbZoomLabel = document.getElementById('lb-zoom-label');
 let baseWidthPx = 1200, defaultScale = 1.0, currentScale = 1.0;
 
-function applyZoom() {
+function applyLbZoom() {
   lbZoomLabel.textContent = Math.round((currentScale / defaultScale) * 100) + '%';
   const svg = lbCanvas.querySelector('svg');
   if (svg) svg.style.width = Math.round(baseWidthPx * currentScale) + 'px';
@@ -1975,7 +2165,7 @@ function openLightbox() {
   defaultScale = 1.0; currentScale = 1.0;
   modal.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  applyZoom();
+  applyLbZoom();
   lbBody.scrollTop = 0; lbBody.scrollLeft = 0;
 }
 
@@ -1986,10 +2176,10 @@ function closeLightbox() {
 
 document.getElementById('btn-open-lightbox').addEventListener('click', openLightbox);
 document.getElementById('lb-close').addEventListener('click', closeLightbox);
-document.getElementById('lb-zoom-in').addEventListener('click', () => { currentScale = Math.min(2.4, +(currentScale + 0.2).toFixed(2)); applyZoom(); });
-document.getElementById('lb-zoom-out').addEventListener('click', () => { currentScale = Math.max(0.5, +(currentScale - 0.2).toFixed(2)); applyZoom(); });
-document.getElementById('lb-zoom-reset').addEventListener('click', () => { currentScale = defaultScale; applyZoom(); lbBody.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); });
-lbCanvas.addEventListener('dblclick', () => { currentScale = currentScale === defaultScale ? 1.4 : defaultScale; applyZoom(); });
+document.getElementById('lb-zoom-in').addEventListener('click', () => { currentScale = Math.min(2.4, +(currentScale + 0.2).toFixed(2)); applyLbZoom(); });
+document.getElementById('lb-zoom-out').addEventListener('click', () => { currentScale = Math.max(0.5, +(currentScale - 0.2).toFixed(2)); applyLbZoom(); });
+document.getElementById('lb-zoom-reset').addEventListener('click', () => { currentScale = defaultScale; applyLbZoom(); lbBody.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); });
+lbCanvas.addEventListener('dblclick', () => { currentScale = currentScale === defaultScale ? 1.4 : defaultScale; applyLbZoom(); });
 modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
 
 document.addEventListener('keydown', (e) => {
@@ -1997,8 +2187,8 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
     return;
   }
-  if (e.key === 'ArrowRight') { stopAutoPlay(); setStep(tabSteps[activeTab] + 1); }
-  if (e.key === 'ArrowLeft') { stopAutoPlay(); setStep(tabSteps[activeTab] - 1); }
+  if (e.key === 'ArrowRight') { stopAutoPlay(); setStep(tabSteps[activeTab] + 1, true); }
+  if (e.key === 'ArrowLeft') { stopAutoPlay(); setStep(tabSteps[activeTab] - 1, true); }
 });
 
 /* ---------- 雙語切換 ---------- */
@@ -2016,11 +2206,11 @@ async function setLang(lang, persist = true) {
     el.innerHTML = en && EN[el.dataset.i18n] ? EN[el.dataset.i18n] : zhText.get(el);
   });
   document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  updateMobileDetailLabel();
   if (persist) { try { localStorage.setItem('lang', lang); } catch (e) {} }
 
-  // 清除已渲染語系標記，僅重繪目前頁籤（其餘頁籤切換時即時繪製）
   renderedLang.arch = null; renderedLang.state = null; renderedLang.flow = null;
-  await switchTab(activeTab);
+  await switchTab(activeTab, false);
 }
 
 document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
