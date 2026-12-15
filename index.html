@@ -56,6 +56,18 @@ a:focus-visible, button:focus-visible {
   border-radius: 6px;
 }
 
+/* ---------- Sticky Navbar 毛玻璃效果（桌面與手機一致） ---------- */
+.glass-navbar {
+  background-color: rgba(244, 244, 241, 0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-navbar.is-scrolled {
+  background-color: rgba(244, 244, 241, 0.86);
+  box-shadow: 0 8px 24px -12px rgba(45, 27, 17, 0.16);
+}
+
 .lang-btn[aria-pressed="true"] {
   background: var(--accent-gold);
   color: var(--dark-primary);
@@ -87,50 +99,64 @@ a:focus-visible, button:focus-visible {
 #svg-stage.is-dragging {
   cursor: grabbing;
 }
+/* 使用純 2D transform（不加 will-change 與 translate3d），避免 Safari/Chrome 放大至 300% 時 foreignObject 文字模糊或被裁切 */
 .svg-pan-zoom-layer {
   position: absolute;
   top: 0;
   left: 0;
   transform-origin: 0 0;
-  will-change: transform;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .svg-pan-zoom-layer.no-transition {
   transition: none !important;
 }
 
-/* ---------- Mermaid 視覺升級（純 SVG 文字，解決手機縮放與語系切換掉字） ---------- */
-.mermaid svg {
+/* ---------- Mermaid 視覺升級（測量與渲染字體完全一致，杜絕文字跑出方框） ---------- */
+.mermaid svg,
+svg[id^="mmd-"] {
   display: block;
-  overflow: visible;
+  overflow: visible !important;
   font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
 }
-.mermaid svg text,
-.mermaid svg tspan {
-  font-family: 'Inter', 'Noto Sans TC', sans-serif !important;
-  text-rendering: geometricPrecision;
+.mermaid svg foreignObject,
+svg[id^="mmd-"] foreignObject {
+  overflow: visible !important;
 }
 .mermaid svg .cluster rect {
-  fill: rgba(233, 226, 221, 0.58) !important;
-  stroke: rgba(109, 94, 84, 0.48) !important;
+  fill: rgba(233, 226, 221, 0.56) !important;
+  stroke: rgba(109, 94, 84, 0.46) !important;
   stroke-width: 1.4px !important;
   stroke-dasharray: 5 4 !important;
   rx: 14px !important;
   ry: 14px !important;
 }
-.mermaid svg .cluster-label text,
-.mermaid svg .cluster-label tspan {
-  fill: #332016 !important;
+.mermaid svg .cluster-label .nodeLabel,
+.mermaid svg .cluster-label span,
+.mermaid svg .cluster-label p,
+svg[id^="mmd-"] .cluster-label .nodeLabel,
+svg[id^="mmd-"] .cluster-label span,
+svg[id^="mmd-"] .cluster-label p {
+  color: #332016 !important;
   font-weight: 700 !important;
   font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+.mermaid svg g.node rect {
+  rx: 10px !important;
+  ry: 10px !important;
 }
 .mermaid svg g.node rect,
 .mermaid svg g.node polygon,
 .mermaid svg g.node path.basic {
-  rx: 10px !important;
-  ry: 10px !important;
   filter: drop-shadow(0 3px 6px rgba(45, 27, 17, 0.08));
   transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+.mermaid svg g.node .nodeLabel,
+.mermaid svg g.node .label div,
+svg[id^="mmd-"] g.node .nodeLabel,
+svg[id^="mmd-"] g.node .label div {
+  line-height: 1.42 !important;
+  text-align: center !important;
 }
 .mermaid svg g.node {
   cursor: pointer;
@@ -142,17 +168,19 @@ a:focus-visible, button:focus-visible {
   stroke: #f5c400 !important;
   stroke-width: 2.6px !important;
 }
-.mermaid svg .edgeLabel rect {
-  fill: #f4f4f1 !important;
-  opacity: 0.92 !important;
-  rx: 5px;
-  ry: 5px;
-}
-.mermaid svg .edgeLabel text,
-.mermaid svg .edgeLabel tspan {
-  fill: #3B291F !important;
+.mermaid svg .edgeLabel,
+.mermaid svg .edgeLabel span,
+.mermaid svg .edgeLabel p {
+  background-color: transparent !important;
+  color: #3B291F !important;
   font-size: 11px !important;
-  font-weight: 500;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+.mermaid svg .edgeLabel .labelBkg {
+  background-color: rgba(244, 244, 241, 0.92) !important;
+  border-radius: 5px;
+  padding: 1px 5px;
 }
 
 /* 虛線流動動畫 */
@@ -169,23 +197,30 @@ a:focus-visible, button:focus-visible {
 
 /* 聚焦高亮與暗化 */
 .svg-pan-zoom-layer.has-focus svg g.node.dimmed {
-  opacity: 0.18;
+  opacity: 0.2;
 }
 .svg-pan-zoom-layer.has-focus svg g.node.active-node rect,
 .svg-pan-zoom-layer.has-focus svg g.node.active-node polygon,
 .svg-pan-zoom-layer.has-focus svg g.node.active-node path {
   stroke: #f5c400 !important;
-  stroke-width: 3px !important;
-  filter: drop-shadow(0 5px 14px rgba(245, 196, 0, 0.45));
+  stroke-width: 2.8px !important;
+  filter: drop-shadow(0 5px 14px rgba(245, 196, 0, 0.42));
+}
+.svg-pan-zoom-layer.has-focus svg g.node.waypoint-node rect,
+.svg-pan-zoom-layer.has-focus svg g.node.waypoint-node polygon,
+.svg-pan-zoom-layer.has-focus svg g.node.waypoint-node path {
+  stroke: #f5c400 !important;
+  stroke-width: 3.6px !important;
+  filter: drop-shadow(0 0 18px rgba(245, 196, 0, 0.72));
 }
 .svg-pan-zoom-layer.has-focus svg path.flowchart-link.dimmed,
 .svg-pan-zoom-layer.has-focus svg .edgeLabel.dimmed {
-  opacity: 0.12 !important;
+  opacity: 0.14 !important;
 }
 .svg-pan-zoom-layer.has-focus svg path.flowchart-link.active-edge {
   opacity: 1 !important;
   stroke: #d4a600 !important;
-  stroke-width: 3px !important;
+  stroke-width: 2.8px !important;
   animation: flowDash 0.65s linear infinite !important;
 }
 
@@ -219,7 +254,7 @@ a:focus-visible, button:focus-visible {
 .hud-arrow-track {
   position: relative;
   height: 2px;
-  min-width: 26px;
+  min-width: 24px;
   background: rgba(245, 196, 0, 0.38);
   border-radius: 999px;
 }
@@ -338,8 +373,8 @@ a:focus-visible, button:focus-visible {
 </head>
 <body class="bg-cream text-ink antialiased selection:bg-gold/40 selection:text-espresso">
 
-<!-- 導覽列 -->
-<header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand">
+<!-- 導覽列（桌面與手機一致毛玻璃） -->
+<header id="site-header" class="sticky top-0 z-40 glass-navbar border-b border-sand/90">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
     <a href="#" class="font-bold text-base sm:text-lg tracking-tight text-ink-deep flex items-center gap-2 shrink-0">
       <span class="w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-gold/25"></span>Willy Chuang
@@ -427,12 +462,12 @@ a:focus-visible, button:focus-visible {
         <div id="svg-stage" class="relative w-full h-[320px] sm:h-[400px] lg:h-full overflow-hidden select-none">
           <!-- 頂部浮動工具列：左為狀態膠囊，右為自由縮放控制組 -->
           <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none">
-            <span id="zoom-status-pill" class="px-2.5 py-1 rounded-full bg-white/92 backdrop-blur border border-sand text-[10px] sm:text-[11px] font-bold text-ink-deep shadow-sm truncate max-w-[46%]">
+            <span id="zoom-status-pill" class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur border border-sand text-[10px] sm:text-[11px] font-bold text-ink-deep shadow-sm truncate max-w-[46%]">
               OVERVIEW
             </span>
 
             <!-- 直接在圖內自由縮放按鈕組 -->
-            <div class="pointer-events-auto inline-flex items-center gap-1 bg-white/92 backdrop-blur border border-sand rounded-full p-0.5 shadow-sm">
+            <div class="pointer-events-auto inline-flex items-center gap-1 bg-white/90 backdrop-blur border border-sand rounded-full p-0.5 shadow-sm">
               <button type="button" id="stage-zoom-out" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-linen active:bg-sand text-ink-deep text-xs font-bold flex items-center justify-center transition" aria-label="Zoom out">－</button>
               <span id="stage-zoom-label" class="text-[10px] sm:text-[11px] font-mono font-bold text-ink-deep min-w-[38px] text-center select-none">100%</span>
               <button type="button" id="stage-zoom-in" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full hover:bg-linen active:bg-sand text-ink-deep text-xs font-bold flex items-center justify-center transition" aria-label="Zoom in">＋</button>
@@ -545,9 +580,9 @@ a:focus-visible, button:focus-visible {
         <p class="sm:hidden text-xs text-ink leading-relaxed" data-i18n="c1s">重構為主表＋部門子表狀態機，導入退回白名單防呆與一鍵產單同步。</p>
       </div>
       <div class="hidden sm:flex mt-4 pt-3 border-t border-sand flex-wrap gap-2 text-xs text-taupe">
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">BPMN 流程收斂</span>
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">動態文件渲染</span>
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">on_commit 連動</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t1a">BPMN 流程收斂</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t1b">動態文件渲染</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t1c">on_commit 連動</span>
       </div>
     </div>
 
@@ -564,8 +599,8 @@ a:focus-visible, button:focus-visible {
         <p class="sm:hidden text-xs text-ink leading-relaxed" data-i18n="c2s">工單為零件變更唯一入口，寫入防呆硬體容量並保留聚合稽核軌跡。</p>
       </div>
       <div class="hidden sm:flex mt-4 pt-3 border-t border-sand flex-wrap gap-2 text-xs text-taupe">
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">ACID 交易鎖定</span>
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">聚合稽核日誌</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t2a">ACID 交易鎖定</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t2b">聚合稽核日誌</span>
       </div>
     </div>
 
@@ -583,7 +618,7 @@ a:focus-visible, button:focus-visible {
       </div>
       <div class="hidden sm:flex mt-4 pt-3 border-t border-sand flex-wrap gap-2 text-xs text-taupe">
         <span class="px-2 py-0.5 rounded bg-linen font-medium">Redis Pub/Sub</span>
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">volatile-lru 容錯</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t3b">volatile-lru 容錯</span>
       </div>
     </div>
 
@@ -602,7 +637,7 @@ a:focus-visible, button:focus-visible {
       <div class="hidden sm:flex mt-4 pt-3 border-t border-sand flex-wrap gap-2 text-xs text-taupe">
         <span class="px-2 py-0.5 rounded bg-linen font-medium">CSP Sandbox</span>
         <span class="px-2 py-0.5 rounded bg-linen font-medium">Playwright E2E</span>
-        <span class="px-2 py-0.5 rounded bg-linen font-medium">AES-256 備份</span>
+        <span class="px-2 py-0.5 rounded bg-linen font-medium" data-i18n="t4c">AES-256 備份</span>
       </div>
     </div>
   </div>
@@ -736,16 +771,25 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.Va
   VanillaTilt.init(document.querySelectorAll('.tilt-card'), { max: 4, speed: 400, glare: true, 'max-glare': 0.12 });
 }
 
-/* 使用 htmlLabels: false (純原生 SVG text/tspan)，徹底根除 iOS Safari 與手機縮放/切換語系時的 foreignObject 掉字問題 */
+/* Navbar 滾動陰影強化 */
+const siteHeader = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+}, { passive: true });
+
+/* 使用 htmlLabels: true + subGraphTitleMargin，搭配 document.fonts.ready 與純 2D transform，確保中英文皆置中且零裁切 */
 mermaid.initialize({
   startOnLoad: false,
   theme: 'base',
   flowchart: {
-    htmlLabels: false,
+    htmlLabels: true,
+    useMaxWidth: false,
+    wrappingWidth: 420,
     curve: 'basis',
-    nodeSpacing: 36,
-    rankSpacing: 48,
-    padding: 18
+    nodeSpacing: 40,
+    rankSpacing: 52,
+    padding: 20,
+    subGraphTitleMargin: { top: 10, bottom: 18 }
   },
   themeVariables: {
     fontSize: '13.5px',
@@ -768,16 +812,17 @@ classDef external fill:#f4f4f1,stroke:#6D5E54,stroke-dasharray:4 3,stroke-width:
 classDef guard fill:#fff9db,stroke:#d4a600,stroke-width:2px,color:#2E1B11;
 `;
 
-/* ---------- 三大頁籤架構資料 ---------- */
+/* ---------- 三大頁籤架構資料（含每張圖專屬聚焦倍率與自動巡覽起點） ---------- */
 const MODULES = {
   arch: {
+    focusMultiplier: 2.9, // 全架構圖點擊與自動播放約放大 290%～300%
     title: {
       zh: '互動式系統架構圖：多容器微服務與全鏈路資料流',
       en: 'Interactive Architecture: Multi-Container Microservices & Dataflow'
     },
     subtitle: {
-      zh: '點擊右側步驟自動放大，並可於圖內自由縮放與拖曳檢視',
-      en: 'Click steps to auto-zoom, then freely pinch, zoom, or drag the diagram'
+      zh: '點擊右側步驟自動放大至流程起點，亦可自由縮放與拖曳檢視',
+      en: 'Click steps to auto-zoom to the flow start, then freely pan or zoom'
     },
     diagram: {
       zh: `flowchart TB
@@ -788,15 +833,15 @@ end
 subgraph Edge["[2] 邊界安全閘道"]
   Nginx["Nginx 反向代理 :80/:443<br/>全站安全標頭・/media CSP Sandbox<br/>/admin IP 白名單"]:::edge
 end
-subgraph AppLayer["[3] 核心應用與微服務層 (Docker)"]
+subgraph AppLayer["[3] 核心應用與微服務層"]
   Django["Django 核心後端 (Gunicorn)<br/>RBAC 權限・訂單狀態機<br/>兩階段匯入・聚合稽核日誌"]:::service
   FastAPI["FastAPI 遙測微服務 (ASGI)<br/>高頻增量同步・電子圍籬判定<br/>WebSocket RS256 JWT 驗證"]:::service
   Worker["非同步警報 Worker<br/>異常事件・訂閱到期通知"]:::service
 end
-subgraph DataLayer["[4] 持久化、快取與媒體層"]
+subgraph DataLayer["[4] 持久化與快取儲存層"]
   MySQL[("MySQL 核心業務庫<br/>訂單・工單・車籍・災備表")]:::store
   PG[("PostgreSQL 時序庫<br/>歷史軌跡・稼動率統計")]:::store
-  Redis[("Redis 雙庫快取<br/>DB0: 即時快照/Pub-Sub<br/>DB1: 鎖定/節流/防抖")]:::store
+  Redis[("Redis 雙庫快取<br/>DB0: 快照與 Pub/Sub<br/>DB1: 鎖定・節流・防抖")]:::store
   MediaVol[("Media Volume<br/>WebP 壓縮圖檔")]:::store
 end
 subgraph ExtServices["[5] 外部服務與 CI/CD"]
@@ -806,7 +851,7 @@ subgraph ExtServices["[5] 外部服務與 CI/CD"]
 end
 Browser -->|"HTTPS REST"| Nginx
 Browser -->|"WSS /ws/telemetry/"| Nginx
-Nginx -->|"/api/* & /admin/*"| Django
+Nginx -->|"/api/* , /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
 Nginx -->|"/media/*"| MediaVol
 Django <-->|"業務與稽核讀寫"| MySQL
@@ -826,32 +871,32 @@ Worker -->|"派發警報信"| GraphAPI
 CICD -.->|"驗證後部署映像"| AppLayer
 ${MERMAID_CLASSES}`,
       en: `flowchart TB
-subgraph Users["[1] Client & Data Source"]
+subgraph Users["[1] Client & IoT Source"]
   Browser["User Browser<br/>React 19 SPA / TypeScript"]:::client
   IoTSource["Vehicle IoT Source DB<br/>On-Prem Read-Only Gateway"]:::client
 end
 subgraph Edge["[2] Edge Security Gateway"]
-  Nginx["Nginx Reverse Proxy :80/:443<br/>Security Headers・/media CSP Sandbox<br/>/admin IP Allow-List"]:::edge
+  Nginx["Nginx Reverse Proxy :80/:443<br/>Security Headers · /media CSP Sandbox<br/>/admin IP Allow-List"]:::edge
 end
-subgraph AppLayer["[3] Core App & Microservices (Docker)"]
-  Django["Django Core Backend (Gunicorn)<br/>RBAC・Order State Machine<br/>2-Phase Import・AuditLog"]:::service
-  FastAPI["FastAPI Telemetry Service (ASGI)<br/>Incremental Sync・Geofence Engine<br/>WebSocket RS256 JWT Auth"]:::service
+subgraph AppLayer["[3] Core & Microservices"]
+  Django["Django Core Backend (Gunicorn)<br/>RBAC · Order State Machine<br/>2-Phase Import · AuditLog"]:::service
+  FastAPI["FastAPI Telemetry Service (ASGI)<br/>Incremental Sync · Geofence Engine<br/>WebSocket RS256 JWT Auth"]:::service
   Worker["Async Alert Worker<br/>Anomaly & Expiry Notification"]:::service
 end
-subgraph DataLayer["[4] Persistence, Cache & Media"]
-  MySQL[("MySQL Core DB<br/>Orders・Assets・Backup Table")]:::store
+subgraph DataLayer["[4] Storage & Cache Layer"]
+  MySQL[("MySQL Core DB<br/>Orders · Assets · Backup")]:::store
   PG[("PostgreSQL Time-Series<br/>GPS History & Utilization")]:::store
-  Redis[("Redis Dual-DB Cache<br/>DB0: Snapshot & Pub/Sub<br/>DB1: Lockout / Throttle / Cooldown")]:::store
+  Redis[("Redis Dual-DB Cache<br/>DB0: Snapshot & Pub/Sub<br/>DB1: Lockout / Throttle")]:::store
   MediaVol[("Media Volume<br/>Compressed WebP Assets")]:::store
 end
-subgraph ExtServices["[5] External APIs & CI/CD"]
+subgraph ExtServices["[5] External & CI/CD"]
   GraphAPI["Microsoft Graph API<br/>X.509 Cert Mail"]:::external
   GSheets["Google Sheets API<br/>Order Control Sync"]:::external
   CICD["GitHub Actions ➔ GHCR<br/>CI Tests & Verified Images"]:::external
 end
 Browser -->|"HTTPS REST"| Nginx
 Browser -->|"WSS /ws/telemetry/"| Nginx
-Nginx -->|"/api/* & /admin/*"| Django
+Nginx -->|"/api/* , /admin/*"| Django
 Nginx -->|"/ws/telemetry/"| FastAPI
 Nginx -->|"/media/*"| MediaVol
 Django <-->|"Transactions & Audit"| MySQL
@@ -874,25 +919,27 @@ ${MERMAID_CLASSES}`
     steps: [
       {
         nodes: [],
+        tour: [],
         zh: {
           badge: '系統全貌 Overview',
           title: '職責分離的私有網路微服務拓樸',
-          short: '以 Docker Compose 隔離核心 ERP 交易與高頻 IoT 串流，點「下一動」自動放大各階段。',
-          desc: '系統透過 Docker Compose 編排於隔離私有網路，將「高一致性 ERP 交易」與「高頻車載 IoT 串流」徹底解耦。點擊「下一動」左側圖表將自動聚焦放大，亦可自由拖曳與縮放。',
+          short: '以 Docker Compose 隔離核心 ERP 交易與高頻 IoT 串流，點「下一動」自動放大至各流程起點。',
+          desc: '系統透過 Docker Compose 編排於隔離私有網路，將「高一致性 ERP 交易」與「高頻車載 IoT 串流」徹底解耦。點擊「下一動」或「自動演示」將自動放大至各流程起點並沿路徑導覽。',
           path: 'Client ➔ Nginx Gateway ➔ [Django / FastAPI / Worker] ➔ [MySQL / PostgreSQL / Redis]',
           guard: '資料庫與快取皆不對外暴露，僅 Nginx 作為唯一入口，兼顧高併發吞吐與 OT/IT 資安邊界。'
         },
         en: {
           badge: 'System Overview',
           title: 'Private-Network Microservices Topology',
-          short: 'Decouples OLTP ERP from high-frequency IoT inside Docker; click Next to auto-zoom.',
-          desc: 'Orchestrated via Docker Compose inside an isolated bridge network, decoupling OLTP ERP transactions from high-frequency IoT streams. Click "Next" to auto-zoom, and pan/zoom freely anytime.',
+          short: 'Decouples OLTP ERP from high-frequency IoT inside Docker; click Next to zoom to each flow start.',
+          desc: 'Orchestrated via Docker Compose inside an isolated bridge network, decoupling OLTP ERP transactions from high-frequency IoT streams. Click "Next" or "Auto-Play" to zoom and follow each flow.',
           path: 'Client ➔ Nginx Gateway ➔ [Django / FastAPI / Worker] ➔ [MySQL / PostgreSQL / Redis]',
           guard: 'Databases and Redis stay strictly private; Nginx is the sole entry point enforcing OT/IT boundaries.'
         }
       },
       {
         nodes: ['Browser', 'Nginx', 'MediaVol'],
+        tour: ['Browser', 'Nginx', 'MediaVol'],
         zh: {
           badge: 'Step 1 / 邊界代理與安全閘道',
           title: 'HTTPS / WSS 統一分流與媒體沙盒隔離',
@@ -912,18 +959,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '💻', name: 'React SPA', sub: '終端瀏覽器' },
-              { icon: '🛡️', name: 'Nginx Gateway', sub: 'TLS / 安全標頭', active: true },
-              { icon: '📦', name: 'Media / API', sub: 'CSP 沙盒隔離' }
+              { icon: '💻', name: 'React SPA', sub: '終端瀏覽器', nodeId: 'Browser' },
+              { icon: '🛡️', name: 'Nginx Gateway', sub: 'TLS / 安全標頭', active: true, nodeId: 'Nginx' },
+              { icon: '📦', name: 'Media Volume', sub: 'CSP 沙盒隔離', nodeId: 'MediaVol' }
             ],
             edges: ['HTTPS/WSS', '路徑分流'],
             payload: '[Nginx] GET /media/asset.webp → 200 OK | CSP: default-src none; sandbox'
           },
           en: {
             nodes: [
-              { icon: '💻', name: 'React SPA', sub: 'Client Browser' },
-              { icon: '🛡️', name: 'Nginx Gateway', sub: 'TLS / Headers', active: true },
-              { icon: '📦', name: 'Media / API', sub: 'CSP Sandbox' }
+              { icon: '💻', name: 'React SPA', sub: 'Client Browser', nodeId: 'Browser' },
+              { icon: '🛡️', name: 'Nginx Gateway', sub: 'TLS / Headers', active: true, nodeId: 'Nginx' },
+              { icon: '📦', name: 'Media Volume', sub: 'CSP Sandbox', nodeId: 'MediaVol' }
             ],
             edges: ['HTTPS/WSS', 'Route'],
             payload: '[Nginx] GET /media/asset.webp → 200 OK | CSP: default-src none; sandbox'
@@ -932,6 +979,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Nginx', 'Django', 'MySQL', 'Redis', 'GSheets'],
+        tour: ['Django', 'MySQL', 'GSheets'],
         zh: {
           badge: 'Step 2 / 核心業務與權限中台',
           title: '訂單狀態機、兩階段匯入與聚合稽核',
@@ -951,18 +999,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '⚙️', name: 'Django Core', sub: 'RBAC / 狀態機', active: true },
-              { icon: '🗄️', name: 'MySQL + Redis', sub: '帳本與跨進程鎖定' },
-              { icon: '📊', name: 'Google Sheets', sub: 'on_commit 同步' }
+              { icon: '⚙️', name: 'Django Core', sub: 'RBAC / 狀態機', active: true, nodeId: 'Django' },
+              { icon: '🗄️', name: 'MySQL + Redis', sub: '帳本與跨進程鎖定', nodeId: 'MySQL' },
+              { icon: '📊', name: 'Google Sheets', sub: 'on_commit 同步', nodeId: 'GSheets' }
             ],
             edges: ['ACID 稽核', '非同步'],
             payload: '[Django] Order_Update → MySQL Committed | AuditLog Diff Saved | GSheets Queued'
           },
           en: {
             nodes: [
-              { icon: '⚙️', name: 'Django Core', sub: 'RBAC / Engine', active: true },
-              { icon: '🗄️', name: 'MySQL + Redis', sub: 'Ledger & Lockout' },
-              { icon: '📊', name: 'Google Sheets', sub: 'Post-Commit' }
+              { icon: '⚙️', name: 'Django Core', sub: 'RBAC / Engine', active: true, nodeId: 'Django' },
+              { icon: '🗄️', name: 'MySQL + Redis', sub: 'Ledger & Lockout', nodeId: 'MySQL' },
+              { icon: '📊', name: 'Google Sheets', sub: 'Post-Commit', nodeId: 'GSheets' }
             ],
             edges: ['ACID Audit', 'Async'],
             payload: '[Django] Order_Update → MySQL Committed | AuditLog Diff Saved | GSheets Queued'
@@ -971,6 +1019,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['IoTSource', 'FastAPI', 'PG', 'Redis'],
+        tour: ['IoTSource', 'FastAPI', 'PG'],
         zh: {
           badge: 'Step 3 / 高頻 IoT 採集與分流',
           title: '讀寫分離：時序入庫與即時快取廣播',
@@ -990,18 +1039,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '📡', name: 'IoT Gateway', sub: '地端單表唯讀' },
-              { icon: '⚡', name: 'FastAPI Sync', sub: '增量拉取與圍籬', active: true },
-              { icon: '🔥', name: 'PG + Redis DB0', sub: '時序歷史 / 快照' }
+              { icon: '📡', name: 'IoT Gateway', sub: '地端單表唯讀', nodeId: 'IoTSource' },
+              { icon: '⚡', name: 'FastAPI Sync', sub: '增量拉取與圍籬', active: true, nodeId: 'FastAPI' },
+              { icon: '🔥', name: 'PG + Redis DB0', sub: '時序歷史 / 快照', nodeId: 'PG' }
             ],
             edges: ['Watermark', 'Pub/Sub'],
             payload: '[Telemetry] unit=FL-09 | geofence=IN_ZONE → PG Inserted & Redis DB0 Published'
           },
           en: {
             nodes: [
-              { icon: '📡', name: 'IoT Gateway', sub: 'Read-Only Source' },
-              { icon: '⚡', name: 'FastAPI Sync', sub: 'Watermark & Fence', active: true },
-              { icon: '🔥', name: 'PG + Redis DB0', sub: 'History & Live' }
+              { icon: '📡', name: 'IoT Gateway', sub: 'Read-Only Source', nodeId: 'IoTSource' },
+              { icon: '⚡', name: 'FastAPI Sync', sub: 'Watermark & Fence', active: true, nodeId: 'FastAPI' },
+              { icon: '🔥', name: 'PG + Redis DB0', sub: 'History & Live', nodeId: 'PG' }
             ],
             edges: ['Watermark', 'Pub/Sub'],
             payload: '[Telemetry] unit=FL-09 | geofence=IN_ZONE → PG Inserted & Redis DB0 Published'
@@ -1010,6 +1059,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Redis', 'FastAPI', 'Nginx', 'Browser', 'Django', 'MySQL'],
+        tour: ['Redis', 'FastAPI', 'Browser'],
         zh: {
           badge: 'Step 4 / 權限過濾推播與熱備援',
           title: 'RS256 公鑰驗證推播 ⇄ REST 自動降級',
@@ -1029,18 +1079,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '🔔', name: 'Redis Pub/Sub', sub: '事件喚醒通知' },
-              { icon: '🔐', name: 'FastAPI WS', sub: 'RS256 租戶過濾', active: true },
-              { icon: '💻', name: '前端儀表板', sub: '斷線降級 REST' }
+              { icon: '🔔', name: 'Redis Pub/Sub', sub: '事件喚醒通知', nodeId: 'Redis' },
+              { icon: '🔐', name: 'FastAPI WS', sub: 'RS256 租戶過濾', active: true, nodeId: 'FastAPI' },
+              { icon: '💻', name: '前端儀表板', sub: '斷線降級 REST', nodeId: 'Browser' }
             ],
             edges: ['內部廣播', '授權推播'],
             payload: '[WSS Push] tenant=Site_A | verified=RS256 | fallback_ready=Django_MySQL'
           },
           en: {
             nodes: [
-              { icon: '🔔', name: 'Redis Pub/Sub', sub: 'Wake-Up' },
-              { icon: '🔐', name: 'FastAPI WS', sub: 'RS256 Filter', active: true },
-              { icon: '💻', name: 'Dashboard UI', sub: 'REST Fallback' }
+              { icon: '🔔', name: 'Redis Pub/Sub', sub: 'Wake-Up', nodeId: 'Redis' },
+              { icon: '🔐', name: 'FastAPI WS', sub: 'RS256 Filter', active: true, nodeId: 'FastAPI' },
+              { icon: '💻', name: 'Dashboard UI', sub: 'REST Fallback', nodeId: 'Browser' }
             ],
             edges: ['Broadcast', 'Authorized'],
             payload: '[WSS Push] tenant=Site_A | verified=RS256 | fallback_ready=Django_MySQL'
@@ -1049,6 +1099,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Worker', 'MySQL', 'Redis', 'GraphAPI', 'CICD'],
+        tour: ['Worker', 'GraphAPI', 'CICD'],
         zh: {
           badge: 'Step 5 / 非同步告警與 CI/CD 守門',
           title: '獨立警報 Worker 與自動化測試發佈流水線',
@@ -1068,18 +1119,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '⏱️', name: 'Alert Worker', sub: '異常與到期輪詢', active: true },
-              { icon: '🧊', name: 'Redis DB1', sub: '寄信冷卻防抖鎖' },
-              { icon: '🚀', name: 'Graph API / CI', sub: '寄信與 GHCR 發佈' }
+              { icon: '⏱️', name: 'Alert Worker', sub: '異常與到期輪詢', active: true, nodeId: 'Worker' },
+              { icon: '🧊', name: 'Redis DB1', sub: '寄信冷卻防抖鎖', nodeId: 'Redis' },
+              { icon: '🚀', name: 'Graph API / CI', sub: '寄信與 GHCR 發佈', nodeId: 'GraphAPI' }
             ],
             edges: ['防重複', 'CI ➔ GHCR'],
             payload: '[CI/Worker] Unit+Vitest+Playwright+i18n PASS | Alert Debounce Lock OK'
           },
           en: {
             nodes: [
-              { icon: '⏱️', name: 'Alert Worker', sub: 'Anomaly Polling', active: true },
-              { icon: '🧊', name: 'Redis DB1', sub: 'Debounce Lock' },
-              { icon: '🚀', name: 'Graph API / CI', sub: 'Mail & GHCR' }
+              { icon: '⏱️', name: 'Alert Worker', sub: 'Anomaly Polling', active: true, nodeId: 'Worker' },
+              { icon: '🧊', name: 'Redis DB1', sub: 'Debounce Lock', nodeId: 'Redis' },
+              { icon: '🚀', name: 'Graph API / CI', sub: 'Mail & GHCR', nodeId: 'GraphAPI' }
             ],
             edges: ['Debounce', 'CI ➔ Image'],
             payload: '[CI/Worker] Unit+Vitest+Playwright+i18n PASS | Alert Debounce Lock OK'
@@ -1090,6 +1141,7 @@ ${MERMAID_CLASSES}`
   },
 
   state: {
+    focusMultiplier: 3.0, // 業務狀態機聚焦預設放大 300%
     title: {
       zh: '業務狀態機：跨部門製造訂單流與退回防呆',
       en: 'State Machine: Cross-Department Order Pipeline & Guards'
@@ -1129,22 +1181,22 @@ Shipped -->|"對帳完成"| Closed
 Closed -->|"on_commit 觸發"| AutoSync
 ${MERMAID_CLASSES}`,
       en: `flowchart TB
-subgraph Intake["[1] Sales Intake & Submission"]
+subgraph Intake["[1] Sales Intake"]
   Draft(["Draft / Customer Quote"]):::client
   SalesSubmit["Submitted Order<br/>Owner-Scoped Access"]:::service
 end
-subgraph Prep["[2] Engineering & Material Control"]
+subgraph Prep["[2] Drawing & Material"]
   Drawing["Drawing Schedule & Sign-Off"]:::service
   Material["Material Arrival Date<br/>Warehouse Notified"]:::service
 end
-subgraph Mfg["[3] Production & QC Guard"]
+subgraph Mfg["[3] Production & QC"]
   Production["Assembly & Production"]:::service
   QC{"QC Inspection Gate<br/>Allow-List Reject Guard"}:::guard
 end
-subgraph Close["[4] Shipment & Automated Hand-Off"]
+subgraph Close["[4] Shipment & Sync"]
   Shipped["Actual Shipment"]:::service
   Closed["Finance Settled & Archived"]:::edge
-  AutoSync["3-Way Automated Sync<br/>Asset Transfer・Subscription・GSheets"]:::store
+  AutoSync["3-Way Automated Sync<br/>Asset Transfer · Subscription · GSheets"]:::store
 end
 Draft -->|"Complete Specs"| SalesSubmit
 SalesSubmit -->|"Assign"| Drawing
@@ -1161,6 +1213,7 @@ ${MERMAID_CLASSES}`
     steps: [
       {
         nodes: [],
+        tour: [],
         zh: {
           badge: '流程全貌 Overview',
           title: '消除重複登打的單一真理來源狀態機',
@@ -1180,6 +1233,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Draft', 'SalesSubmit'],
+        tour: ['Draft', 'SalesSubmit'],
         zh: {
           badge: 'Stage 1 / 業務建單與歸屬隔離',
           title: '規格檢核、報價試算與承辦人權限鎖定',
@@ -1199,18 +1253,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '📝', name: '草稿建單', sub: '規格與付款試算' },
-              { icon: '🔒', name: '送出訂單', sub: '業務歸屬權限檢查', active: true },
-              { icon: '📋', name: 'AuditLog', sub: '寫入初始快照' }
+              { icon: '📝', name: '草稿建單', sub: '規格與付款試算', nodeId: 'Draft' },
+              { icon: '🔒', name: '送出訂單', sub: '業務歸屬權限檢查', active: true, nodeId: 'SalesSubmit' },
+              { icon: '📋', name: 'AuditLog', sub: '寫入初始快照', nodeId: 'SalesSubmit' }
             ],
             edges: ['正則防呆', 'SSOT 驗證'],
             payload: '[Order] Draft → SalesSubmit | owner_check=PASS | payment_preset=VALID'
           },
           en: {
             nodes: [
-              { icon: '📝', name: 'Draft Order', sub: 'Specs & Quote' },
-              { icon: '🔒', name: 'Submit Gate', sub: 'Owner Check', active: true },
-              { icon: '📋', name: 'AuditLog', sub: 'Initial Snapshot' }
+              { icon: '📝', name: 'Draft Order', sub: 'Specs & Quote', nodeId: 'Draft' },
+              { icon: '🔒', name: 'Submit Gate', sub: 'Owner Check', active: true, nodeId: 'SalesSubmit' },
+              { icon: '📋', name: 'AuditLog', sub: 'Initial Snapshot', nodeId: 'SalesSubmit' }
             ],
             edges: ['Regex', 'SSOT'],
             payload: '[Order] Draft → SalesSubmit | owner_check=PASS | payment_preset=VALID'
@@ -1219,6 +1273,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Drawing', 'Material'],
+        tour: ['Drawing', 'Material'],
         zh: {
           badge: 'Stage 2 / 圖面確認與材控交期連動',
           title: '部門子表權責分離與一鍵文件產出',
@@ -1238,18 +1293,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '📐', name: '繪圖子表', sub: '圖面排程核可' },
-              { icon: '📦', name: '材控子表', sub: '填寫到料日', active: true },
-              { icon: '📄', name: '文件與倉管', sub: '動態產單＋通知' }
+              { icon: '📐', name: '繪圖子表', sub: '圖面排程核可', nodeId: 'Drawing' },
+              { icon: '📦', name: '材控子表', sub: '填寫到料日', active: true, nodeId: 'Material' },
+              { icon: '📄', name: '文件與倉管', sub: '動態產單＋通知', nodeId: 'Material' }
             ],
             edges: ['圖面鎖定', '自動通知'],
             payload: '[Order] Drawing → Material | doc_render=Word/Excel | warehouse_notified=true'
           },
           en: {
             nodes: [
-              { icon: '📐', name: 'Drawing Sub', sub: 'Spec Sign-Off' },
-              { icon: '📦', name: 'Material Sub', sub: 'Arrival Date', active: true },
-              { icon: '📄', name: 'Docs & Notify', sub: 'Word/Excel Gen' }
+              { icon: '📐', name: 'Drawing Sub', sub: 'Spec Sign-Off', nodeId: 'Drawing' },
+              { icon: '📦', name: 'Material Sub', sub: 'Arrival Date', active: true, nodeId: 'Material' },
+              { icon: '📄', name: 'Docs & Notify', sub: 'Word/Excel Gen', nodeId: 'Material' }
             ],
             edges: ['Locked', 'Notify'],
             payload: '[Order] Drawing → Material | doc_render=Word/Excel | warehouse_notified=true'
@@ -1258,6 +1313,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Production', 'QC', 'SalesSubmit'],
+        tour: ['Production', 'QC'],
         zh: {
           badge: 'Stage 3 / 生產組裝與退回白名單防呆',
           title: '嚴格限制逆向退回路徑，杜絕跳關錯亂',
@@ -1277,18 +1333,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '🏭', name: '生產組裝', sub: '完工送檢' },
-              { icon: '🔍', name: '品檢防呆關', sub: '白名單路徑校驗', active: true },
-              { icon: '↩️', name: '合法退回', sub: 'NG 限退生產' }
+              { icon: '🏭', name: '生產組裝', sub: '完工送檢', nodeId: 'Production' },
+              { icon: '🔍', name: '品檢防呆關', sub: '白名單路徑校驗', active: true, nodeId: 'QC' },
+              { icon: '↩️', name: '合法退回', sub: 'NG 限退生產', nodeId: 'Production' }
             ],
             edges: ['送交檢驗', '阻擋跳關'],
             payload: '[Guard] QC_NG → Production ALLOWED | QC_NG → Draft BLOCKED (400)'
           },
           en: {
             nodes: [
-              { icon: '🏭', name: 'Production', sub: 'Assembly Done' },
-              { icon: '🔍', name: 'QC Guard Gate', sub: 'Allow-List', active: true },
-              { icon: '↩️', name: 'Valid Return', sub: 'Rework Only' }
+              { icon: '🏭', name: 'Production', sub: 'Assembly Done', nodeId: 'Production' },
+              { icon: '🔍', name: 'QC Guard Gate', sub: 'Allow-List', active: true, nodeId: 'QC' },
+              { icon: '↩️', name: 'Valid Return', sub: 'Rework Only', nodeId: 'Production' }
             ],
             edges: ['To QC', 'Guard'],
             payload: '[Guard] QC_NG → Production ALLOWED | QC_NG → Draft BLOCKED (400)'
@@ -1297,6 +1353,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Shipped', 'Closed', 'AutoSync'],
+        tour: ['Shipped', 'Closed', 'AutoSync'],
         zh: {
           badge: 'Stage 4 / 出貨結算與三向自動化連動',
           title: '交易提交後同步過戶資產、啟用訂閱與雲端表單',
@@ -1316,18 +1373,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '🚚', name: '實際出貨', sub: '扣抵保養核對' },
-              { icon: '✅', name: '財務結案', sub: 'ACID 交易提交', active: true },
-              { icon: '🔄', name: '三向連動', sub: '過戶・訂閱・表單' }
+              { icon: '🚚', name: '實際出貨', sub: '扣抵保養核對', nodeId: 'Shipped' },
+              { icon: '✅', name: '財務結案', sub: 'ACID 交易提交', active: true, nodeId: 'Closed' },
+              { icon: '🔄', name: '三向連動', sub: '過戶・訂閱・表單', nodeId: 'AutoSync' }
             ],
             edges: ['歸檔封存', 'on_commit'],
             payload: '[Closed] Vehicle Transferred + IoT Subscription Active + GSheets Synced'
           },
           en: {
             nodes: [
-              { icon: '🚚', name: 'Shipped', sub: 'Verified' },
-              { icon: '✅', name: 'Closed', sub: 'ACID Commit', active: true },
-              { icon: '🔄', name: '3-Way Hook', sub: 'Asset・Sub・Sheet' }
+              { icon: '🚚', name: 'Shipped', sub: 'Verified', nodeId: 'Shipped' },
+              { icon: '✅', name: 'Closed', sub: 'ACID Commit', active: true, nodeId: 'Closed' },
+              { icon: '🔄', name: '3-Way Hook', sub: 'Asset · Sub · Sheet', nodeId: 'AutoSync' }
             ],
             edges: ['Archive', 'Post-Commit'],
             payload: '[Closed] Vehicle Transferred + IoT Subscription Active + GSheets Synced'
@@ -1338,6 +1395,7 @@ ${MERMAID_CLASSES}`
   },
 
   flow: {
+    focusMultiplier: 2.35, // IoT 資料流圖約放大 235%
     title: {
       zh: '高可用資料流：IoT 雙庫熱備援、Redis 容錯與多租戶隔離',
       en: 'High-Availability IoT Flow: Dual-DB Standby & Tenant Isolation'
@@ -1374,17 +1432,17 @@ WS -->|"僅推送授權車輛"| FE
 DjangoAPI -.->|"無縫降級回傳"| FE
 ${MERMAID_CLASSES}`,
       en: `flowchart TB
-subgraph Ingestion["[1] Background Incremental Sync"]
+subgraph Ingestion["[1] Incremental Sync"]
   IoT["Vehicle Sensor Gateway<br/>Periodic Packets"]:::client
   Sync["FastAPI Sync Worker<br/>Geofence & Watermark"]:::service
 end
-subgraph Storage["[2] Multi-Tier Storage & Broadcast"]
+subgraph Storage["[2] Storage & Broadcast"]
   PG[("PostgreSQL Time-Series<br/>GPS History & Trends")]:::store
-  Redis[("Redis DB0 Cache<br/>Live Snapshot + Pub/Sub<br/>AOF-Backed Watermark")]:::store
+  Redis[("Redis DB0 Cache<br/>Live Snapshot + Pub/Sub<br/>AOF Watermark")]:::store
   MySQL[("MySQL Backup Snapshot<br/>Scheduled Disaster Sync")]:::store
 end
-subgraph Delivery["[3] Dual-Path Tenant-Filtered Delivery"]
-  WS["FastAPI WebSocket Layer<br/>RS256 Public Key・Server Filter"]:::edge
+subgraph Delivery["[3] Tenant-Filtered Delivery"]
+  WS["FastAPI WebSocket Layer<br/>RS256 Public Key · Server Filter"]:::edge
   DjangoAPI["Django REST Fallback API<br/>Auto-Degraded Polling"]:::guard
 end
 subgraph Frontend["[4] Multi-Tenant Dashboard"]
@@ -1403,6 +1461,7 @@ ${MERMAID_CLASSES}`
     steps: [
       {
         nodes: [],
+        tour: [],
         zh: {
           badge: '高可用全貌 Overview',
           title: '不經 Django 的低延遲推播與零中斷降級架構',
@@ -1422,6 +1481,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['IoT', 'Sync', 'PG', 'Redis'],
+        tour: ['IoT', 'Sync', 'Redis'],
         zh: {
           badge: 'Step 1 / 增量同步與 Redis 內部廣播',
           title: '歷史寫入 PG、最新快照進 Redis DB0 並喚醒 Worker',
@@ -1441,18 +1501,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '📡', name: '車載感測器', sub: '增量 GPS 封包' },
-              { icon: '⚙️', name: 'FastAPI Sync', sub: '圍籬判定與去重', active: true },
-              { icon: '🔥', name: 'Redis DB0 / PG', sub: '快照覆寫＋廣播' }
+              { icon: '📡', name: '車載感測器', sub: '增量 GPS 封包', nodeId: 'IoT' },
+              { icon: '⚙️', name: 'FastAPI Sync', sub: '圍籬判定與去重', active: true, nodeId: 'Sync' },
+              { icon: '🔥', name: 'Redis DB0 / PG', sub: '快照覆寫＋廣播', nodeId: 'Redis' }
             ],
             edges: ['Watermark', 'PUBLISH'],
             payload: '[Sync] watermark_updated | PG_history=OK | PUBLISH channel:telemetry:updates'
           },
           en: {
             nodes: [
-              { icon: '📡', name: 'IoT Sensors', sub: 'Incremental GPS' },
-              { icon: '⚙️', name: 'FastAPI Sync', sub: 'Fence & Dedup', active: true },
-              { icon: '🔥', name: 'Redis DB0 / PG', sub: 'Snapshot + Pub' }
+              { icon: '📡', name: 'IoT Sensors', sub: 'Incremental GPS', nodeId: 'IoT' },
+              { icon: '⚙️', name: 'FastAPI Sync', sub: 'Fence & Dedup', active: true, nodeId: 'Sync' },
+              { icon: '🔥', name: 'Redis DB0 / PG', sub: 'Snapshot + Pub', nodeId: 'Redis' }
             ],
             edges: ['Watermark', 'PUBLISH'],
             payload: '[Sync] watermark_updated | PG_history=OK | PUBLISH channel:telemetry:updates'
@@ -1461,6 +1521,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['WS', 'FE'],
+        tour: ['WS', 'FE'],
         zh: {
           badge: 'Step 2 / WebSocket 握手與 JWT 身分綁定',
           title: 'RS256 公鑰獨立驗票並登記連線權限條件',
@@ -1480,18 +1541,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '💻', name: '前端連線', sub: '攜帶 RS256 JWT' },
-              { icon: '🔑', name: 'FastAPI 驗票', sub: '公鑰解析租戶權限', active: true },
-              { icon: '📋', name: 'WS Manager', sub: '綁定廠區＋推快照' }
+              { icon: '💻', name: '前端連線', sub: '攜帶 RS256 JWT', nodeId: 'FE' },
+              { icon: '🔑', name: 'FastAPI 驗票', sub: '公鑰解析租戶權限', active: true, nodeId: 'WS' },
+              { icon: '📋', name: 'WS Manager', sub: '綁定廠區＋推快照', nodeId: 'WS' }
             ],
             edges: ['WSS 握手', '初始快照'],
             payload: '[WS Auth] RS256 OK | role=Customer_U | company=C12 | site=S03 → Snapshot Sent'
           },
           en: {
             nodes: [
-              { icon: '💻', name: 'WS Client', sub: 'RS256 JWT' },
-              { icon: '🔑', name: 'FastAPI Auth', sub: 'Public Key', active: true },
-              { icon: '📋', name: 'WS Manager', sub: 'Bind + Init' }
+              { icon: '💻', name: 'WS Client', sub: 'RS256 JWT', nodeId: 'FE' },
+              { icon: '🔑', name: 'FastAPI Auth', sub: 'Public Key', active: true, nodeId: 'WS' },
+              { icon: '📋', name: 'WS Manager', sub: 'Bind + Init', nodeId: 'WS' }
             ],
             edges: ['Handshake', 'Snapshot'],
             payload: '[WS Auth] RS256 OK | role=Customer_U | company=C12 | site=S03 → Snapshot Sent'
@@ -1500,6 +1561,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['Redis', 'WS', 'FE'],
+        tour: ['Redis', 'WS', 'FE'],
         zh: {
           badge: 'Step 3 / 伺服器端多租戶精準過濾推播',
           title: '嚴格區分訪客、企業廠區與內部人員，杜絕 IDOR',
@@ -1519,18 +1581,18 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '⚡', name: 'Redis 快照', sub: '全車隊最新狀態' },
-              { icon: '🛡️', name: '後端權限過濾', sub: '廠區與訂閱比對', active: true },
-              { icon: '📊', name: '授權儀表板', sub: '零越權精準呈現' }
+              { icon: '⚡', name: 'Redis 快照', sub: '全車隊最新狀態', nodeId: 'Redis' },
+              { icon: '🛡️', name: '後端權限過濾', sub: '廠區與訂閱比對', active: true, nodeId: 'WS' },
+              { icon: '📊', name: '授權儀表板', sub: '零越權精準呈現', nodeId: 'FE' }
             ],
             edges: ['讀快照', '過濾推播'],
             payload: '[Filter] Guest→DemoOnly | Customer(U)→Site+Subscribed | Staff→FullFleet'
           },
           en: {
             nodes: [
-              { icon: '⚡', name: 'Redis Snapshot', sub: 'Full Fleet' },
-              { icon: '🛡️', name: 'Server Filter', sub: 'Site & Sub', active: true },
-              { icon: '📊', name: 'Client View', sub: 'Zero-IDOR' }
+              { icon: '⚡', name: 'Redis Snapshot', sub: 'Full Fleet', nodeId: 'Redis' },
+              { icon: '🛡️', name: 'Server Filter', sub: 'Site & Sub', active: true, nodeId: 'WS' },
+              { icon: '📊', name: 'Client View', sub: 'Zero-IDOR', nodeId: 'FE' }
             ],
             edges: ['Read', 'Filtered'],
             payload: '[Filter] Guest→DemoOnly | Customer(U)→Site+Subscribed | Staff→FullFleet'
@@ -1539,6 +1601,7 @@ ${MERMAID_CLASSES}`
       },
       {
         nodes: ['MySQL', 'DjangoAPI', 'FE'],
+        tour: ['MySQL', 'DjangoAPI', 'FE'],
         zh: {
           badge: 'Step 4 / 斷線自動降級熱備援路徑',
           title: '防火牆阻擋 WS 或微服務重啟時，無縫切換 Django REST',
@@ -1558,20 +1621,20 @@ ${MERMAID_CLASSES}`
         hud: {
           zh: {
             nodes: [
-              { icon: '⚠️', name: 'WS 斷線偵測', sub: '自動切換備援' },
-              { icon: '⚙️', name: 'Django REST', sub: '同等級權限過濾', active: true },
-              { icon: '🗄️', name: 'MySQL 災備表', sub: '服務零中斷回傳' }
+              { icon: '🗄️', name: 'MySQL 災備表', sub: '每日快照備份', nodeId: 'MySQL' },
+              { icon: '⚙️', name: 'Django REST', sub: '同等級權限過濾', active: true, nodeId: 'DjangoAPI' },
+              { icon: '💻', name: '前端儀表板', sub: '服務零中斷回傳', nodeId: 'FE' }
             ],
-            edges: ['降級輪詢', '讀災備表'],
+            edges: ['讀災備表', '降級回傳'],
             payload: '[Fallback] WS_CLOSED → GET /api/telemetry-export/snapshot/ → 200 OK (MySQL)'
           },
           en: {
             nodes: [
-              { icon: '⚠️', name: 'WS Drop', sub: 'Auto-Switch' },
-              { icon: '⚙️', name: 'Django REST', sub: 'Tenant Filter', active: true },
-              { icon: '🗄️', name: 'MySQL Backup', sub: 'Zero Downtime' }
+              { icon: '🗄️', name: 'MySQL Backup', sub: 'Daily Snapshot', nodeId: 'MySQL' },
+              { icon: '⚙️', name: 'Django REST', sub: 'Tenant Filter', active: true, nodeId: 'DjangoAPI' },
+              { icon: '💻', name: 'Dashboard UI', sub: 'Zero Downtime', nodeId: 'FE' }
             ],
-            edges: ['REST Poll', 'Read Backup'],
+            edges: ['Read Backup', 'Fallback'],
             payload: '[Fallback] WS_CLOSED → GET /api/telemetry-export/snapshot/ → 200 OK (MySQL)'
           }
         }
@@ -1607,6 +1670,9 @@ const EN = {
   c4k: '04 / Security & CI gate', c4t: 'Six-layer security, 2-phase import & CI tests',
   c4d: '<span class="kw-pill">Diff-preview atomic import</span>, <span class="kw-pill">RS256 JWT</span>, HttpOnly Cookie rotation, multi-site IDOR isolation, and CI unit + Playwright E2E + i18n checks.',
   c4s: 'Two-phase bulk import, RS256 multi-tenant isolation, and automated CI unit/E2E/i18n gates.',
+  t1a: 'BPMN Consolidation', t1b: 'Dynamic Doc Rendering', t1c: 'on_commit Hooks',
+  t2a: 'ACID Transaction Locks', t2b: 'Aggregated AuditLog',
+  t3b: 'volatile-lru Resilience', t4c: 'AES-256 Encrypted Backup',
   dt: 'Architecture & Business Decision Log', dd: 'Key architecture trade-offs and risk controls (swipe horizontally on mobile)',
   h1: 'Area', h2: 'Problem', h3: 'Trade-offs & decision', h4: 'Value delivered',
   r1a: '1. Order flow', r1b: 'Manual re-keying across ERP/Word/Excel with no trail.', r1c: 'Master + sub-tables state machine & reject allow-list.', r1d: 'Clear boundaries, one-click docs & async GSheets.',
@@ -1633,7 +1699,9 @@ const camState = {
   state: { x: 0, y: 0, scale: 1, baseScale: 1 },
   flow: { x: 0, y: 0, scale: 1, baseScale: 1 }
 };
-let autoPlayTimer = null;
+let isAutoPlaying = false;
+let autoPlayTimeout = null;
+let currentWaypointId = null;
 let isHudCollapsed = false;
 let isMobileDetailOpen = false;
 let suppressNodeClick = false;
@@ -1677,7 +1745,7 @@ function normalizeSvgSize(svg) {
   }
 }
 
-/* 純 SVG DOM 矩陣累積，完全不依賴受 CSS transform/Safari 影響的 getScreenCTM */
+/* 純 SVG DOM 矩陣累積，取得節點在 SVG 座標系中的精準位置 */
 function getNodeBBoxInSvg(svg, node) {
   const bbox = node.getBBox();
   let matrix = svg.createSVGMatrix();
@@ -1713,6 +1781,12 @@ function getNodeBBoxInSvg(svg, node) {
   return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
 }
 
+function findSvgNodeById(svg, nodeId) {
+  return [...svg.querySelectorAll('g.node')].find(
+    n => n.id.includes(`-${nodeId}-`) || n.id.startsWith(`flowchart-${nodeId}-`)
+  );
+}
+
 function getSafeViewportMetrics(tabId = activeTab) {
   const vpW = svgStage.clientWidth;
   const vpH = svgStage.clientHeight;
@@ -1720,30 +1794,31 @@ function getSafeViewportMetrics(tabId = activeTab) {
   const stepIdx = tabSteps[tabId];
   const stepObj = MODULES[tabId].steps[stepIdx];
   const hudVisible = stepIdx > 0 && Boolean(stepObj.hud);
-  let bottomSafeZone = stepIdx === 0 ? 28 : 8;
+  let bottomSafeZone = stepIdx === 0 ? 28 : 10;
   if (isDesktop && hudVisible) {
     const hudH = flowMiniHud.offsetHeight || (isHudCollapsed ? 38 : 148);
     bottomSafeZone = hudH + 18;
   }
-  const topSafeZone = 42;
+  const topSafeZone = 44;
   const usableH = Math.max(140, vpH - topSafeZone - bottomSafeZone);
   return { vpW, vpH, topSafeZone, bottomSafeZone, usableH, isDesktop };
 }
 
+/* 使用純 2D translate + scale，避免 GPU 紋理預渲染導致放大時文字模糊或消失 */
 function applyCameraTransform(tabId = activeTab, animate = true) {
   const layer = getActiveLayer(tabId);
   if (!layer) return;
   const st = camState[tabId];
   layer.classList.toggle('no-transition', !animate);
-  layer.style.transform = `translate3d(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px, 0) scale(${st.scale.toFixed(3)})`;
+  layer.style.transform = `translate(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px) scale(${st.scale.toFixed(3)})`;
   if (tabId === activeTab) {
     const pct = Math.round((st.scale / (st.baseScale || 1)) * 100);
     stageZoomLabel.textContent = `${pct}%`;
   }
 }
 
-/* 根據目前步驟自動計算最佳放大與置中座標（保留底部小視窗安全區） */
-function focusCameraOnStep(tabId = activeTab, animate = true) {
+/* 聚焦至指定節點（預設聚焦流程起始節點並放大約 200%～300%） */
+function focusCameraOnTarget(tabId = activeTab, targetNodeId = null, animate = true) {
   const layer = getActiveLayer(tabId);
   const svg = layer?.querySelector('svg');
   if (!svg) return;
@@ -1754,46 +1829,44 @@ function focusCameraOnStep(tabId = activeTab, animate = true) {
   const { vpW, topSafeZone, usableH, isDesktop } = getSafeViewportMetrics(tabId);
   if (vpW === 0) return;
 
-  // 計算「全貌」基準倍率
+  // 計算全貌 100% 基準倍率
   const overviewScale = Math.min((vpW - 24) / vb.width, (usableH - 16) / vb.height, 1.05);
   camState[tabId].baseScale = overviewScale;
 
+  const mod = MODULES[tabId];
   const stepIdx = tabSteps[tabId];
-  const activeIds = MODULES[tabId].steps[stepIdx].nodes || [];
+  const stepObj = mod.steps[stepIdx];
 
-  let targetX = 0, targetY = 0, targetW = vb.width, targetH = vb.height;
-  let pad = 12;
-  let maxScale = overviewScale;
-
-  if (activeIds.length > 0) {
-    const matchedNodes = [...svg.querySelectorAll('g.node')].filter(node =>
-      activeIds.some(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`))
-    );
-    if (matchedNodes.length > 0) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      matchedNodes.forEach(node => {
-        const b = getNodeBBoxInSvg(svg, node);
-        if (b.width > 0 && b.height > 0) {
-          minX = Math.min(minX, b.x);
-          minY = Math.min(minY, b.y);
-          maxX = Math.max(maxX, b.x + b.width);
-          maxY = Math.max(maxY, b.y + b.height);
-        }
-      });
-      if (Number.isFinite(minX) && maxX > minX && maxY > minY) {
-        targetX = minX - vb.x;
-        targetY = minY - vb.y;
-        targetW = maxX - minX;
-        targetH = maxY - minY;
-        pad = isDesktop ? 26 : 16;
-        maxScale = isDesktop ? Math.max(overviewScale * 2.1, 1.5) : Math.max(overviewScale * 2.2, 1.25);
-      }
-    }
+  // Step 0：回到全貌
+  if (stepIdx === 0 || !stepObj.nodes || stepObj.nodes.length === 0) {
+    currentWaypointId = null;
+    updateWaypointHighlight(tabId);
+    camState[tabId].scale = overviewScale;
+    camState[tabId].x = (vpW / 2) - (vb.width / 2) * overviewScale;
+    camState[tabId].y = topSafeZone + (usableH / 2) - (vb.height / 2) * overviewScale;
+    applyCameraTransform(tabId, animate);
+    return;
   }
 
-  const scale = Math.min((vpW - pad * 2) / targetW, (usableH - pad * 2) / targetH, maxScale);
-  const centerX = targetX + targetW / 2;
-  const centerY = targetY + targetH / 2;
+  // 聚焦到指定節點（未指定時預設為該流程的「起始節點」tour[0] 或 nodes[0]）
+  const focusId = targetNodeId || (stepObj.tour && stepObj.tour[0]) || stepObj.nodes[0];
+  currentWaypointId = focusId;
+  updateWaypointHighlight(tabId);
+
+  const nodeEl = findSvgNodeById(svg, focusId);
+  if (!nodeEl) return;
+
+  const b = getNodeBBoxInSvg(svg, nodeEl);
+  const targetX = b.x - vb.x;
+  const targetY = b.y - vb.y;
+
+  // 依各圖面特性設定目標倍率（arch 約 290%～300%，state 約 300%，flow 約 235%）
+  const desiredMult = isDesktop ? mod.focusMultiplier : Math.min(mod.focusMultiplier, 2.5);
+  const maxFitScale = Math.min((vpW - 36) / Math.max(b.width, 120), (usableH - 30) / Math.max(b.height, 70));
+  const scale = Math.min(overviewScale * desiredMult, maxFitScale, 2.35);
+
+  const centerX = targetX + b.width / 2;
+  const centerY = targetY + b.height / 2;
 
   camState[tabId].scale = scale;
   camState[tabId].x = (vpW / 2) - centerX * scale;
@@ -1802,11 +1875,11 @@ function focusCameraOnStep(tabId = activeTab, animate = true) {
   applyCameraTransform(tabId, animate);
 }
 
-/* 使用者手動自由縮放（以目前可視安全區中心或指定游標點為支點） */
+/* 使用者手動自由縮放 */
 function zoomStageBy(factor, pivotX = null, pivotY = null, animate = true) {
   const st = camState[activeTab];
   const minS = Math.max(0.25, st.baseScale * 0.65);
-  const maxS = Math.max(2.8, st.baseScale * 4.2);
+  const maxS = Math.max(2.6, st.baseScale * 4.2);
   const nextScale = Math.min(maxS, Math.max(minS, st.scale * factor));
   const actualFactor = nextScale / st.scale;
   if (Math.abs(actualFactor - 1) < 0.001) return;
@@ -1821,7 +1894,7 @@ function zoomStageBy(factor, pivotX = null, pivotY = null, animate = true) {
   applyCameraTransform(activeTab, animate);
 }
 
-/* ---------- 舞台內自由拖曳平移 + 雙指捏合縮放 + 滾輪縮放 ---------- */
+/* ---------- 舞台內自由拖曳平移 + 雙指捏合縮放 + Ctrl滾輪縮放 ---------- */
 const activePointers = new Map();
 let lastPinchDist = 0;
 let lastPanMid = null;
@@ -1829,6 +1902,7 @@ let pointerDownOrigin = null;
 
 svgStage.addEventListener('pointerdown', (e) => {
   if (e.target.closest('button')) return;
+  stopAutoPlay();
   svgStage.setPointerCapture(e.pointerId);
   activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (activePointers.size === 1) {
@@ -1894,20 +1968,30 @@ function releasePointer(e) {
 svgStage.addEventListener('pointerup', releasePointer);
 svgStage.addEventListener('pointercancel', releasePointer);
 
-// 桌面按住 Ctrl/Cmd + 滾輪縮放（一般滾輪保留頁面順暢捲動）
 svgStage.addEventListener('wheel', (e) => {
   if (!e.ctrlKey && !e.metaKey) return;
   e.preventDefault();
+  stopAutoPlay();
   const rect = svgStage.getBoundingClientRect();
   const factor = e.deltaY < 0 ? 1.15 : 0.87;
   zoomStageBy(factor, e.clientX - rect.left, e.clientY - rect.top, false);
 }, { passive: false });
 
-document.getElementById('stage-zoom-in').addEventListener('click', () => zoomStageBy(1.25));
-document.getElementById('stage-zoom-out').addEventListener('click', () => zoomStageBy(0.8));
-document.getElementById('stage-fit-btn').addEventListener('click', () => focusCameraOnStep(activeTab, true));
+document.getElementById('stage-zoom-in').addEventListener('click', () => { stopAutoPlay(); zoomStageBy(1.25); });
+document.getElementById('stage-zoom-out').addEventListener('click', () => { stopAutoPlay(); zoomStageBy(0.8); });
+document.getElementById('stage-fit-btn').addEventListener('click', () => { stopAutoPlay(); focusCameraOnTarget(activeTab, currentWaypointId, true); });
 
-/* ---------- 節點高亮與 Mini-HUD 渲染 ---------- */
+/* ---------- 節點高亮、巡覽焦點光環與 Mini-HUD ---------- */
+function updateWaypointHighlight(tabId = activeTab) {
+  const layer = getActiveLayer(tabId);
+  const svg = layer?.querySelector('svg');
+  if (!svg) return;
+  svg.querySelectorAll('g.node').forEach(node => {
+    const isWp = currentWaypointId && (node.id.includes(`-${currentWaypointId}-`) || node.id.startsWith(`flowchart-${currentWaypointId}-`));
+    node.classList.toggle('waypoint-node', Boolean(isWp));
+  });
+}
+
 function applyHighlight(tabId = activeTab) {
   const layer = getActiveLayer(tabId);
   const svg = layer?.querySelector('svg');
@@ -1919,7 +2003,7 @@ function applyHighlight(tabId = activeTab) {
 
   if (!activeIds || activeIds.length === 0) {
     layer.classList.remove('has-focus');
-    allNodes.forEach(n => n.classList.remove('active-node', 'dimmed'));
+    allNodes.forEach(n => n.classList.remove('active-node', 'dimmed', 'waypoint-node'));
     allEdges.forEach(e => e.classList.remove('active-edge', 'dimmed'));
     return;
   }
@@ -1964,13 +2048,13 @@ function renderMiniHud() {
   hudNodes.innerHTML = hudData.nodes.map((n, i) => {
     const cardCls = n.active
       ? 'bg-gold/20 border-gold text-cream shadow-sm shadow-gold/20'
-      : 'bg-taupe/25 border-taupe/60 text-linen';
+      : 'bg-taupe/25 border-taupe/60 text-linen hover:border-gold/70';
     const nodeHtml = `
-      <div class="flex-1 min-w-[90px] px-2 py-1.5 rounded-lg border ${cardCls} text-center">
+      <button type="button" data-focus-node="${n.nodeId || ''}" class="hud-node-btn flex-1 min-w-[90px] px-2 py-1.5 rounded-lg border ${cardCls} text-center transition cursor-pointer">
         <div class="text-xs sm:text-sm leading-none mb-0.5">${n.icon}</div>
         <div class="text-[11px] sm:text-xs font-bold leading-tight">${n.name}</div>
         <div class="text-[9px] sm:text-[10px] text-linen/75 mt-0.5 leading-tight truncate">${n.sub}</div>
-      </div>`;
+      </button>`;
     const edgeHtml = i < hudData.edges.length
       ? `<div class="flex flex-col items-center shrink-0 px-0.5">
            <span class="text-[9px] sm:text-[10px] font-semibold text-gold mb-0.5 whitespace-nowrap">${hudData.edges[i]}</span>
@@ -1979,6 +2063,16 @@ function renderMiniHud() {
       : '';
     return nodeHtml + edgeHtml;
   }).join('');
+
+  /* 點擊小視窗內的任一節點卡片，鏡頭立即平滑平移至該節點 */
+  hudNodes.querySelectorAll('.hud-node-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nid = btn.dataset.focusNode;
+      if (!nid) return;
+      stopAutoPlay();
+      focusCameraOnTarget(activeTab, nid, true);
+    });
+  });
 
   flowMiniHud.classList.remove('hud-hidden');
 }
@@ -1992,7 +2086,7 @@ function buildDots() {
     btn.type = 'button';
     btn.className = `h-2.5 rounded-full transition-all ${idx === curr ? 'w-7 bg-gold' : 'w-2.5 bg-taupe/70 hover:bg-linen'}`;
     btn.setAttribute('aria-label', `Step ${idx}`);
-    btn.addEventListener('click', () => { stopAutoPlay(); setStep(idx); });
+    btn.addEventListener('click', () => { stopAutoPlay(); setStep(idx, true); });
     stepDots.appendChild(btn);
   });
 }
@@ -2004,7 +2098,7 @@ function updateMobileDetailLabel() {
   mobileDetailArrow.textContent = isMobileDetailOpen ? '▴' : '▾';
 }
 
-function setStep(idx, animateCam = true) {
+function setStep(idx, animateCam = true, focusNodeId = null) {
   const steps = MODULES[activeTab].steps;
   const nextIdx = (idx + steps.length) % steps.length;
   tabSteps[activeTab] = nextIdx;
@@ -2027,7 +2121,7 @@ function setStep(idx, animateCam = true) {
   buildDots();
   applyHighlight(activeTab);
   renderMiniHud();
-  requestAnimationFrame(() => focusCameraOnStep(activeTab, animateCam));
+  requestAnimationFrame(() => focusCameraOnTarget(activeTab, focusNodeId, animateCam));
 }
 
 function bindSvgClicks(tabId) {
@@ -2039,26 +2133,77 @@ function bindSvgClicks(tabId) {
       if (suppressNodeClick) return;
       e.stopPropagation();
       stopAutoPlay();
+      const matchedId = MODULES[tabId].steps
+        .flatMap(s => s.nodes || [])
+        .find(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`));
       const foundIdx = MODULES[tabId].steps.findIndex((s, i) =>
         i > 0 && s.nodes.some(id => node.id.includes(`-${id}-`) || node.id.startsWith(`flowchart-${id}-`))
       );
-      if (foundIdx !== -1) setStep(foundIdx, true);
+      if (foundIdx !== -1) setStep(foundIdx, true, matchedId || null);
     });
   });
 }
 
-/* ---------- 序列防重入 Mermaid 渲染（快速切換語系或頁籤絕不掉字） ---------- */
+/* ---------- 自動演示巡覽引擎：從每個流程起點放大 200%-300% 並沿節點自動滑動 ---------- */
+function stopAutoPlay() {
+  isAutoPlaying = false;
+  if (autoPlayTimeout) {
+    clearTimeout(autoPlayTimeout);
+    autoPlayTimeout = null;
+  }
+  document.getElementById('ap-icon').textContent = '▶';
+  document.getElementById('ap-text').textContent = currentLangKey === 'en' ? EN.autoPlay : '自動演示';
+}
+
+function runAutoPlayTour(stepIdx, wpIdx) {
+  if (!isAutoPlaying) return;
+  const steps = MODULES[activeTab].steps;
+  const normalizedStep = stepIdx >= steps.length ? 1 : (stepIdx <= 0 ? 1 : stepIdx);
+  const stepObj = steps[normalizedStep];
+  const tourNodes = (stepObj.tour && stepObj.tour.length > 0) ? stepObj.tour : stepObj.nodes;
+
+  if (wpIdx === 0) {
+    // 進入新步驟並自動聚焦於該流程起始位置
+    setStep(normalizedStep, true, tourNodes[0]);
+  } else {
+    // 同步驟內沿著資料流平移至下一個關鍵節點
+    focusCameraOnTarget(activeTab, tourNodes[wpIdx], true);
+  }
+
+  const hasMoreWaypoints = wpIdx + 1 < tourNodes.length;
+  const delayMs = hasMoreWaypoints ? 1850 : 2200;
+
+  autoPlayTimeout = setTimeout(() => {
+    if (!isAutoPlaying) return;
+    if (hasMoreWaypoints) {
+      runAutoPlayTour(normalizedStep, wpIdx + 1);
+    } else {
+      runAutoPlayTour(normalizedStep + 1, 0);
+    }
+  }, delayMs);
+}
+
+/* ---------- 序列防重入 Mermaid 渲染（改用 mermaid.render() 於 1:1 無縮放環境量測，根除切換語系方框縮小與文字溢出） ---------- */
 let renderQueue = Promise.resolve();
+let renderSeq = 0;
 function ensureTabRendered(tabId, targetLang = currentLangKey) {
   renderQueue = renderQueue.then(async () => {
     if (renderedLang[tabId] === targetLang) return;
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
+    }
     const pre = document.querySelector(`pre.mermaid[data-d="${tabId}"]`);
-    if (!pre) return;
-    pre.removeAttribute('data-processed');
-    pre.innerHTML = '';
-    pre.textContent = MODULES[tabId].diagram[targetLang];
+    const layer = getActiveLayer(tabId);
+    if (!pre || !layer) return;
+
+    // 先清除外層縮放 transform，避免任何測量受前次 scale 影響
+    layer.classList.add('no-transition');
+    layer.style.transform = 'none';
+
+    const uniqueId = `mmd-${tabId}-${targetLang}-${++renderSeq}`;
     try {
-      await mermaid.run({ nodes: [pre] });
+      const { svg: svgMarkup } = await mermaid.render(uniqueId, MODULES[tabId].diagram[targetLang]);
+      pre.innerHTML = svgMarkup;
       const svg = pre.querySelector('svg');
       if (svg) normalizeSvgSize(svg);
       bindSvgClicks(tabId);
@@ -2090,15 +2235,6 @@ async function switchTab(tabId, animateCam = false) {
   setStep(tabSteps[tabId], animateCam);
 }
 
-function stopAutoPlay() {
-  if (autoPlayTimer) {
-    clearInterval(autoPlayTimer);
-    autoPlayTimer = null;
-    document.getElementById('ap-icon').textContent = '▶';
-    document.getElementById('ap-text').textContent = currentLangKey === 'en' ? EN.autoPlay : '自動演示';
-  }
-}
-
 /* ---------- 控制事件 ---------- */
 document.querySelectorAll('.arch-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab, false)));
 document.getElementById('btn-prev').addEventListener('click', () => { stopAutoPlay(); setStep(tabSteps[activeTab] - 1, true); });
@@ -2106,13 +2242,14 @@ document.getElementById('btn-next').addEventListener('click', () => { stopAutoPl
 document.getElementById('btn-reset').addEventListener('click', () => { stopAutoPlay(); setStep(0, true); });
 
 document.getElementById('btn-autoplay').addEventListener('click', () => {
-  if (autoPlayTimer) {
+  if (isAutoPlaying) {
     stopAutoPlay();
   } else {
+    isAutoPlaying = true;
     document.getElementById('ap-icon').textContent = '⏸';
     document.getElementById('ap-text').textContent = currentLangKey === 'en' ? EN.autoPause : '暫停演示';
-    if (tabSteps[activeTab] === 0) setStep(1, true);
-    autoPlayTimer = setInterval(() => setStep(tabSteps[activeTab] + 1, true), 3600);
+    const startStep = tabSteps[activeTab] === 0 ? 1 : tabSteps[activeTab];
+    runAutoPlayTour(startStep, 0);
   }
 });
 
@@ -2122,7 +2259,7 @@ hudToggleBtn.addEventListener('click', () => {
   hudToggleBtn.textContent = currentLangKey === 'en'
     ? (isHudCollapsed ? 'Expand' : 'Minimize')
     : (isHudCollapsed ? '展開' : '收合');
-  requestAnimationFrame(() => focusCameraOnStep(activeTab, true));
+  requestAnimationFrame(() => focusCameraOnTarget(activeTab, currentWaypointId, true));
 });
 
 mobileDetailBtn.addEventListener('click', () => {
@@ -2134,7 +2271,7 @@ mobileDetailBtn.addEventListener('click', () => {
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => focusCameraOnStep(activeTab, false), 140);
+  resizeTimer = setTimeout(() => focusCameraOnTarget(activeTab, currentWaypointId, false), 140);
 });
 
 /* ---------- Lightbox Modal ---------- */
